@@ -36,4 +36,14 @@ documentación visible a la vez, en un entorno con apariencia de Visual Studio C
 
 ## Desarrollo
 
+Requiere Node 20+, Rust (stable) y la CLI de Tauri 2 (se instala con las dependencias npm).
+
+| Comando | Descripción |
+| --- | --- |
+| `npm install` | Instala las dependencias del frontend |
+| `npm run tauri dev` | Ejecuta la app en modo desarrollo |
+| `npm run tauri build` | Compila el instalable/ejecutable |
+| `npm run lint` | Comprueba el estilo de código (ESLint) |
+| `npm run format` | Formatea el código (Prettier) |
+
 Consulta `docs/` para la documentación del proyecto y `AGENTS.md` para las convenciones.

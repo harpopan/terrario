@@ -10,7 +10,7 @@ abrir una **bóveda de conocimiento** (carpeta con archivos Markdown, `.txt`, im
 PDF, HTML y hojas de cálculo) y tener todo el contenido abierto a la vez en un panel distribuido en
 **cards o columnas**, con apariencia tipo Visual Studio Code.
 
-> **Posicionamiento:** Terrario es un *visualizador*, no un gestor de conocimiento. Sirve para consultar
+> **Posicionamiento:** Terrario es un _visualizador_, no un gestor de conocimiento. Sirve para consultar
 > muchos documentos a la vez mientras se juega o se dirige una partida (rol o videojuego). La
 > organización y el enlazado del conocimiento se hacen en una app externa tipo Obsidian; Terrario
 > **comparte las mismas carpetas** que esa app y, por tanto, prioriza no estropearlas.
@@ -66,13 +66,13 @@ Terrario/
 
 ## Comandos (una vez montado el proyecto)
 
-| Comando | Descripción |
-| --- | --- |
-| `npm install` | Instala las dependencias del frontend |
-| `npm run tauri dev` | Ejecuta la app en modo desarrollo |
-| `npm run tauri build` | Compila el instalable/ejecutable |
-| `npm run lint` | Comprueba el estilo de código |
-| `npm run format` | Formatea el código |
+| Comando               | Descripción                           |
+| --------------------- | ------------------------------------- |
+| `npm install`         | Instala las dependencias del frontend |
+| `npm run tauri dev`   | Ejecuta la app en modo desarrollo     |
+| `npm run tauri build` | Compila el instalable/ejecutable      |
+| `npm run lint`        | Comprueba el estilo de código         |
+| `npm run format`      | Formatea el código                    |
 
 ## Flujo de trabajo
 
@@ -81,6 +81,8 @@ Terrario/
 3. Si creas documentación nueva, **añádela al índice** `docs/INDICE - Documentación.md`.
 4. Mantén el código en castellano y descriptivo.
 5. Cierra cada tarea dejando el README actualizado si afecta al usuario final.
+6. No hagas commits: al final de cada bloque de trabajo, propón el mensaje de commit para que lo
+   ejecute la persona usuaria.
 
 ## Reglas de calidad
 

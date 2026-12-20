@@ -1,0 +1,14 @@
+/* Variables de tema base (tema oscuro). Se ampliará en la Fase 1 y 2. */
+:root {
+  --color-fondo-principal: #1e1e1e;
+  --color-fondo-secundario: #252526;
+  --color-fondo-elevado: #333333;
+  --color-texto-principal: #cccccc;
+  --color-texto-secundario: #9d9d9d;
+  --color-borde: #3c3c3c;
+  --color-acento: #4e9a6b;
+
+  --espaciado-base: 8px;
+  --tipografia-base: 'Segoe UI', system-ui, sans-serif;
+  --tamano-texto-base: 14px;
+}

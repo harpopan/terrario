@@ -83,14 +83,14 @@ src-tauri/
 
 ## Visores de contenido (dependencias)
 
-| Contenido | Librería | Notas |
-| --- | --- | --- |
-| Markdown | `react-markdown` + `remark-gfm` | Tablas, checkboxes, callouts (plugin propio) |
-| Texto plano | nativo | — |
-| Imágenes | nativo + lightbox | Zoom en Fase 2 |
-| PDF | `react-pdf` (PDF.js) | Páginas, zoom, búsqueda, miniaturas |
-| HTML | iframe/sandbox | — |
-| Hojas de cálculo | por decidir | Ordenar y filtrar tablas |
+| Contenido        | Librería                        | Notas                                        |
+| ---------------- | ------------------------------- | -------------------------------------------- |
+| Markdown         | `react-markdown` + `remark-gfm` | Tablas, checkboxes, callouts (plugin propio) |
+| Texto plano      | nativo                          | —                                            |
+| Imágenes         | nativo + lightbox               | Zoom en Fase 2                               |
+| PDF              | `react-pdf` (PDF.js)            | Páginas, zoom, búsqueda, miniaturas          |
+| HTML             | iframe/sandbox                  | —                                            |
+| Hojas de cálculo | por decidir                     | Ordenar y filtrar tablas                     |
 
 ## Convenciones (resumen)
 

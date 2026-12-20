@@ -14,14 +14,14 @@ hasta cerrar la N.
 
 Objetivo: dejar el proyecto montado y listo para desarrollar.
 
-- [ ] Inicializar repositorio Git (`.gitignore` para Node y Rust).
-- [ ] Instalar toolchain: Node 20+, Rust (stable) y CLI de Tauri 2.
-- [ ] Crear el proyecto Tauri 2 con **React + TypeScript + Vite**.
-- [ ] Configurar identificador de paquete (`com.terrario.app`, revisable).
-- [ ] Generar **icono placeholder** con `tauri icon` (se sustituye por el definitivo en Fase 4).
-- [ ] Configurar ESLint + Prettier con reglas acordes a las convenciones.
-- [ ] Crear la estructura de carpetas en castellano (`src/componentes`, `src/estado`, etc.).
-- [ ] Dejar `AGENTS.md` y `docs/` (este repo) como base de gestión.
+- [x] Inicializar repositorio Git (`.gitignore` para Node y Rust).
+- [x] Instalar toolchain: Node 20+, Rust (stable) y CLI de Tauri 2.
+- [x] Crear el proyecto Tauri 2 con **React + TypeScript + Vite**.
+- [x] Configurar identificador de paquete (`com.terrario.app`, revisable).
+- [x] Generar **icono placeholder** con `tauri icon` (se sustituye por el definitivo en Fase 4).
+- [x] Configurar ESLint + Prettier con reglas acordes a las convenciones.
+- [x] Crear la estructura de carpetas en castellano (`src/componentes`, `src/estado`, etc.).
+- [x] Dejar `AGENTS.md` y `docs/` (este repo) como base de gestión.
 
 **Criterio de salida:** `npm run tauri dev` abre una ventana vacía con el icono y el título "Terrario".
 
@@ -79,7 +79,7 @@ Objetivo: funcionalidades opcionales, en orden de prioridad acordado.
 
 1. [ ] **Tiradas de dados** (primer extra; rápido y de uso constante).
 2. [ ] **Mapas con pines** (notas sobre imagen).
-3. *(opcional)* **Línea temporal** de eventos de la campaña/juego.
+3. _(opcional)_ **Línea temporal** de eventos de la campaña/juego.
 
 **Criterio de salida:** los extras se integran sin romper el núcleo y cada uno es usable por separado.
 

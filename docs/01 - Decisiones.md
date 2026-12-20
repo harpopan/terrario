@@ -11,43 +11,43 @@ conocimiento: la organización y el enlazado se hacen en una app externa tipo Ob
 
 ## Decisiones de producto
 
-| Tema | Decisión | Notas |
-| --- | --- | --- |
-| Propósito | **Visualizador de sesión**: muchos documentos abiertos a la vez | Rol y videojuegos, sin modos separados |
-| Apariencia | Tipo Visual Studio Code | Barra lateral izquierda + panel visualizador derecho |
-| Tecnología | **Tauri 2** (Rust mínimo + TypeScript) | Binarios ligeros, multi-OS, icono personalizado sencillo |
-| Bóvedas | **Comparte carpetas** con la app tipo Obsidian | Prioriza no estropearlas: nada destructivo sin confirmar |
-| Modelo de bóveda | **Una bóveda a la vez** | Una carpeta por partida/juego |
-| Edición de Markdown | **Lectura + edición puntual** | Editor simple para corregir; no es el editor principal |
-| Guardado de Markdown | **Autoguardado + `Ctrl/Cmd+S`** | Ambos mecanismos |
-| Enlaces wiki | **Solo lectura** (render + navegación) | La edición/enlazado se hace en la app externa |
-| Búsqueda | **Solo filtro por nombre** | Texto completo descartado (lo cubre la app externa) |
-| Sesión | **Restaurar última sesión** automáticamente | Bóveda, distribución y pestañas |
-| Tema | **Sistema de temas completo** | Oscuro/claro de base en Fase 1; editor de temas en Fase 2 |
-| Iconos de distribución | **Esquina superior derecha del visualizador** | Control segmentado compacto, con tooltip y estado activo |
-| Idioma de la interfaz | **Solo castellano** | Código y UI en castellano |
-| Gestión de archivos | Crear nota + renombrar/borrar **con confirmación** | Comparte bóvedas: lectura mayoritariamente |
-| Estructura de la barra lateral | **Árbol de carpetas expandible** | Respeta subcarpetas |
-| Alcance de Markdown | **Básico + tablas, checkboxes y callouts** | Mermaid/embeds descartados por ahora |
-| Imágenes | **Clic para ampliar (lightbox/zoom)** | Útil para mapas y arte |
-| Icono de la app | **Placeholder provisional** | Se sustituye por el definitivo en Fase 4 |
+| Tema                           | Decisión                                                        | Notas                                                     |
+| ------------------------------ | --------------------------------------------------------------- | --------------------------------------------------------- |
+| Propósito                      | **Visualizador de sesión**: muchos documentos abiertos a la vez | Rol y videojuegos, sin modos separados                    |
+| Apariencia                     | Tipo Visual Studio Code                                         | Barra lateral izquierda + panel visualizador derecho      |
+| Tecnología                     | **Tauri 2** (Rust mínimo + TypeScript)                          | Binarios ligeros, multi-OS, icono personalizado sencillo  |
+| Bóvedas                        | **Comparte carpetas** con la app tipo Obsidian                  | Prioriza no estropearlas: nada destructivo sin confirmar  |
+| Modelo de bóveda               | **Una bóveda a la vez**                                         | Una carpeta por partida/juego                             |
+| Edición de Markdown            | **Lectura + edición puntual**                                   | Editor simple para corregir; no es el editor principal    |
+| Guardado de Markdown           | **Autoguardado + `Ctrl/Cmd+S`**                                 | Ambos mecanismos                                          |
+| Enlaces wiki                   | **Solo lectura** (render + navegación)                          | La edición/enlazado se hace en la app externa             |
+| Búsqueda                       | **Solo filtro por nombre**                                      | Texto completo descartado (lo cubre la app externa)       |
+| Sesión                         | **Restaurar última sesión** automáticamente                     | Bóveda, distribución y pestañas                           |
+| Tema                           | **Sistema de temas completo**                                   | Oscuro/claro de base en Fase 1; editor de temas en Fase 2 |
+| Iconos de distribución         | **Esquina superior derecha del visualizador**                   | Control segmentado compacto, con tooltip y estado activo  |
+| Idioma de la interfaz          | **Solo castellano**                                             | Código y UI en castellano                                 |
+| Gestión de archivos            | Crear nota + renombrar/borrar **con confirmación**              | Comparte bóvedas: lectura mayoritariamente                |
+| Estructura de la barra lateral | **Árbol de carpetas expandible**                                | Respeta subcarpetas                                       |
+| Alcance de Markdown            | **Básico + tablas, checkboxes y callouts**                      | Mermaid/embeds descartados por ahora                      |
+| Imágenes                       | **Clic para ampliar (lightbox/zoom)**                           | Útil para mapas y arte                                    |
+| Icono de la app                | **Placeholder provisional**                                     | Se sustituye por el definitivo en Fase 4                  |
 
 ## Formatos soportados
 
-| Formato | Alcance | Fase |
-| --- | --- | --- |
-| Markdown (`.md`) | Renderizado + edición puntual | Fase 1 |
-| Texto plano (`.txt`) | Visualización | Fase 1 |
-| Imágenes (`jpg/png/webp…`) | Visualización + lightbox/zoom | Fase 1 / lightbox en Fase 2 |
-| **PDF** | Ver + navegar (zoom, búsqueda interna, miniaturas) | Fase 2 |
-| **HTML** | Visualización de páginas guardadas | Fase 2 |
-| **Hojas de cálculo (`xlsx`/`csv`)** | Tablas interactivas (ordenar/filtrar) | Fase 2 |
+| Formato                             | Alcance                                            | Fase                        |
+| ----------------------------------- | -------------------------------------------------- | --------------------------- |
+| Markdown (`.md`)                    | Renderizado + edición puntual                      | Fase 1                      |
+| Texto plano (`.txt`)                | Visualización                                      | Fase 1                      |
+| Imágenes (`jpg/png/webp…`)          | Visualización + lightbox/zoom                      | Fase 1 / lightbox en Fase 2 |
+| **PDF**                             | Ver + navegar (zoom, búsqueda interna, miniaturas) | Fase 2                      |
+| **HTML**                            | Visualización de páginas guardadas                 | Fase 2                      |
+| **Hojas de cálculo (`xlsx`/`csv`)** | Tablas interactivas (ordenar/filtrar)              | Fase 2                      |
 
 ## Extras (en orden de prioridad)
 
 1. Tiradas de dados.
 2. Mapas con pines.
-3. *(opcional)* Línea temporal.
+3. _(opcional)_ Línea temporal.
 
 ## Descartado explícitamente (lo cubre la app externa)
 
@@ -57,14 +57,17 @@ conocimiento: la organización y el enlazado se hacen en una app externa tipo Ob
 
 ## Decisiones técnicas
 
-| Tema | Decisión | Alternativas |
-| --- | --- | --- |
-| Framework de UI | **React + TypeScript + Vite** ✅ confirmado | Vue, Svelte |
-| Gestión de estado | **Zustand** | Redux, Context |
-| Editor de código | **CodeMirror 6** (`@uiw/react-codemirror`) | Monaco |
-| Renderizado Markdown | **react-markdown + remark-gfm** + plugin propio de callouts/wikilinks | markdown-it |
-| Visor de PDF | **PDF.js** (`react-pdf`) | — |
-| Hojas de cálculo | Por decidir (SheetJS / visor ligero) | — |
-| Drag & drop | **dnd-kit** (`@dnd-kit/core`) | HTML5 nativo |
-| Iconos de UI | **Lucide React** | Font Awesome, Feather |
-| Identificador de paquete | `com.terrario.app` | — |
+| Tema                     | Decisión                                                              | Alternativas                                                                                |
+| ------------------------ | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Framework de UI          | **React + TypeScript + Vite** ✅ confirmado                           | Vue, Svelte                                                                                 |
+| Gestión de estado        | **Zustand**                                                           | Redux, Context                                                                              |
+| Editor de código         | **CodeMirror 6** (`@uiw/react-codemirror`)                            | Monaco                                                                                      |
+| Renderizado Markdown     | **react-markdown + remark-gfm** + plugin propio de callouts/wikilinks | markdown-it                                                                                 |
+| Visor de PDF             | **PDF.js** (`react-pdf`)                                              | —                                                                                           |
+| Hojas de cálculo         | Por decidir (SheetJS / visor ligero)                                  | —                                                                                           |
+| Drag & drop              | **dnd-kit** (`@dnd-kit/core`)                                         | HTML5 nativo                                                                                |
+| Iconos de UI             | **Lucide React**                                                      | Font Awesome, Feather                                                                       |
+| Identificador de paquete | `com.terrario.app`                                                    | —                                                                                           |
+| Lint y formato           | **ESLint 10 (flat config) + Prettier**                                | oxlint (el que propone `create-vite`), Biome                                                |
+| Versión de TypeScript    | **~5.9** (fijada)                                                     | TypeScript 7 (el que propone `create-vite`), incompatible con `typescript-eslint` por ahora |
+| Icono                    | **Placeholder generado con `tauri icon`**                             | Se sustituye por el definitivo en Fase 4                                                    |
