@@ -1,5 +1,5 @@
 ---
-version: '1.0'
+version: '1.1'
 fecha: 2026-12-21
 estado: ACTIVO
 descripcion: 'Hoja de ruta por fases de Terrario: tareas, prioridades y criterios de salida.'
@@ -80,8 +80,8 @@ Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 - [x] **Enlaces wiki `[[...]]` en modo solo lectura**: se renderizan y navegan, sin edición
       (el enlazado se hace en la app externa).
 - [x] **Lightbox/zoom** de imágenes (clic para ampliar, útil para mapas).
-- [ ] **Sistema de temas completo**: crear/editar/importar/exportar temas propios. Plan por etapas en
-      la sección «Bloque de Temas» (`docs/SPEC - SISTEMA-DE-TEMAS.md`).
+- [x] **Sistema de temas**: temas integrados, temas propios y crear/editar/importar/exportar.
+      Plan por etapas en la sección «Bloque de Temas» (`docs/SPEC - SISTEMA-DE-TEMAS.md`). Queda T5.
 - [ ] Atajos de teclado y accesibilidad básica.
 
 **Criterio de salida:** la bóveda admite PDF, HTML y hojas de cálculo, los enlaces wiki se

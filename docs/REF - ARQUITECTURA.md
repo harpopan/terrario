@@ -1,5 +1,5 @@
 ---
-version: '1.0'
+version: '1.1'
 fecha: 2026-12-21
 estado: ACTIVO
 descripcion: 'Arquitectura, estructura real de carpetas, flujos clave y convenciones técnicas.'
@@ -197,8 +197,8 @@ Los parámetros y validaciones de cada comando están en `docs/REF - MODELO-DE-D
   modo y 36 tokens validados); **Importar** abre `DialogoImportarTema` (JSON validado); cada tema
   propio tiene editar, `DialogoExportarTema` y eliminar con confirmación.
 
-Pendiente en Fase 2: sistema de temas completo; atajos de teclado y accesibilidad. El detalle de
-los visores está en `docs/SPEC - FORMATOS-Y-VISORES.md`.
+Pendiente en Fase 2: tema nuevo propio (T5, a la espera de la paleta); atajos de teclado y
+accesibilidad. El detalle de los visores está en `docs/SPEC - FORMATOS-Y-VISORES.md`.
 
 ## Visores de contenido
 

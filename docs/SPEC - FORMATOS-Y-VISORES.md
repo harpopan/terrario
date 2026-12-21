@@ -1,5 +1,5 @@
 ---
-version: '1.0'
+version: '1.1'
 fecha: 2026-12-21
 estado: ACTIVO
 descripcion: 'Visores de contenido: texto, Markdown con enlaces wiki, imágenes, HTML, CSV, PDF y Excel.'
@@ -117,9 +117,10 @@ Los archivos desconocidos muestran un aviso de que el formato todavía no se pue
 - [x] Visor de HTML.
 - [x] Visor de hojas de cálculo (`xlsx`/`xls` y `csv`).
 - [x] Enlaces wiki de solo lectura (detalle en `docs/SPEC - ENLACES-WIKI.md`).
-- [ ] Sistema de temas completo (detalle en `docs/SPEC - SISTEMA-DE-TEMAS.md`, por crear).
+- [x] Sistema de temas: 4 temas integrados y temas personalizados (detalle en
+      `docs/SPEC - SISTEMA-DE-TEMAS.md`). Queda el tema nuevo propio (T5), a la espera de la paleta.
 - [ ] Atajos de teclado y accesibilidad básica.
 
 ## Pendiente en Fase 2
 
-_(Sistema de temas completo y atajos de teclado/accesibilidad.)_
+_(Tema nuevo propio (T5) y atajos de teclado/accesibilidad.)_
