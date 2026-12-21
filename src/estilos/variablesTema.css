@@ -3,11 +3,26 @@
  * Cada tema se aplica con el atributo `data-tema` en <html>.
  * Este archivo es el único lugar con colores literales: el resto de estilos usa estos tokens.
  * El tema oscuro es el valor por defecto.
+ *
+ * Temas incluidos: oscuro, claro, vivero, nautilus, akkoro y samjoko.
+ * Los tokens del lightbox y de documento/backdrop son iguales en todos los temas y viven en :root.
  */
 :root {
   --espaciado-base: 8px;
   --tipografia-base: 'Segoe UI', system-ui, sans-serif;
   --tamano-texto-base: 14px;
+
+  /* Tokens comunes a todos los temas */
+  --color-fondo-documento: #ffffff;
+  --color-fondo-backdrop: rgba(0, 0, 0, 0.5);
+  --color-fondo-backdrop-lightbox: rgba(0, 0, 0, 0.7);
+  --color-fondo-lightbox: rgba(15, 15, 15, 0.94);
+  --color-fondo-barra-lightbox: rgba(0, 0, 0, 0.55);
+  --color-borde-lightbox: rgba(255, 255, 255, 0.12);
+  --color-texto-lightbox: #f0f0f0;
+  --color-texto-lightbox-secundario: #d0d0d0;
+  --color-hover-lightbox: rgba(255, 255, 255, 0.12);
+  --color-borde-hover-lightbox: rgba(255, 255, 255, 0.2);
 }
 
 /* =========================
@@ -25,9 +40,6 @@
   --color-fondo-panel: #252526;
   --color-fondo-activo: #3d3d3d;
   --color-fondo-destacado: #2a3d31;
-  --color-fondo-documento: #ffffff;
-  --color-fondo-backdrop: rgba(0, 0, 0, 0.5);
-  --color-fondo-backdrop-lightbox: rgba(0, 0, 0, 0.7);
 
   /* --- Texto --- */
   --color-texto-principal: #cccccc;
@@ -71,15 +83,6 @@
   --sombra-flotante: 0 4px 12px rgba(0, 0, 0, 0.35);
   --sombra-documento: 0 2px 10px rgba(0, 0, 0, 0.35);
   --sombra-miniatura: 0 1px 4px rgba(0, 0, 0, 0.3);
-
-  /* --- Lightbox de imágenes (fondo oscuro fijo para destacar la imagen) --- */
-  --color-fondo-lightbox: rgba(15, 15, 15, 0.94);
-  --color-fondo-barra-lightbox: rgba(0, 0, 0, 0.55);
-  --color-borde-lightbox: rgba(255, 255, 255, 0.12);
-  --color-texto-lightbox: #f0f0f0;
-  --color-texto-lightbox-secundario: #d0d0d0;
-  --color-hover-lightbox: rgba(255, 255, 255, 0.12);
-  --color-borde-hover-lightbox: rgba(255, 255, 255, 0.2);
 }
 
 /* =========================
@@ -96,9 +99,6 @@
   --color-fondo-panel: #f3f3f3;
   --color-fondo-activo: #dcdcdc;
   --color-fondo-destacado: #e3efe7;
-  --color-fondo-documento: #ffffff;
-  --color-fondo-backdrop: rgba(0, 0, 0, 0.5);
-  --color-fondo-backdrop-lightbox: rgba(0, 0, 0, 0.7);
 
   /* --- Texto --- */
   --color-texto-principal: #2e2e2e;
@@ -142,13 +142,240 @@
   --sombra-flotante: 0 4px 12px rgba(0, 0, 0, 0.35);
   --sombra-documento: 0 2px 10px rgba(0, 0, 0, 0.35);
   --sombra-miniatura: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
 
-  /* --- Lightbox de imágenes (fondo oscuro fijo para destacar la imagen) --- */
-  --color-fondo-lightbox: rgba(15, 15, 15, 0.94);
-  --color-fondo-barra-lightbox: rgba(0, 0, 0, 0.55);
-  --color-borde-lightbox: rgba(255, 255, 255, 0.12);
-  --color-texto-lightbox: #f0f0f0;
-  --color-texto-lightbox-secundario: #d0d0d0;
-  --color-hover-lightbox: rgba(255, 255, 255, 0.12);
-  --color-borde-hover-lightbox: rgba(255, 255, 255, 0.2);
+/* =========================
+   Tema Vivero (claro, natural)
+========================= */
+:root[data-tema='vivero'] {
+  color-scheme: light;
+
+  /* --- Fondos --- */
+  --color-fondo-principal: #eef2ec;
+  --color-fondo-secundario: #e6ece4;
+  --color-fondo-elevado: #dde5dd;
+  --color-fondo-editor: #f3f6f2;
+  --color-fondo-panel: #e9eee8;
+  --color-fondo-activo: #d3dbd3;
+  --color-fondo-destacado: #dfead7;
+
+  /* --- Texto --- */
+  --color-texto-principal: #2f3a2f;
+  --color-texto-secundario: #556255;
+  --color-texto-inactivo: #8a958a;
+  --color-texto-sobre-acento: #1f2a1f;
+  --color-texto-sobre-error: #ffffff;
+
+  /* --- Bordes --- */
+  --color-borde: #c7d1c7;
+  --color-borde-suave: #d8e0d8;
+  --color-borde-fuerte: #b8c2b8;
+
+  /* --- Acento y estados --- */
+  --color-acento: #7a9b5f;
+  --color-error: #b86a63;
+  --color-aviso: #b8a44a;
+  --color-info: #6f8f8a;
+  --color-exito: #6f9c6a;
+  --color-resaltado-busqueda: rgba(255, 209, 102, 0.5);
+
+  /* --- Pestañas --- */
+  --color-pestana-activa-fondo: #eef2ec;
+  --color-pestana-activa-borde: #7a9b5f;
+  --color-pestana-inactiva-fondo: #e3e9e2;
+  --color-pestana-inactiva-texto: #556255;
+
+  /* --- Cabecera e iconos --- */
+  --color-cabecera-fondo: #dfe6de;
+  --color-icono: #3a463a;
+  --color-icono-activo: #2f3a2f;
+  --color-icono-inactivo: #7a857a;
+
+  /* --- Barra lateral y desplazamiento --- */
+  --color-item-hover: #dde5dd;
+  --color-item-activo: #d3dbd3;
+  --color-scrollbar: #c3cec3;
+  --color-scrollbar-hover: #b1bcb1;
+
+  /* --- Sombras --- */
+  --sombra-flotante: 0 4px 12px rgba(0, 0, 0, 0.18);
+  --sombra-documento: 0 2px 10px rgba(0, 0, 0, 0.2);
+  --sombra-miniatura: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+
+/* =========================
+   Tema Nautilus (claro cálido, sin blancos)
+========================= */
+:root[data-tema='nautilus'] {
+  color-scheme: light;
+
+  /* --- Fondos --- */
+  --color-fondo-principal: #f6f1eb;
+  --color-fondo-secundario: #efe8e2;
+  --color-fondo-elevado: #e9e1db;
+  --color-fondo-editor: #f9f5f0;
+  --color-fondo-panel: #f4eee8;
+  --color-fondo-activo: #e2d8d2;
+  --color-fondo-destacado: #f1d5cf;
+
+  /* --- Texto --- */
+  --color-texto-principal: #3a2f2b;
+  --color-texto-secundario: #6b5a54;
+  --color-texto-inactivo: #a08f88;
+  --color-texto-sobre-acento: #ffffff;
+  --color-texto-sobre-error: #ffffff;
+
+  /* --- Bordes --- */
+  --color-borde: #d6c7c0;
+  --color-borde-suave: #e4d7d1;
+  --color-borde-fuerte: #cbbab3;
+
+  /* --- Acento y estados --- */
+  --color-acento: #c45b55;
+  --color-error: #c94b47;
+  --color-aviso: #c28a3a;
+  --color-info: #b35d7a;
+  --color-exito: #7a9c6c;
+  --color-resaltado-busqueda: rgba(255, 209, 102, 0.5);
+
+  /* --- Pestañas --- */
+  --color-pestana-activa-fondo: #f6f1eb;
+  --color-pestana-activa-borde: #c45b55;
+  --color-pestana-inactiva-fondo: #ede5df;
+  --color-pestana-inactiva-texto: #6b5a54;
+
+  /* --- Cabecera e iconos --- */
+  --color-cabecera-fondo: #e7ddd7;
+  --color-icono: #4a3f3a;
+  --color-icono-activo: #3a2f2b;
+  --color-icono-inactivo: #8c7a73;
+
+  /* --- Barra lateral y desplazamiento --- */
+  --color-item-hover: #e9e1db;
+  --color-item-activo: #e2d8d2;
+  --color-scrollbar: #d0c2bb;
+  --color-scrollbar-hover: #bdaea7;
+
+  /* --- Sombras --- */
+  --sombra-flotante: 0 4px 12px rgba(0, 0, 0, 0.18);
+  --sombra-documento: 0 2px 10px rgba(0, 0, 0, 0.2);
+  --sombra-miniatura: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+
+/* =========================
+   Tema Akkoro (oscuro cyberpunk)
+========================= */
+:root[data-tema='akkoro'] {
+  color-scheme: dark;
+
+  /* --- Fondos --- */
+  --color-fondo-principal: #1b1524;
+  --color-fondo-secundario: #221a2e;
+  --color-fondo-elevado: #2c233b;
+  --color-fondo-editor: #1f1828;
+  --color-fondo-panel: #241d31;
+  --color-fondo-activo: #352b47;
+  --color-fondo-destacado: #3f2f5a;
+
+  /* --- Texto --- */
+  --color-texto-principal: #e6d9ff;
+  --color-texto-secundario: #b8a6d6;
+  --color-texto-inactivo: #8c7aa3;
+  --color-texto-sobre-acento: #1b1524;
+  --color-texto-sobre-error: #ffffff;
+
+  /* --- Bordes --- */
+  --color-borde: #3a2d4f;
+  --color-borde-suave: #4a3a63;
+  --color-borde-fuerte: #2e2340;
+
+  /* --- Acento y estados --- */
+  --color-acento: #b45cff;
+  --color-error: #d46a8c;
+  --color-aviso: #c7a84a;
+  --color-info: #7a8cff;
+  --color-exito: #7acfa3;
+  --color-resaltado-busqueda: rgba(255, 209, 102, 0.5);
+
+  /* --- Pestañas --- */
+  --color-pestana-activa-fondo: #1f1828;
+  --color-pestana-activa-borde: #b45cff;
+  --color-pestana-inactiva-fondo: #2a2238;
+  --color-pestana-inactiva-texto: #b8a6d6;
+
+  /* --- Cabecera e iconos --- */
+  --color-cabecera-fondo: #2d2440;
+  --color-icono: #d8c8ff;
+  --color-icono-activo: #e6d9ff;
+  --color-icono-inactivo: #9d8ab8;
+
+  /* --- Barra lateral y desplazamiento --- */
+  --color-item-hover: #2c233b;
+  --color-item-activo: #352b47;
+  --color-scrollbar: #4a3a63;
+  --color-scrollbar-hover: #5a4a75;
+
+  /* --- Sombras --- */
+  --sombra-flotante: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --sombra-documento: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --sombra-miniatura: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================
+   Tema Samjoko (oscuro grafito cálido)
+========================= */
+:root[data-tema='samjoko'] {
+  color-scheme: dark;
+
+  /* --- Fondos --- */
+  --color-fondo-principal: #0f0f11;
+  --color-fondo-secundario: #151518;
+  --color-fondo-elevado: #1f1f23;
+  --color-fondo-editor: #121214;
+  --color-fondo-panel: #18181b;
+  --color-fondo-activo: #26262b;
+  --color-fondo-destacado: #2e2e33;
+
+  /* --- Texto --- */
+  --color-texto-principal: #e5e3df;
+  --color-texto-secundario: #b9b6b2;
+  --color-texto-inactivo: #8c8986;
+  --color-texto-sobre-acento: #0f0f11;
+  --color-texto-sobre-error: #ffffff;
+
+  /* --- Bordes --- */
+  --color-borde: #2c2c30;
+  --color-borde-suave: #3a3a3f;
+  --color-borde-fuerte: #1f1f23;
+
+  /* --- Acento y estados --- */
+  --color-acento: #d47a2c;
+  --color-error: #c45b55;
+  --color-aviso: #d49b3a;
+  --color-info: #6f7f9c;
+  --color-exito: #6a9c7a;
+  --color-resaltado-busqueda: rgba(255, 224, 138, 0.5);
+
+  /* --- Pestañas --- */
+  --color-pestana-activa-fondo: #121214;
+  --color-pestana-activa-borde: #d47a2c;
+  --color-pestana-inactiva-fondo: #1a1a1d;
+  --color-pestana-inactiva-texto: #b9b6b2;
+
+  /* --- Cabecera e iconos --- */
+  --color-cabecera-fondo: #1c1c20;
+  --color-icono: #dcd9d4;
+  --color-icono-activo: #e5e3df;
+  --color-icono-inactivo: #8c8986;
+
+  /* --- Barra lateral y desplazamiento --- */
+  --color-item-hover: #1f1f23;
+  --color-item-activo: #26262b;
+  --color-scrollbar: #3a3a3f;
+  --color-scrollbar-hover: #4a4a50;
+
+  /* --- Sombras --- */
+  --sombra-flotante: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --sombra-documento: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --sombra-miniatura: 0 1px 4px rgba(0, 0, 0, 0.3);
 }

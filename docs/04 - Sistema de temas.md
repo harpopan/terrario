@@ -1,8 +1,8 @@
 # Sistema de temas
 
-> Estado: análisis de los temas de origen (T1) y contrato de tokens de Terrario (T2) hechos.
-> Recoge los temas de `tmp/themes.css` (app externa), su equivalencia con los tokens de Terrario y
-> el plan por etapas para integrarlos y, más adelante, crear temas propios.
+> Estado: análisis de los temas de origen (T1), contrato de tokens (T2) e integración de los 4
+> temas existentes (T3) hechos. Recoge los temas de `tmp/themes.css` (app externa), su equivalencia
+> con los tokens de Terrario y el plan por etapas para integrarlos y crear temas propios.
 
 ## Temas de origen (`tmp/themes.css`)
 
@@ -51,6 +51,39 @@ Terrario hoy tiene 8 tokens de color. Esta es la equivalencia directa con el arc
 | Acento                    | `--color-acento`        | `--color-acento`           |
 | Error                     | `--estado-error`        | `--color-error`            |
 
+## Temas integrados (T3, hecho)
+
+`variablesTema.css` define los 6 temas con `data-tema`: `oscuro`, `claro`, `vivero`, `nautilus`,
+`akkoro` y `samjoko`. Todos están registrados en `TEMAS_DISPONIBLES` (`estadoTemas.ts`) con su
+`modo` (claro u oscuro).
+
+Mapeo aplicado desde el archivo de origen:
+
+| Origen                                | Terrario                                                  |
+| ------------------------------------- | --------------------------------------------------------- |
+| `fondo-principal`                     | `--color-fondo-principal`                                 |
+| `fondo-barra-lateral`                 | `--color-fondo-secundario`                                |
+| `fondo-hover`                         | `--color-fondo-elevado`                                   |
+| `fondo-editor/panel/activo/destacado` | `--color-fondo-editor/panel/activo/destacado`             |
+| `texto-primario/secundario/inactivo`  | `--color-texto-principal/secundario/inactivo`             |
+| `borde-interfaz/suave/fuerte`         | `--color-borde/suave/fuerte`                              |
+| `color-acento`                        | `--color-acento`                                          |
+| `estado-error/warning/info/exito`     | `--color-error/aviso/info/exito`                          |
+| `tab-*`                               | `--color-pestana-*`                                       |
+| `barra-superior-*`                    | `--color-cabecera-fondo`, `--color-icono-activo/inactivo` |
+| `color-icono`                         | `--color-icono`                                           |
+| `sidebar-item-*`                      | `--color-item-hover/activo`                               |
+| `color-scrollbar*`                    | `--color-scrollbar*`                                      |
+| `grafo-arista-resaltada`              | `--color-resaltado-busqueda` (al 50%)                     |
+
+- `grafo-*` (salvo la arista) y `semillero-*` no se integran. `mapa-*` queda reservado para la
+  Fase 3.
+- **Contraste**: `--color-texto-sobre-acento` se ajusta por tema: oscuro y nautilus usan blanco;
+  Vivero (`#1f2a1f`), Akkoro (`#1b1524`) y Samjoko (`#0f0f11`) usan texto oscuro porque sus
+  acentos claros no dan contraste suficiente con blanco.
+- Los tokens comunes a todos los temas (documento, backdrop y lightbox) viven en `:root`.
+- Los temas nuevos siguen disponibles para T4 (selector) sin cambios en las fórmulas.
+
 ## Contrato de tokens (T2, hecho)
 
 `src/estilos/variablesTema.css` es el único archivo con colores literales. Tokens disponibles:
@@ -75,6 +108,9 @@ Terrario hoy tiene 8 tokens de color. Esta es la equivalencia directa con el arc
   `--color-borde-lightbox`, `--color-texto-lightbox`, `--color-texto-lightbox-secundario`,
   `--color-hover-lightbox`, `--color-borde-hover-lightbox`.
 - **No de color**: `--espaciado-base`, `--tipografia-base`, `--tamano-texto-base`.
+
+Los tokens comunes a todos los temas (documento, backdrop y lightbox) están en `:root` y no se
+repiten por tema; las sombras se definen por tema (más claras en los temas claros).
 
 Cada `DefinicionTema` incluye ahora `modo` (`claro` u `oscuro`) para elegir el tema de CodeMirror
 (`obtenerModoTema` en `estadoTemas.ts`). Los tokens aún sin uso en componentes
@@ -103,7 +139,8 @@ El detalle con criterios de salida está en `docs/ROADMAP.md`, sección «Bloque
 1. **T1 — Análisis** (hecho): inventario y mapa de equivalencias (este documento).
 2. **T2 — Contrato de tokens** (hecho): `variablesTema.css` ampliado, `oscuro` y `claro` migrados
    sin cambiar su aspecto y sin colores fijos en `estilosGlobales.css`.
-3. **T3 — Integrar los 4 temas existentes**: Vivero, Nautilus, Akkoro y Samjoko con `data-tema`.
+3. **T3 — Integrar los 4 temas existentes** (hecho): Vivero, Nautilus, Akkoro y Samjoko con
+   `data-tema`.
 4. **T4 — Selector de temas**: lista con nombre y muestra, persistencia y modo claro/oscuro.
 5. **T5 — Tema nuevo propio**: paleta nueva con el mismo contrato.
 6. **T6 — Temas personalizados**: crear, editar, importar y exportar temas propios.

@@ -1,10 +1,14 @@
 import { create } from 'zustand'
 import type { DefinicionTema, ModoTema, NombreTema } from '../tipos/tema'
 
-/** Temas base disponibles en la Fase 1. */
+/** Temas disponibles: los base de la Fase 1 y los integrados de la app externa. */
 export const TEMAS_DISPONIBLES: DefinicionTema[] = [
   { id: 'oscuro', nombre: 'Oscuro', modo: 'oscuro' },
   { id: 'claro', nombre: 'Claro', modo: 'claro' },
+  { id: 'vivero', nombre: 'Vivero', modo: 'claro' },
+  { id: 'nautilus', nombre: 'Nautilus', modo: 'claro' },
+  { id: 'akkoro', nombre: 'Akkoro', modo: 'oscuro' },
+  { id: 'samjoko', nombre: 'Samjoko', modo: 'oscuro' },
 ]
 
 const CLAVE_TEMA_GUARDADO = 'terrario:tema'

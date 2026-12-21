@@ -93,7 +93,7 @@ personalizados. Análisis e inventario en `docs/04 - Sistema de temas.md`.
       cambiar su aspecto. Eliminar o justificar los colores fijos de `estilosGlobales.css`.
       **Criterio de salida:** todos los componentes usan tokens de tema; `oscuro` y `claro` se ven
       igual que antes.
-- [ ] **T3 — Integrar los 4 temas existentes.** Añadir Vivero, Nautilus, Akkoro y Samjoko con
+- [x] **T3 — Integrar los 4 temas existentes.** Añadir Vivero, Nautilus, Akkoro y Samjoko con
       `data-tema` mapeando las variables de origen al contrato de T2. No se integran `grafo-*` ni
       `semillero-*`; `mapa-*` se reserva para la Fase 3. Ajustar contrastes (texto de botones sobre
       acento) y añadir el campo `modo` (claro/oscuro) a cada tema.

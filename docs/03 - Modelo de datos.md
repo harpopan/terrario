@@ -31,7 +31,7 @@
 ### Tema — `tema.ts`
 
 - `ModoTema`: `'claro' | 'oscuro'` (modo de color para controles nativos y CodeMirror).
-- `NombreTema`: `'oscuro' | 'claro'`.
+- `NombreTema`: `'oscuro' | 'claro' | 'vivero' | 'nautilus' | 'akkoro' | 'samjoko'`.
 - `DefinicionTema`: `id`, `nombre` legible y `modo`. Los temas base están en
   `src/estado/estadoTemas.ts`; `obtenerModoTema(nombre)` devuelve el modo de un tema.
 
