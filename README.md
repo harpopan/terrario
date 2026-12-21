@@ -19,7 +19,7 @@ toda la documentación visible a la vez, en un entorno con apariencia de Visual 
 - **Fase 4 — Empaquetado y distribución:** en curso (icono definitivo hecho; instalables y firma
   pendientes).
 
-Consulta `docs/ROADMAP.md` para el detalle de tareas y criterios de salida.
+Consulta `docs/PROY - ROADMAP.md` para el detalle de tareas y criterios de salida.
 
 ## Qué puedes hacer ahora
 

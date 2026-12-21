@@ -1,3 +1,12 @@
+---
+version: '1.0'
+fecha: 2026-12-21
+estado: ACTIVO
+descripcion: 'Tipos del dominio, stores de Zustand, comandos de Tauri y persistencia local.'
+area: arquitectura
+audiencia: desarrollador
+---
+
 # Modelo de datos, estado y persistencia
 
 > Documenta los tipos del dominio, los stores de Zustand, los comandos del backend y lo que se

@@ -1,7 +1,16 @@
+---
+version: '1.0'
+fecha: 2026-12-21
+estado: ACTIVO
+descripcion: 'Render y navegación de enlaces wiki en modo solo lectura.'
+area: visores
+audiencia: desarrollador
+---
+
 # Enlaces wiki (`[[...]]`)
 
 > Los enlaces wiki se **renderizan y navegan en modo solo lectura**. El enlazado y la edición se
-> hacen en la app externa tipo Obsidian (ver `docs/01 - Decisiones.md`).
+> hacen en la app externa tipo Obsidian (ver `docs/REF - DECISIONES.md`).
 
 ## Sintaxis admitida
 

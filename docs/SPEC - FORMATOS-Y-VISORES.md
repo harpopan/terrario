@@ -1,3 +1,12 @@
+---
+version: '1.0'
+fecha: 2026-12-21
+estado: ACTIVO
+descripcion: 'Visores de contenido: texto, Markdown con enlaces wiki, imágenes, HTML, CSV, PDF y Excel.'
+area: visores
+audiencia: desarrollador
+---
+
 # Formatos y visores
 
 > Detalle de los visores de contenido de Terrario. Refleja el estado real del código en la
@@ -52,7 +61,7 @@ Los archivos desconocidos muestran un aviso de que el formato todavía no se pue
   guardado de lo pendiente al cerrar la pestaña o cambiar de contenido, mediante
   `escribir_archivo_de_texto` (solo notas `.md`/`.markdown` existentes dentro de la bóveda).
 - Enlaces wiki `[[...]]`: se convierten y navegan en modo solo lectura (detalle en
-  `docs/05 - Enlaces wiki.md`). Al hacer clic se abre la nota destino como nueva pestaña de la
+  `docs/SPEC - ENLACES-WIKI.md`). Al hacer clic se abre la nota destino como nueva pestaña de la
   tarjeta activa o en la primera tarjeta vacía.
 - Pendiente en Fase 2: callouts.
 
@@ -107,8 +116,8 @@ Los archivos desconocidos muestran un aviso de que el formato todavía no se pue
 - [x] Visor de PDF.
 - [x] Visor de HTML.
 - [x] Visor de hojas de cálculo (`xlsx`/`xls` y `csv`).
-- [x] Enlaces wiki de solo lectura (detalle en `docs/05 - Enlaces wiki.md`).
-- [ ] Sistema de temas completo (detalle en `docs/04 - Sistema de temas.md`, por crear).
+- [x] Enlaces wiki de solo lectura (detalle en `docs/SPEC - ENLACES-WIKI.md`).
+- [ ] Sistema de temas completo (detalle en `docs/SPEC - SISTEMA-DE-TEMAS.md`, por crear).
 - [ ] Atajos de teclado y accesibilidad básica.
 
 ## Pendiente en Fase 2

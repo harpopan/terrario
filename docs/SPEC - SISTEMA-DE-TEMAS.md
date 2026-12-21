@@ -1,3 +1,12 @@
+---
+version: '1.0'
+fecha: 2026-12-21
+estado: ACTIVO
+descripcion: 'Temas de origen, contrato de tokens, temas personalizados e importación/exportación.'
+area: interfaz
+audiencia: desarrollador
+---
+
 # Sistema de temas
 
 > Estado: análisis de los temas de origen (T1), contrato de tokens (T2), integración de los 4 temas
@@ -34,7 +43,7 @@
 | Scrollbars            | Sí                  | Estilos de barra de desplazamiento                                                               |
 | Estados               | Sí                  | Error, aviso, información y éxito                                                                |
 | Iconos                | Sí                  | Color de iconos                                                                                  |
-| Grafo                 | No                  | El grafo de relaciones está descartado (`docs/01 - Decisiones.md`)                               |
+| Grafo                 | No                  | El grafo de relaciones está descartado (`docs/REF - DECISIONES.md`)                              |
 | Semillero             | No                  | Terrario no tiene tipos de nota ni semillero                                                     |
 | Mapas                 | Después             | Reservado para el extra «Mapas con pines» (Fase 3); el fondo, borde y badge encajan con tarjetas |
 
@@ -184,7 +193,7 @@ Cada `DefinicionTema` incluye ahora `modo` (`claro` u `oscuro`) para elegir el t
 
 ## Plan por etapas
 
-El detalle con criterios de salida está en `docs/ROADMAP.md`, sección «Bloque de Temas». Resumen:
+El detalle con criterios de salida está en `docs/PROY - ROADMAP.md`, sección «Bloque de Temas». Resumen:
 
 1. **T1 — Análisis** (hecho): inventario y mapa de equivalencias (este documento).
 2. **T2 — Contrato de tokens** (hecho): `variablesTema.css` ampliado, `oscuro` y `claro` migrados

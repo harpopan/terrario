@@ -1,29 +1,42 @@
+---
+version: '1.0'
+fecha: 2026-12-21
+estado: ACTIVO
+descripcion: 'Índice de toda la documentación de Terrario y punto de entrada para buscar.'
+area: documentacion
+audiencia: mixto
+---
+
 # ÍNDICE — Documentación de Terrario
 
 > **Este es el primer lugar donde buscar.** Aquí está listada toda la documentación del proyecto.
 > Si necesitas algo, localízalo en esta tabla antes de buscar en cualquier otro sitio.
 > Cuando añadas un documento nuevo, regístralo aquí.
 
+Los documentos de `docs/` llevan frontmatter con su versión, fecha, estado y descripción. La norma
+de nombres, prefijos, estados y frontmatter está en `AGENTS.md`, sección «Documentación y
+taxonomía». El estado de cada documento se consulta en su frontmatter, no se repite en esta tabla.
+
 ## Documentación de gestión y planificación
 
-| Archivo (ruta)              | Qué contiene                                                            | Cuándo consultarlo                          |
-| --------------------------- | ----------------------------------------------------------------------- | ------------------------------------------- |
-| `AGENTS.md` (raíz)          | Guía de gestión del proyecto, convenciones y flujo de trabajo           | Al empezar a trabajar en el repositorio     |
-| `docs/ROADMAP.md`           | Hoja de ruta por fases con tareas, estado y criterios de salida         | Para saber qué toca hacer ahora y qué sigue |
-| `docs/01 - Decisiones.md`   | Decisiones de producto y técnicas tomadas, formatos soportados y extras | Para no reabrir debates ya resueltos        |
-| `docs/02 - Arquitectura.md` | Arquitectura, estructura real de carpetas, flujos clave y convenciones  | Al diseñar o implementar código             |
+| Archivo (ruta)               | Qué contiene                                                            | Cuándo consultarlo                          |
+| ---------------------------- | ----------------------------------------------------------------------- | ------------------------------------------- |
+| `AGENTS.md` (raíz)           | Guía de gestión, convenciones de código y taxonomía de la documentación | Al empezar a trabajar en el repositorio     |
+| `docs/PROY - ROADMAP.md`     | Hoja de ruta por fases con tareas, estado y criterios de salida         | Para saber qué toca hacer ahora y qué sigue |
+| `docs/REF - DECISIONES.md`   | Decisiones de producto y técnicas tomadas, formatos soportados y extras | Para no reabrir debates ya resueltos        |
+| `docs/REF - ARQUITECTURA.md` | Arquitectura, estructura real de carpetas, flujos clave y convenciones  | Al diseñar o implementar código             |
 
 ## Documentación técnica
 
-| Archivo                           | Qué contiene                                                                             | Estado                               |
-| --------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------ |
-| `docs/03 - Modelo de datos.md`    | Tipos del dominio, stores de Zustand, comandos de Tauri y persistencia local             | Actualizado (Fase 2 en curso)        |
-| `docs/04 - Sistema de temas.md`   | Temas de origen, contrato de tokens, personalizados e import/export                      | Hecho excepto T5 (tema nuevo propio) |
-| `docs/05 - Enlaces wiki.md`       | Render y navegación de enlaces `[[...]]` en modo solo lectura                            | Hecho (Fase 2)                       |
-| `docs/06 - Formatos y visores.md` | Visores de contenido: texto, Markdown con enlaces wiki, imágenes, HTML, CSV, PDF y Excel | Al día (solo faltan temas y atajos)  |
+| Archivo                             | Qué contiene                                                                             | Cuándo consultarlo                        |
+| ----------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `docs/REF - MODELO-DE-DATOS.md`     | Tipos del dominio, stores de Zustand, comandos de Tauri y persistencia local             | Al tocar tipos, estado o comandos         |
+| `docs/SPEC - SISTEMA-DE-TEMAS.md`   | Temas de origen, contrato de tokens, temas personalizados e importación/exportación      | Al tocar temas, tokens o estilos          |
+| `docs/SPEC - ENLACES-WIKI.md`       | Render y navegación de enlaces wiki en modo solo lectura                                 | Al tocar enlaces wiki o el visor Markdown |
+| `docs/SPEC - FORMATOS-Y-VISORES.md` | Visores de contenido: texto, Markdown con enlaces wiki, imágenes, HTML, CSV, PDF y Excel | Al tocar formatos o visores de contenido  |
 
 ## Documentación orientada al usuario
 
-| Archivo            | Qué contiene                                                         | Estado                                                        |
-| ------------------ | -------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `README.md` (raíz) | Presentación, funciones disponibles, uso rápido y guía de desarrollo | Actualizado (Fase 2 en curso); instalación pendiente (Fase 4) |
+| Archivo            | Qué contiene                                                         | Cuándo consultarlo                          |
+| ------------------ | -------------------------------------------------------------------- | ------------------------------------------- |
+| `README.md` (raíz) | Presentación, funciones disponibles, uso rápido y guía de desarrollo | Al cambiar algo que afecte al usuario final |

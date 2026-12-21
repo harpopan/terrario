@@ -1,3 +1,12 @@
+---
+version: '1.0'
+fecha: 2026-12-21
+estado: ACTIVO
+descripcion: 'Hoja de ruta por fases de Terrario: tareas, prioridades y criterios de salida.'
+area: proyecto
+audiencia: agente
+---
+
 # ROADMAP — Terrario
 
 Hoja de ruta por fases. Cada fase tiene tareas, prioridad y un **criterio de salida** que debe
@@ -6,7 +15,7 @@ hasta cerrar la N.
 
 > **Enfoque:** Terrario es un **visualizador de sesión**. Muestra muchos documentos a la vez
 > (rol o videojuego); la gestión del conocimiento se hace en una app externa tipo Obsidian.
-> Ver `docs/01 - Decisiones.md` para el detalle del alcance.
+> Ver `docs/REF - DECISIONES.md` para el detalle del alcance.
 
 ---
 
@@ -72,7 +81,7 @@ Objetivo: ampliar los tipos de contenido y pulir la experiencia.
       (el enlazado se hace en la app externa).
 - [x] **Lightbox/zoom** de imágenes (clic para ampliar, útil para mapas).
 - [ ] **Sistema de temas completo**: crear/editar/importar/exportar temas propios. Plan por etapas en
-      la sección «Bloque de Temas» (`docs/04 - Sistema de temas.md`).
+      la sección «Bloque de Temas» (`docs/SPEC - SISTEMA-DE-TEMAS.md`).
 - [ ] Atajos de teclado y accesibilidad básica.
 
 **Criterio de salida:** la bóveda admite PDF, HTML y hojas de cálculo, los enlaces wiki se
@@ -82,11 +91,11 @@ renderizan y navegan, y la apariencia es personalizable.
 
 Objetivo: integrar con calma los 4 temas de la app externa (`tmp/themes.css`), unificar los tokens
 en castellano, añadir después un tema nuevo propio y, por último, el sistema completo de temas
-personalizados. Análisis e inventario en `docs/04 - Sistema de temas.md`.
+personalizados. Análisis e inventario en `docs/SPEC - SISTEMA-DE-TEMAS.md`.
 
 - [x] **T1 — Análisis de los temas de origen.** Inventario de `tmp/themes.css` (4 temas, 83
       variables cada uno), grupos que aplican a Terrario y mapa de equivalencias de tokens. Ver
-      `docs/04 - Sistema de temas.md`.
+      `docs/SPEC - SISTEMA-DE-TEMAS.md`.
 - [x] **T2 — Contrato de tokens de Terrario.** Ampliar `variablesTema.css` con un conjunto cerrado
       de tokens de interfaz en castellano (fondos, texto, bordes, acento, estados, pestañas,
       cabecera, barra lateral, scrollbar e iconos) y migrar `oscuro` y `claro` a ese contrato sin
@@ -105,7 +114,7 @@ personalizados. Análisis e inventario en `docs/04 - Sistema de temas.md`.
 - [ ] **T5 — Tema nuevo propio.** Crear un tema adicional con la paleta nueva (por definir),
       siguiendo el mismo contrato de tokens y revisando el contraste.
       **Criterio de salida:** el tema nuevo está disponible en el selector y documentado en
-      `docs/04 - Sistema de temas.md`.
+      `docs/SPEC - SISTEMA-DE-TEMAS.md`.
 - [x] **T6 — Temas personalizados.** Editor para crear y editar temas propios, e importar/exportar
       en JSON validado; se guardan en `localStorage` y conviven con los temas incluidos.
       **Criterio de salida:** crear un tema, exportarlo e importarlo en otra sesión.

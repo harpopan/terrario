@@ -19,11 +19,11 @@ PDF, HTML y hojas de cálculo) y tener todo el contenido abierto a la vez en un 
 
 1. **Primero consulta `docs/INDICE - Documentación.md`.** Ahí está listada toda la documentación
    del proyecto. Es el mapa del conocimiento del repositorio: si buscas algo, empieza siempre ahí.
-2. Para decisiones de producto o diseño ya tomadas, mira `docs/01 - Decisiones.md`.
-3. Para saber en qué fase estamos y qué toca ahora, mira `docs/ROADMAP.md`.
-4. Para entender la arquitectura y las convenciones técnicas, mira `docs/02 - Arquitectura.md`.
-5. Para tipos, stores, comandos de Tauri y persistencia, mira `docs/03 - Modelo de datos.md`.
-6. Para el detalle de formatos y visores, mira `docs/06 - Formatos y visores.md`.
+2. Para decisiones de producto o diseño ya tomadas, mira `docs/REF - DECISIONES.md`.
+3. Para saber en qué fase estamos y qué toca ahora, mira `docs/PROY - ROADMAP.md`.
+4. Para entender la arquitectura y las convenciones técnicas, mira `docs/REF - ARQUITECTURA.md`.
+5. Para tipos, stores, comandos de Tauri y persistencia, mira `docs/REF - MODELO-DE-DATOS.md`.
+6. Para el detalle de formatos y visores, mira `docs/SPEC - FORMATOS-Y-VISORES.md`.
 
 ## Tecnología
 
@@ -31,10 +31,11 @@ PDF, HTML y hojas de cálculo) y tener todo el contenido abierto a la vez en un 
 - Framework de UI: **React + TypeScript + Vite**.
 - Estado: **Zustand**. Editor Markdown: **CodeMirror 6** (`@uiw/react-codemirror`). Renderizado
   Markdown: **react-markdown + remark-gfm**. Arrastre: **dnd-kit**. Iconos: **Lucide React**.
-- Visores implementados: Markdown, texto plano e imágenes (con lightbox, zoom y arrastre).
-  Pendientes (Fase 2): PDF (`react-pdf`), HTML y hojas de cálculo (por decidir).
-- Ver detalle de dependencias, estructura y flujos en `docs/02 - Arquitectura.md` y
-  `docs/03 - Modelo de datos.md`.
+- Visores implementados: Markdown (con enlaces wiki), texto plano, imágenes (con lightbox, zoom y
+  arrastre), HTML, CSV, PDF (`react-pdf`) y hojas de cálculo (`xlsx`).
+- Temas: sistema de temas con 4 temas integrados, temas personalizados e importación/exportación.
+- Ver detalle de dependencias, estructura y flujos en `docs/REF - ARQUITECTURA.md` y
+  `docs/REF - MODELO-DE-DATOS.md`.
 
 ## Convenciones de código (OBLIGATORIAS)
 
@@ -60,17 +61,98 @@ Terrario/
 ├── AGENTS.md                     # Este archivo
 ├── README.md                     # Orientado a usuarios finales
 ├── assets/                       # Recursos originales (logo oficial de la app)
-├── docs/                         # Documentación del proyecto
-│   ├── INDICE - Documentación.md # Índice de toda la documentación (buscar aquí primero)
-│   ├── ROADMAP.md                # Hoja de ruta por fases
-│   ├── 01 - Decisiones.md        # Decisiones de producto y técnicas
-│   ├── 02 - Arquitectura.md          # Arquitectura y convenciones técnicas
-│   ├── 03 - Modelo de datos.md       # Tipos, estado, comandos y persistencia
-│   └── 06 - Formatos y visores.md    # Detalle de los visores de contenido
+├── docs/                                # Documentación del proyecto (solo el índice en la raíz)
+│   ├── INDICE - Documentación.md        # Índice de toda la documentación (buscar aquí primero)
+│   ├── PROY - ROADMAP.md                # Hoja de ruta por fases
+│   ├── REF - DECISIONES.md              # Decisiones de producto y técnicas
+│   ├── REF - ARQUITECTURA.md            # Arquitectura y convenciones técnicas
+│   ├── REF - MODELO-DE-DATOS.md         # Tipos, estado, comandos y persistencia
+│   ├── SPEC - SISTEMA-DE-TEMAS.md       # Temas, tokens y temas personalizados
+│   ├── SPEC - ENLACES-WIKI.md           # Enlaces wiki en solo lectura
+│   └── SPEC - FORMATOS-Y-VISORES.md     # Detalle de los visores de contenido
 ├── src/                          # Frontend (TypeScript + React)
 ├── src-tauri/                    # Backend Tauri (Rust mínimo) + iconos
 └── package.json
 ```
+
+## Documentación y taxonomía (OBLIGATORIA)
+
+Principio: **el prefijo dice qué es un documento, el nombre lo describe, el frontmatter dice su
+estado y versión, y el índice dice dónde está.** La norma vive en este archivo; `docs/` solo tiene
+un nivel (no hay subcarpetas ni histórico mientras el proyecto tenga pocos documentos).
+
+### Nombres y prefijos
+
+Formato de los documentos nuevos de `docs/`: `PREFIJO - Nombre-Descritivo.md` (mayúsculas y guiones
+en el nombre). Los nombres existentes se mantienen para no romper enlaces.
+
+| Prefijo  | Tipo           | Uso en Terrario                                                              |
+| -------- | -------------- | ---------------------------------------------------------------------------- |
+| `INDICE` | Índice         | Mapa de toda la documentación (`docs/`)                                      |
+| `PROY`   | Proyecto       | Hoja de ruta por fases y planificación                                       |
+| `REF`    | Referencia     | Documentación técnica de consulta: decisiones, arquitectura, modelo de datos |
+| `SPEC`   | Especificación | Contrato técnico o funcional activo: temas, enlaces wiki, visores            |
+| `GUIA`   | Guía           | Procedimientos y normativas de trabajo (si hiciera falta)                    |
+| `IDEA`   | Idea           | Propuestas y exploración (estado `PROPUESTA`)                                |
+| `NOTA`   | Nota           | Apunte breve o contexto                                                      |
+| `LOG`    | Bitácora       | Historial de trabajo o transcripción                                         |
+| `ANEXO`  | Anexo          | Detalle complementario de otro documento                                     |
+
+Solo se usan prefijos de esta tabla. `MAP`, `GRAF`, `PROMPT`, `CHK`, `DOC`, `PLAN` y el kit de
+bóvedas de usuario no aplican a Terrario; si se necesitan, se añaden antes a esta tabla.
+
+### Frontmatter
+
+Todos los documentos de `docs/` empiezan con este frontmatter YAML:
+
+```yaml
+---
+version: '1.0'
+fecha: 2026-12-21
+estado: ACTIVO
+descripcion: 'Resumen breve del contenido'
+area: arquitectura
+---
+```
+
+- `version`: `MAYOR.MENOR` **entre comillas**. Sube la menor con cada cambio de contenido y la mayor
+  cuando se reescribe o cambia el alcance.
+- `fecha`: fecha del último cambio de contenido (la que acompaña a `version`).
+- `estado`: `ACTIVO`, `PROPUESTA`, `COMPLETADO` u `OBSOLETO` (ver abajo).
+- `descripcion`: entre comillas si contiene `: ` o ` #`.
+- Opcionales: `ultima_revision` (fecha de contraste sin cambio de contenido), `area` (texto libre:
+  `arquitectura`, `interfaz`, `visores`, `producto`, `proyecto`, `documentacion`…), `audiencia`
+  (`agente`, `desarrollador`, `usuario` o `mixto`), `aliases`, `tags`.
+- **Sin `tipo`**: la clase del documento la da el prefijo del nombre.
+- El frontmatter es la **única fuente de versión y fecha**. No añadas pies ni cabeceras con
+  `**Versión**`, `**Fecha**` o `**Última actualización**`; el historial lo da git.
+- `AGENTS.md`, `README.md` y este tipo de archivos de raíz no llevan frontmatter de taxonomía.
+
+### Estados de documento
+
+| Estado       | Significado                                                 |
+| ------------ | ----------------------------------------------------------- |
+| `ACTIVO`     | Vigente y actualizado                                       |
+| `PROPUESTA`  | En evaluación o pendiente de aprobación                     |
+| `COMPLETADO` | Plan o tarea finalizada (normalmente queda como referencia) |
+| `OBSOLETO`   | Sustituido o sin vigencia; se elimina o se marca como tal   |
+
+En `docs/` solo debe haber documentos `ACTIVO` o `PROPUESTA`. Si un documento deja de valer, se
+marca `OBSOLETO` y se retira del índice en el mismo cambio.
+
+### Reglas de convivencia
+
+- **Un solo dueño por dato**: el ROADMAP es dueño de las fases y estados de tareas; las decisiones
+  en `REF - DECISIONES.md`; los contratos técnicos en su `SPEC` o `REF`; la presentación para el
+  usuario final en `README.md`. El resto de documentos **enlazan** a la fuente en vez de repetirla.
+- Los `INDICE` son navegación: no repiten el estado ni la versión de cada documento.
+- Enlaces entre documentos: rutas relativas dentro de `docs/` y ruta desde la raíz (`docs/…`) en
+  `AGENTS.md` y `README.md`; si se renombra un documento, se actualizan todos los enlaces en el
+  mismo cambio.
+- **Glosario de iconos** en documentos de gestión: ✅ completado, 🔄 en progreso, ⏳ pendiente,
+  ⚠️ advertencia o limitación, 🔴 prioridad crítica, 🟡 prioridad alta, 🟢 prioridad media,
+  🔵 prioridad baja, ⚪ archivado o histórico. Un documento puede declarar su propia leyenda y
+  entonces manda la suya.
 
 ## Comandos
 
@@ -89,11 +171,13 @@ Backend Rust: `cargo check` dentro de `src-tauri/`.
 ## Flujo de trabajo
 
 1. Antes de implementar, consulta el ROADMAP y la documentación relevante.
-2. Registra cada decisión nueva en `docs/01 - Decisiones.md`.
-3. Si creas documentación nueva, **añádela al índice** `docs/INDICE - Documentación.md`.
-4. Mantén el código en castellano y descriptivo.
-5. Cierra cada tarea dejando el README actualizado si afecta al usuario final.
-6. No hagas commits: al final de cada bloque de trabajo, propón el mensaje de commit para que lo
+2. Registra cada decisión nueva en `docs/REF - DECISIONES.md`.
+3. Al cambiar un documento de `docs/`, sube su `version` menor y actualiza `fecha` en el frontmatter.
+4. Si creas documentación nueva, usa `PREFIJO - Nombre-Descritivo.md`, añade el frontmatter y
+   **regístrala en el índice** `docs/INDICE - Documentación.md`.
+5. Mantén el código en castellano y descriptivo.
+6. Cierra cada tarea dejando el README actualizado si afecta al usuario final.
+7. No hagas commits: al final de cada bloque de trabajo, propón el mensaje de commit para que lo
    ejecute la persona usuaria.
 
 ## Reglas de calidad

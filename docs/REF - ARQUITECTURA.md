@@ -1,8 +1,17 @@
+---
+version: '1.0'
+fecha: 2026-12-21
+estado: ACTIVO
+descripcion: 'Arquitectura, estructura real de carpetas, flujos clave y convenciones técnicas.'
+area: arquitectura
+audiencia: desarrollador
+---
+
 # Arquitectura y convenciones técnicas
 
 > Arquitectura real de Terrario (Fase 1 completada, Fase 2 en curso). Las decisiones están en
-> `docs/01 - Decisiones.md`, el detalle de tipos, estado y comandos en
-> `docs/03 - Modelo de datos.md` y el de visores en `docs/06 - Formatos y visores.md`. Mantén este
+> `docs/REF - DECISIONES.md`, el detalle de tipos, estado y comandos en
+> `docs/REF - MODELO-DE-DATOS.md` y el de visores en `docs/SPEC - FORMATOS-Y-VISORES.md`. Mantén este
 > documento sincronizado con el código.
 
 ## Visión general
@@ -28,11 +37,13 @@ Terrario/
 ├── assets/                        # Recursos originales (logo oficial)
 ├── docs/
 │   ├── INDICE - Documentación.md
-│   ├── ROADMAP.md
-│   ├── 01 - Decisiones.md
-│   ├── 02 - Arquitectura.md
-│   ├── 03 - Modelo de datos.md
-│   └── 06 - Formatos y visores.md
+│   ├── PROY - ROADMAP.md
+│   ├── REF - DECISIONES.md
+│   ├── REF - ARQUITECTURA.md
+│   ├── REF - MODELO-DE-DATOS.md
+│   ├── SPEC - SISTEMA-DE-TEMAS.md
+│   ├── SPEC - ENLACES-WIKI.md
+│   └── SPEC - FORMATOS-Y-VISORES.md
 ├── src/
 │   ├── main.tsx                   # Inicio: tema, restauración de sesión y render
 │   ├── App.tsx                    # Cabecera, barra lateral, visualizador y DndContext
@@ -105,8 +116,8 @@ Terrario/
     └── icons/
 ```
 
-Los archivos previstos para el resto de la Fase 2 (sistema de temas y `docs/04 - Sistema de
-temas.md`, atajos de teclado) se crearán cuando se implementen esas tareas.
+Los archivos previstos para el resto de la Fase 2 (atajos de teclado) se crearán cuando se
+implementen esas tareas.
 
 ## Modelo de estado (resumen)
 
@@ -117,7 +128,7 @@ temas.md`, atajos de teclado) se crearán cuando se implementen esas tareas.
 - `estadoSesion`: restaura y guarda bóveda, distribución, tarjetas y pestaña activa en
   `localStorage`.
 
-Detalle completo de tipos, acciones y persistencia en `docs/03 - Modelo de datos.md`.
+Detalle completo de tipos, acciones y persistencia en `docs/REF - MODELO-DE-DATOS.md`.
 
 ## Comandos de Tauri
 
@@ -126,7 +137,7 @@ Detalle completo de tipos, acciones y persistencia en `docs/03 - Modelo de datos
 - **Contenido**: `leer_archivo_de_texto`, `escribir_archivo_de_texto`, `leer_imagen_de_boveda`,
   `leer_pdf_de_boveda`, `leer_hoja_de_calculo_de_boveda`.
 
-Los parámetros y validaciones de cada comando están en `docs/03 - Modelo de datos.md`.
+Los parámetros y validaciones de cada comando están en `docs/REF - MODELO-DE-DATOS.md`.
 
 ## Flujos clave
 
@@ -160,7 +171,7 @@ Los parámetros y validaciones de cada comando están en `docs/03 - Modelo de da
 - **Enlaces wiki**: `VisorMarkdown` convierte `[[...]]` a enlaces internos con
   `convertirEnlacesWikiAMarkdown` (`utilidades/enlacesWiki.ts`) antes de renderizar; al hacer clic,
   `resolverEnlaceWiki` busca el archivo en el árbol y lo abre con `abrirArchivo`. Si no existe,
-  muestra un aviso en la barra del visor. Detalle en `docs/05 - Enlaces wiki.md`.
+  muestra un aviso en la barra del visor. Detalle en `docs/SPEC - ENLACES-WIKI.md`.
 - **Editar Markdown**: `VisorMarkdown` carga la nota con `leer_archivo_de_texto`, muestra la vista
   renderizada por defecto y permite pasar a un editor CodeMirror 6. Los cambios se guardan con
   retardo de 800 ms, con `Ctrl/Cmd+S`, con el botón «Guardar ahora» y al desmontar la vista,
@@ -181,13 +192,13 @@ Los parámetros y validaciones de cada comando están en `docs/03 - Modelo de da
   flechas y acciones para temas personalizados). `estadoTemas` aplica `data-tema` en `<html>` y
   guarda la elección en `terrario:tema`; los temas personalizados se guardan en
   `terrario:temasPersonalizados` y se aplican como variables en línea. Integrados: oscuro, claro,
-  vivero, nautilus, akkoro y samjoko. Detalle en `docs/04 - Sistema de temas.md`.
+  vivero, nautilus, akkoro y samjoko. Detalle en `docs/SPEC - SISTEMA-DE-TEMAS.md`.
 - **Temas personalizados**: desde el selector, **Nuevo** abre `DialogoTemaPersonalizado` (nombre,
   modo y 36 tokens validados); **Importar** abre `DialogoImportarTema` (JSON validado); cada tema
   propio tiene editar, `DialogoExportarTema` y eliminar con confirmación.
 
 Pendiente en Fase 2: sistema de temas completo; atajos de teclado y accesibilidad. El detalle de
-los visores está en `docs/06 - Formatos y visores.md`.
+los visores está en `docs/SPEC - FORMATOS-Y-VISORES.md`.
 
 ## Visores de contenido
 
@@ -206,7 +217,7 @@ los visores está en `docs/06 - Formatos y visores.md`.
 - `variablesTema.css`: **único archivo con colores literales**. Tokens en castellano
   (`--color-fondo-principal`, `--color-acento`, `--color-pestana-activa-fondo`,
   `--color-texto-sobre-acento`, `--sombra-flotante`…, `--espaciado-base`) para el tema oscuro (por
-  defecto) y el claro, aplicados con `data-tema`. Contrato completo en `docs/04 - Sistema de temas.md`.
+  defecto) y el claro, aplicados con `data-tema`. Contrato completo en `docs/SPEC - SISTEMA-DE-TEMAS.md`.
 - `estilosGlobales.css`: estilos de componentes y visores con clases descriptivas en castellano.
   No se usan CSS Modules ni librerías de estilos.
 
