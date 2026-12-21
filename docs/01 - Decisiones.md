@@ -34,14 +34,14 @@ conocimiento: la organización y el enlazado se hacen en una app externa tipo Ob
 
 ## Formatos soportados
 
-| Formato                             | Alcance                                            | Fase                        | Estado                           |
-| ----------------------------------- | -------------------------------------------------- | --------------------------- | -------------------------------- |
-| Markdown (`.md`)                    | Renderizado + edición puntual                      | Fase 1                      | Implementado                     |
-| Texto plano (`.txt`)                | Visualización                                      | Fase 1                      | Implementado                     |
-| Imágenes (`jpg/png/webp…`)          | Visualización + lightbox/zoom                      | Fase 1 / lightbox en Fase 2 | Implementado; lightbox pendiente |
-| **PDF**                             | Ver + navegar (zoom, búsqueda interna, miniaturas) | Fase 2                      | Pendiente                        |
-| **HTML**                            | Visualización de páginas guardadas                 | Fase 2                      | Pendiente                        |
-| **Hojas de cálculo (`xlsx`/`csv`)** | Tablas interactivas (ordenar/filtrar)              | Fase 2                      | Pendiente                        |
+| Formato                             | Alcance                                            | Fase            | Estado       |
+| ----------------------------------- | -------------------------------------------------- | --------------- | ------------ |
+| Markdown (`.md`)                    | Renderizado + edición puntual                      | Fase 1          | Implementado |
+| Texto plano (`.txt`)                | Visualización                                      | Fase 1          | Implementado |
+| Imágenes (`jpg/png/webp…`)          | Visualización + lightbox/zoom                      | Fase 1 / Fase 2 | Implementado |
+| **PDF**                             | Ver + navegar (zoom, búsqueda interna, miniaturas) | Fase 2          | Pendiente    |
+| **HTML**                            | Visualización de páginas guardadas                 | Fase 2          | Pendiente    |
+| **Hojas de cálculo (`xlsx`/`csv`)** | Tablas interactivas (ordenar/filtrar)              | Fase 2          | Pendiente    |
 
 ## Extras (en orden de prioridad)
 
@@ -76,6 +76,7 @@ conocimiento: la organización y el enlazado se hacen en una app externa tipo Ob
 | Distribuciones del visualizador | **3 columnas (3×1), 4 cards (2×2), 4 columnas (4×1) y 6 cards (3×2)**                                                                                          | Al cambiar a una distribución con menos tarjetas, las pestañas de las sobrantes se mueven a la última tarjeta para no perderlas                                                                                                                                 |
 | Abrir contenido                 | **Arrastrar a una tarjeta** crea o activa una pestaña en esa tarjeta; **clic** en el árbol abre en la primera tarjeta vacía o, si no hay, en la tarjeta activa | Arrastrar una pestaña a otra tarjeta la mueve sin cerrar nada                                                                                                                                                                                                   |
 | Lectura de imágenes             | **Comando Rust que devuelve un data URL en base64**                                                                                                            | Evita exponer el protocolo `asset` y mantiene los permisos del frontend al mínimo                                                                                                                                                                               |
+| Lightbox de imágenes            | **Diálogo modal a pantalla completa con zoom (botones, rueda, doble clic y teclas `+`/`-`/`0`) y arrastre para desplazarse**                                   | Escala del 50% al 500%; se cierra con `Esc` o con el botón de cerrar. Al volver al 100% se centra de nuevo. Detalle en `docs/06 - Formatos y visores.md`                                                                                                        |
 | Edición de Markdown             | **Vista renderizada por defecto con botón «Editar» que abre CodeMirror 6**                                                                                     | Autoguardado con retardo de 800 ms, guardado inmediato con `Ctrl/Cmd+S` y al cerrar la pestaña o cambiar de contenido. El botón «Guardar ahora» hace lo mismo que el atajo                                                                                      |
 | Guardado de notas               | **Comando Rust `escribir_archivo_de_texto`, solo para `.md`/`.markdown` existentes dentro de la bóveda**                                                       | No crea archivos nuevos ni sobrescribe fuera de la bóveda; el resto de formatos son de solo lectura                                                                                                                                                             |
 | Persistencia de sesión          | **`localStorage` con clave versionada `terrario:sesion`**                                                                                                      | Guarda bóveda, distribución, tarjetas, pestañas y tarjeta activa. Al restaurar se descartan las pestañas de archivos que ya no existen. Si la bóveda no está disponible, se avisa y no se borra la sesión guardada. Al abrir otra bóveda se vacían las tarjetas |

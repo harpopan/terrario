@@ -4,8 +4,8 @@
 carpeta con notas en Markdown, texto, imágenes (y más adelante PDF, HTML y hojas de cálculo) — y ten
 toda la documentación visible a la vez, en un entorno con apariencia de Visual Studio Code.
 
-> ⚠️ Proyecto en desarrollo. **Fase 1 (núcleo esencial) completada.** Esta documentación de usuario
-> se irá completando según avance la app.
+> ⚠️ Proyecto en desarrollo. **Fase 1 (núcleo esencial) completada; Fase 2 en curso.** Esta
+> documentación de usuario se irá completando según avance la app.
 
 ## Qué puedes hacer ahora
 
@@ -13,7 +13,8 @@ toda la documentación visible a la vez, en un entorno con apariencia de Visual 
   ocultarla y usar el filtro por nombre.
 - **Gestionar archivos**: crea notas Markdown; renombra y borra siempre con confirmación previa.
 - **Ver contenido**: notas Markdown renderizadas, archivos `.txt` e imágenes
-  (`jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`).
+  (`jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`). Haz clic en una imagen para ampliarla
+  en pantalla completa con zoom y arrastre.
 - **Organizar el visualizador**: elige entre 3 columnas, 4 cards, 4 columnas o 6 cards con los
   iconos de la esquina superior derecha.
 - **Abrir y combinar**: haz clic en un archivo o arrástralo a una tarjeta. Si sueltas un archivo
@@ -28,8 +29,8 @@ toda la documentación visible a la vez, en un entorno con apariencia de Visual 
 
 - Visores de PDF, HTML y hojas de cálculo (`xlsx`/`csv`).
 - Enlaces wiki `[[nombre-de-nota]]` en modo solo lectura.
-- Ampliación de imágenes (lightbox/zoom).
 - Sistema de temas completo (crear, editar, importar y exportar temas).
+- Atajos de teclado y accesibilidad básica.
 
 ## Sistemas soportados
 
@@ -47,7 +48,7 @@ _(Se completará en la Fase 4, cuando existan instalables.)_
 2. Explora la barra lateral; usa el filtro para localizar archivos y el botón de la cabecera para
    ocultarla.
 3. Haz clic en un archivo o arrástralo al panel de la derecha. Suelta archivos o pestañas en otras
-   tarjetas para combinarlos.
+   tarjetas para combinarlos. En una imagen, haz clic para abrir el visor ampliado.
 4. Cambia la distribución con los iconos de la esquina superior derecha.
 5. Pulsa **Editar** en una nota para corregirla; se guarda automáticamente o con `Ctrl/Cmd+S`.
 6. Cierra y vuelve a abrir la app: se restaura tu última sesión.

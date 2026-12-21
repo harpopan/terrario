@@ -3,6 +3,7 @@ import type { ContenidoAbierto } from '../../../tipos/visualizador'
 import { usarEstadoBoveda } from '../../../estado/estadoBoveda'
 import { leerImagenDeBoveda } from '../../../utilidades/comandosDeBoveda'
 import { mensajeDeError } from '../../../utilidades/mensajesDeError'
+import { LightboxImagen } from './LightboxImagen'
 
 interface EstadoImagen {
   datos: string | null
@@ -10,7 +11,7 @@ interface EstadoImagen {
   cargando: boolean
 }
 
-/** Muestra una imagen de la bóveda a partir de su contenido en base64. */
+/** Muestra una imagen de la bóveda y permite ampliarla en un lightbox. */
 export function VisorImagen({ contenido }: { contenido: ContenidoAbierto }) {
   const rutaBoveda = usarEstadoBoveda((estado) => estado.rutaBoveda)
   const [estado, setEstado] = useState<EstadoImagen>({
@@ -18,6 +19,7 @@ export function VisorImagen({ contenido }: { contenido: ContenidoAbierto }) {
     error: null,
     cargando: true,
   })
+  const [ampliada, setAmpliada] = useState(false)
 
   useEffect(() => {
     if (!rutaBoveda) {
@@ -55,7 +57,22 @@ export function VisorImagen({ contenido }: { contenido: ContenidoAbierto }) {
 
   return (
     <div className="visorImagen">
-      <img className="imagenContenido" src={estado.datos} alt={contenido.nombre} />
+      <button
+        type="button"
+        className="botonAmpliarImagen"
+        onClick={() => setAmpliada(true)}
+        aria-label={`Ampliar imagen ${contenido.nombre}`}
+        title="Clic para ampliar"
+      >
+        <img className="imagenContenido" src={estado.datos} alt={contenido.nombre} />
+      </button>
+      {ampliada && (
+        <LightboxImagen
+          contenido={contenido}
+          datos={estado.datos}
+          onCerrar={() => setAmpliada(false)}
+        />
+      )}
     </div>
   )
 }

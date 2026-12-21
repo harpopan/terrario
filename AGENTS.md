@@ -23,6 +23,7 @@ PDF, HTML y hojas de cálculo) y tener todo el contenido abierto a la vez en un 
 3. Para saber en qué fase estamos y qué toca ahora, mira `docs/ROADMAP.md`.
 4. Para entender la arquitectura y las convenciones técnicas, mira `docs/02 - Arquitectura.md`.
 5. Para tipos, stores, comandos de Tauri y persistencia, mira `docs/03 - Modelo de datos.md`.
+6. Para el detalle de formatos y visores, mira `docs/06 - Formatos y visores.md`.
 
 ## Tecnología
 
@@ -30,8 +31,8 @@ PDF, HTML y hojas de cálculo) y tener todo el contenido abierto a la vez en un 
 - Framework de UI: **React + TypeScript + Vite**.
 - Estado: **Zustand**. Editor Markdown: **CodeMirror 6** (`@uiw/react-codemirror`). Renderizado
   Markdown: **react-markdown + remark-gfm**. Arrastre: **dnd-kit**. Iconos: **Lucide React**.
-- Visores implementados (Fase 1): Markdown, texto plano e imágenes. Pendientes (Fase 2): PDF
-  (`react-pdf`), HTML y hojas de cálculo (por decidir).
+- Visores implementados: Markdown, texto plano e imágenes (con lightbox, zoom y arrastre).
+  Pendientes (Fase 2): PDF (`react-pdf`), HTML y hojas de cálculo (por decidir).
 - Ver detalle de dependencias, estructura y flujos en `docs/02 - Arquitectura.md` y
   `docs/03 - Modelo de datos.md`.
 
@@ -63,8 +64,9 @@ Terrario/
 │   ├── INDICE - Documentación.md # Índice de toda la documentación (buscar aquí primero)
 │   ├── ROADMAP.md                # Hoja de ruta por fases
 │   ├── 01 - Decisiones.md        # Decisiones de producto y técnicas
-│   ├── 02 - Arquitectura.md      # Arquitectura y convenciones técnicas
-│   └── 03 - Modelo de datos.md   # Tipos, estado, comandos y persistencia
+│   ├── 02 - Arquitectura.md          # Arquitectura y convenciones técnicas
+│   ├── 03 - Modelo de datos.md       # Tipos, estado, comandos y persistencia
+│   └── 06 - Formatos y visores.md    # Detalle de los visores de contenido
 ├── src/                          # Frontend (TypeScript + React)
 ├── src-tauri/                    # Backend Tauri (Rust mínimo) + iconos
 └── package.json

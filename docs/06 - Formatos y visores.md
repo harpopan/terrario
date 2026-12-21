@@ -1,0 +1,64 @@
+# Formatos y visores
+
+> Detalle de los visores de contenido de Terrario. Refleja el estado real del código al terminar
+> el primer bloque de la Fase 2. Mantenlo sincronizado con el código.
+
+## Selección del visor
+
+`VisorContenido` (`src/componentes/panelVisualizador/visores/VisorContenido.tsx`) decide qué visor
+usar según la extensión del archivo (`src/utilidades/formatosDeArchivo.ts`):
+
+| Tipo (`TipoDeContenido`) | Extensiones                                               | Visor            | Estado |
+| ------------------------ | --------------------------------------------------------- | ---------------- | ------ |
+| `markdown`               | `md`, `markdown`                                          | `VisorMarkdown`  | Hecho  |
+| `texto`                  | `txt`                                                     | `VisorTexto`     | Hecho  |
+| `imagen`                 | `jpg`, `jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif` | `VisorImagen`    | Hecho  |
+| `desconocido`            | cualquier otra                                            | Mensaje de aviso | —      |
+
+Los archivos desconocidos (por ejemplo, PDF, HTML o hojas de cálculo) muestran un aviso de que el
+formato todavía no se puede mostrar.
+
+## Imágenes
+
+- El backend lee la imagen con el comando `leer_imagen_de_boveda` y la devuelve como data URL
+  base64 (máximo 25 MB). El frontend no necesita permisos de sistema de archivos.
+- `VisorImagen` muestra la imagen ajustada al ancho de la tarjeta y permite hacer clic en ella para
+  abrir `LightboxImagen`.
+- `LightboxImagen` es un `<dialog>` modal a pantalla completa:
+  - Zoom del 50% al 500% con los botones, la rueda del ratón, doble clic (alterna 100% y 200%) y
+    las teclas `+`/`=` (acercar), `-` (alejar) y `0` (ajustar a la pantalla).
+  - Con zoom mayor que 100% se puede arrastrar la imagen con el ratón o el puntero táctil para
+    desplazarse (se usa captura de puntero).
+  - Se cierra con el botón de cerrar o con `Esc`. Al volver al 100% se centra de nuevo.
+  - El fondo es oscuro para que la imagen destaque; el nombre del archivo se muestra en la barra
+    superior.
+
+## Texto plano
+
+- `VisorTexto` carga el archivo con `leer_archivo_de_texto` (máximo 5 MB) y lo muestra en un `<pre>`
+  con saltos de línea respetados y desplazamiento propio. Es de solo lectura.
+
+## Markdown
+
+- `VisorMarkdown` carga la nota con `leer_archivo_de_texto` y la muestra renderizada por defecto con
+  `react-markdown` + `remark-gfm` (tablas y checkboxes GFM).
+- El botón **Editar** abre un editor CodeMirror 6 con resaltado de Markdown; el botón **Vista
+  previa** vuelve al modo lectura.
+- Guardado: autoguardado con retardo de 800 ms, botón **Guardar ahora**, atajo `Ctrl/Cmd+S` y
+  guardado de lo pendiente al cerrar la pestaña o cambiar de contenido, mediante
+  `escribir_archivo_de_texto` (solo notas `.md`/`.markdown` existentes dentro de la bóveda).
+- Pendiente en Fase 2: callouts y enlaces wiki `[[...]]` en modo solo lectura.
+
+## Pendiente en Fase 2
+
+### PDF
+
+_(Por definir: `react-pdf`/PDF.js con cambio de página, zoom, búsqueda interna y miniaturas.)_
+
+### HTML
+
+_(Por definir: visualización de páginas guardadas en iframe aislado.)_
+
+### Hojas de cálculo (`xlsx`/`csv`)
+
+_(Por definir: tabla interactiva con ordenar y filtrar; librería por decidir.)_

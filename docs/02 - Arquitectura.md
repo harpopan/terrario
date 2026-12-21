@@ -1,8 +1,9 @@
 # Arquitectura y convenciones técnicas
 
-> Arquitectura real de Terrario al terminar la Fase 1. Las decisiones están en
-> `docs/01 - Decisiones.md` y el detalle de tipos, estado y comandos en
-> `docs/03 - Modelo de datos.md`. Mantén este documento sincronizado con el código.
+> Arquitectura real de Terrario (Fase 1 completada, Fase 2 en curso). Las decisiones están en
+> `docs/01 - Decisiones.md`, el detalle de tipos, estado y comandos en
+> `docs/03 - Modelo de datos.md` y el de visores en `docs/06 - Formatos y visores.md`. Mantén este
+> documento sincronizado con el código.
 
 ## Visión general
 
@@ -30,7 +31,8 @@ Terrario/
 │   ├── ROADMAP.md
 │   ├── 01 - Decisiones.md
 │   ├── 02 - Arquitectura.md
-│   └── 03 - Modelo de datos.md
+│   ├── 03 - Modelo de datos.md
+│   └── 06 - Formatos y visores.md
 ├── src/
 │   ├── main.tsx                   # Inicio: tema, restauración de sesión y render
 │   ├── App.tsx                    # Cabecera, barra lateral, visualizador y DndContext
@@ -53,7 +55,8 @@ Terrario/
 │   │   │       ├── VisorContenido.tsx
 │   │   │       ├── VisorMarkdown.tsx
 │   │   │       ├── VisorTexto.tsx
-│   │   │       └── VisorImagen.tsx
+│   │   │       ├── VisorImagen.tsx
+│   │   │       └── LightboxImagen.tsx
 │   │   └── tema/
 │   │       └── BotonTema.tsx
 │   ├── estado/
@@ -90,7 +93,7 @@ Terrario/
     └── icons/
 ```
 
-Los archivos previstos para la Fase 2 (visores de PDF, HTML y hojas de cálculo,
+Los archivos previstos para el resto de la Fase 2 (visores de PDF, HTML y hojas de cálculo,
 `resolucionDeEnlaces.ts`) se crearán cuando se implementen esas tareas.
 
 ## Modelo de estado (resumen)
@@ -124,6 +127,9 @@ Los parámetros y validaciones de cada comando están en `docs/03 - Modelo de da
   ejecutar `crear_nota`, `renombrar_elemento` o `borrar_elemento`. Después se vuelve a leer el árbol.
 - **Leer contenido**: `VisorContenido` elige el visor según la extensión (`formatosDeArchivo.ts`):
   `VisorMarkdown`, `VisorTexto` o `VisorImagen`. Los tres usan los comandos Rust de lectura.
+- **Lightbox de imágenes**: al hacer clic en una imagen, `VisorImagen` abre `LightboxImagen` (un
+  `<dialog>` modal a pantalla completa) con zoom del 50% al 500% mediante botones, rueda, doble clic
+  y teclas `+`/`-`/`0`; con zoom mayor que 100% se puede arrastrar para desplazarse.
 - **Editar Markdown**: `VisorMarkdown` carga la nota con `leer_archivo_de_texto`, muestra la vista
   renderizada por defecto y permite pasar a un editor CodeMirror 6. Los cambios se guardan con
   retardo de 800 ms, con `Ctrl/Cmd+S`, con el botón «Guardar ahora» y al desmontar la vista,
@@ -143,8 +149,9 @@ Los parámetros y validaciones de cada comando están en `docs/03 - Modelo de da
 - **Temas**: `BotonTema` alterna oscuro/claro; `estadoTemas` aplica `data-tema` en `<html>` y guarda
   la elección en `terrario:tema`.
 
-Pendiente en Fase 2: renderizado de PDF, HTML y hojas de cálculo; enlaces wiki `[[...]]`; lightbox
-de imágenes; temas personalizados.
+Pendiente en Fase 2: renderizado de PDF, HTML y hojas de cálculo; enlaces wiki `[[...]]`; sistema de
+temas completo; atajos de teclado y accesibilidad. El detalle de los visores está en
+`docs/06 - Formatos y visores.md`.
 
 ## Visores de contenido
 
@@ -152,7 +159,7 @@ de imágenes; temas personalizados.
 | ---------------- | ---------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------- |
 | Markdown         | `react-markdown` + `remark-gfm` + CodeMirror 6 | Implementado | Render con tablas y checkboxes GFM; edición puntual con autoguardado. Callouts y wikilinks en Fase 2 |
 | Texto plano      | nativo                                         | Implementado | Se muestra en un `<pre>` con scroll                                                                  |
-| Imágenes         | nativo (data URL desde Rust)                   | Implementado | `jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`; lightbox/zoom en Fase 2                      |
+| Imágenes         | nativo (data URL desde Rust)                   | Implementado | `jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`; lightbox con zoom y arrastre                 |
 | PDF              | `react-pdf` (PDF.js)                           | Fase 2       | Páginas, zoom, búsqueda y miniaturas                                                                 |
 | HTML             | iframe/sandbox                                 | Fase 2       | Páginas guardadas                                                                                    |
 | Hojas de cálculo | por decidir                                    | Fase 2       | Ordenar y filtrar tablas                                                                             |

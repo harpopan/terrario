@@ -61,7 +61,7 @@ abiertas a la vez en el visualizador, corregirlas puntualmente y retomar su trab
 
 ## Fase 2 — Más formatos y pulido
 
-**Estado:** pendiente (siguiente fase).
+**Estado:** en curso (lightbox de imágenes hecho).
 
 Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 
@@ -70,7 +70,7 @@ Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 - [ ] **Visor de hojas de cálculo** (`xlsx`/`csv`): tablas interactivas (ordenar y filtrar).
 - [ ] **Enlaces wiki `[[...]]` en modo solo lectura**: se renderizan y navegan, sin edición
       (el enlazado se hace en la app externa).
-- [ ] **Lightbox/zoom** de imágenes (clic para ampliar, útil para mapas).
+- [x] **Lightbox/zoom** de imágenes (clic para ampliar, útil para mapas).
 - [ ] **Sistema de temas completo**: crear/editar/importar/exportar temas propios.
 - [ ] Atajos de teclado y accesibilidad básica.
 

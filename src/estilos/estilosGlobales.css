@@ -900,11 +900,127 @@ body {
   padding: var(--espaciado-base);
 }
 
-.imagenContenido {
-  display: block;
+.botonAmpliarImagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin: auto;
   max-width: 100%;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: zoom-in;
+}
+
+.botonAmpliarImagen:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.imagenContenido {
+  display: block;
+  margin: 0;
+  max-width: 100%;
   height: auto;
+}
+
+.lightboxImagen {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  color: #ffffff;
+  background-color: rgba(15, 15, 15, 0.94);
+  border: none;
+}
+
+.lightboxImagen::backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.barraLightbox {
+  display: flex;
+  align-items: center;
+  gap: var(--espaciado-base);
+  height: 44px;
+  padding: 0 var(--espaciado-base);
+  background-color: rgba(0, 0, 0, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.nombreLightbox {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  color: #f0f0f0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.controlesLightbox {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.porcentajeZoom {
+  min-width: 46px;
+  font-size: 12px;
+  text-align: center;
+  color: #d0d0d0;
+  user-select: none;
+}
+
+.botonLightbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: #f0f0f0;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.botonLightbox:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.botonLightbox:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.botonLightbox:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+.contenedorLightbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 44px);
+  overflow: hidden;
+  padding: var(--espaciado-base);
+  touch-action: none;
+  user-select: none;
+}
+
+.imagenLightbox {
+  max-width: 100%;
+  max-height: 100%;
+  transform-origin: center center;
+  user-select: none;
+  will-change: transform;
 }
 
 .vistaArrastre {
