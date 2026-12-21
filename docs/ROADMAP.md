@@ -33,7 +33,7 @@ Objetivo: un flujo completo y usable para abrir una bóveda y consultar document
 
 - [x] **Sistema de temas base**: tokens/variables CSS en castellano, tema oscuro y claro,
       infraestructura para ampliar a sistema de temas completo (Fase 2).
-- [ ] **Abrir bóveda**: diálogo de selección de carpeta (plugins Tauri `dialog` + `fs`).
+- [x] **Abrir bóveda**: diálogo de selección de carpeta (plugin `dialog` + comandos Rust propios).
 - [ ] **Barra lateral**:
   - [ ] Árbol de carpetas expandible (respeta subcarpetas).
   - [ ] Campo de **filtro por nombre** (filtra el árbol en vivo).

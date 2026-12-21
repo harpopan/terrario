@@ -1,9 +1,15 @@
+mod comandos;
+
 /// Punto de entrada del backend de Terrario.
-/// En la Fase 0 solo arranca la ventana de Tauri; los comandos de
-/// sistema de archivos llegarán en fases posteriores.
+/// Registra los plugins de Tauri y los comandos de sistema de archivos.
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
+        .invoke_handler(tauri::generate_handler![
+            comandos::boveda::abrir_dialogo_de_carpeta,
+            comandos::boveda::leer_arbol_de_boveda
+        ])
         .setup(|app| {
             if cfg!(debug_assertions) {
                 app.handle().plugin(

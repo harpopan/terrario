@@ -47,6 +47,41 @@ body {
   min-height: 0;
 }
 
+.cabeceraAcciones {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--espaciado-base) / 2);
+}
+
+.botonAbrirBoveda {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--espaciado-base) / 2);
+  height: 28px;
+  padding: 0 calc(var(--espaciado-base) * 1.25);
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-elevado);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.botonAbrirBoveda:hover:not(:disabled) {
+  border-color: var(--color-acento);
+}
+
+.botonAbrirBoveda:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.botonAbrirBoveda:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
 .botonTema {
   display: inline-flex;
   align-items: center;
@@ -69,4 +104,46 @@ body {
 .botonTema:focus-visible {
   outline: 2px solid var(--color-acento);
   outline-offset: 1px;
+}
+
+.panelVisualizador {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: var(--espaciado-base);
+  overflow: auto;
+}
+
+.mensajePanel {
+  max-width: 420px;
+  margin: 0;
+  text-align: center;
+  color: var(--color-texto-secundario);
+}
+
+.mensajeError {
+  color: var(--color-error);
+}
+
+.resumenBoveda {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--espaciado-base) / 2);
+  max-width: 560px;
+  text-align: center;
+}
+
+.tituloResumenBoveda {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.rutaResumenBoveda,
+.datosResumenBoveda {
+  margin: 0;
+  color: var(--color-texto-secundario);
+  overflow-wrap: anywhere;
 }

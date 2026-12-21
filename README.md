@@ -40,7 +40,7 @@ _(Se completará en la Fase 4, cuando existan instalables.)_
 ### Requisitos
 
 - **Node 20+** y npm.
-- **Rust 1.92+** (stable) mediante [rustup](https://rustup.rs). La CLI de Tauri 2 se instala con las
+- **Rust 1.94+** (stable) mediante [rustup](https://rustup.rs). La CLI de Tauri 2 se instala con las
   dependencias npm.
 - **Linux**: librerías del sistema que necesita Tauri 2 (WebKit2GTK 4.1, GTK 3, librsvg, etc.).
 
