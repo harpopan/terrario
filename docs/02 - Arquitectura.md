@@ -81,6 +81,7 @@ Terrario/
 │       ├── comandosDeBoveda.ts
 │       ├── csv.ts
 │       ├── distribuciones.ts
+│       ├── enlacesWiki.ts
 │       ├── formatosDeArchivo.ts
 │       ├── mensajesDeError.ts
 │       └── persistencia.ts
@@ -97,8 +98,8 @@ Terrario/
     └── icons/
 ```
 
-Los archivos previstos para el resto de la Fase 2 (hoja de cálculo `xlsx`, `resolucionDeEnlaces.ts`)
-se crearán cuando se implementen esas tareas.
+Los archivos previstos para el resto de la Fase 2 (hoja de cálculo `xlsx`, `docs/04 - Sistema de
+temas.md`) se crearán cuando se implementen esas tareas.
 
 ## Modelo de estado (resumen)
 
@@ -146,6 +147,10 @@ Los parámetros y validaciones de cada comando están en `docs/03 - Modelo de da
 - **Lightbox de imágenes**: al hacer clic en una imagen, `VisorImagen` abre `LightboxImagen` (un
   `<dialog>` modal a pantalla completa) con zoom del 50% al 500% mediante botones, rueda, doble clic
   y teclas `+`/`-`/`0`; con zoom mayor que 100% se puede arrastrar para desplazarse.
+- **Enlaces wiki**: `VisorMarkdown` convierte `[[...]]` a enlaces internos con
+  `convertirEnlacesWikiAMarkdown` (`utilidades/enlacesWiki.ts`) antes de renderizar; al hacer clic,
+  `resolverEnlaceWiki` busca el archivo en el árbol y lo abre con `abrirArchivo`. Si no existe,
+  muestra un aviso en la barra del visor. Detalle en `docs/05 - Enlaces wiki.md`.
 - **Editar Markdown**: `VisorMarkdown` carga la nota con `leer_archivo_de_texto`, muestra la vista
   renderizada por defecto y permite pasar a un editor CodeMirror 6. Los cambios se guardan con
   retardo de 800 ms, con `Ctrl/Cmd+S`, con el botón «Guardar ahora» y al desmontar la vista,
@@ -165,20 +170,20 @@ Los parámetros y validaciones de cada comando están en `docs/03 - Modelo de da
 - **Temas**: `BotonTema` alterna oscuro/claro; `estadoTemas` aplica `data-tema` en `<html>` y guarda
   la elección en `terrario:tema`.
 
-Pendiente en Fase 2: hojas de cálculo `xlsx`; enlaces wiki `[[...]]`; sistema de temas completo;
-atajos de teclado y accesibilidad. El detalle de los visores está en `docs/06 - Formatos y visores.md`.
+Pendiente en Fase 2: hojas de cálculo `xlsx`; sistema de temas completo; atajos de teclado y
+accesibilidad. El detalle de los visores está en `docs/06 - Formatos y visores.md`.
 
 ## Visores de contenido
 
-| Contenido        | Librería                                       | Estado       | Notas                                                                                                |
-| ---------------- | ---------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------- |
-| Markdown         | `react-markdown` + `remark-gfm` + CodeMirror 6 | Implementado | Render con tablas y checkboxes GFM; edición puntual con autoguardado. Callouts y wikilinks en Fase 2 |
-| Texto plano      | nativo                                         | Implementado | Se muestra en un `<pre>` con scroll                                                                  |
-| Imágenes         | nativo (data URL desde Rust)                   | Implementado | `jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`; lightbox con zoom y arrastre                 |
-| PDF              | `react-pdf` (PDF.js) + `pdfjs-dist`            | Implementado | Páginas, zoom, búsqueda y miniaturas                                                                 |
-| HTML             | nativo (`<iframe sandbox="">` con `srcDoc`)    | Implementado | Páginas guardadas, aisladas y sin scripts                                                            |
-| CSV              | analizador propio (`utilidades/csv.ts`)        | Implementado | Tabla con filtro y orden por columna                                                                 |
-| Hojas de cálculo | por decidir (`xlsx` pendiente)                 | Fase 2       | Ordenar y filtrar tablas                                                                             |
+| Contenido        | Librería                                       | Estado       | Notas                                                                                                                   |
+| ---------------- | ---------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Markdown         | `react-markdown` + `remark-gfm` + CodeMirror 6 | Implementado | Render con tablas y checkboxes GFM; edición puntual con autoguardado; enlaces wiki en solo lectura. Callouts pendientes |
+| Texto plano      | nativo                                         | Implementado | Se muestra en un `<pre>` con scroll                                                                                     |
+| Imágenes         | nativo (data URL desde Rust)                   | Implementado | `jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`; lightbox con zoom y arrastre                                    |
+| PDF              | `react-pdf` (PDF.js) + `pdfjs-dist`            | Implementado | Páginas, zoom, búsqueda y miniaturas                                                                                    |
+| HTML             | nativo (`<iframe sandbox="">` con `srcDoc`)    | Implementado | Páginas guardadas, aisladas y sin scripts                                                                               |
+| CSV              | analizador propio (`utilidades/csv.ts`)        | Implementado | Tabla con filtro y orden por columna                                                                                    |
+| Hojas de cálculo | por decidir (`xlsx` pendiente)                 | Fase 2       | Ordenar y filtrar tablas                                                                                                |
 
 ## Estilos y temas
 

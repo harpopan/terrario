@@ -50,7 +50,10 @@ puede mostrar.
 - Guardado: autoguardado con retardo de 800 ms, botón **Guardar ahora**, atajo `Ctrl/Cmd+S` y
   guardado de lo pendiente al cerrar la pestaña o cambiar de contenido, mediante
   `escribir_archivo_de_texto` (solo notas `.md`/`.markdown` existentes dentro de la bóveda).
-- Pendiente en Fase 2: callouts y enlaces wiki `[[...]]` en modo solo lectura.
+- Enlaces wiki `[[...]]`: se convierten y navegan en modo solo lectura (detalle en
+  `docs/05 - Enlaces wiki.md`). Al hacer clic se abre la nota destino como nueva pestaña de la
+  tarjeta activa o en la primera tarjeta vacía.
+- Pendiente en Fase 2: callouts.
 
 ## HTML
 
@@ -91,7 +94,7 @@ puede mostrar.
 - [x] Visor de PDF.
 - [x] Visor de HTML.
 - [ ] Visor de hojas de cálculo (`csv` hecho; `xlsx` pendiente).
-- [ ] Enlaces wiki de solo lectura (detalle en `docs/05 - Enlaces wiki.md`, por crear).
+- [x] Enlaces wiki de solo lectura (detalle en `docs/05 - Enlaces wiki.md`).
 - [ ] Sistema de temas completo (detalle en `docs/04 - Sistema de temas.md`, por crear).
 - [ ] Atajos de teclado y accesibilidad básica.
 

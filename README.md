@@ -12,8 +12,8 @@ toda la documentación visible a la vez, en un entorno con apariencia de Visual 
 - **Fase 0 — Fundamentos:** completada.
 - **Fase 1 — Núcleo esencial:** completada (abrir bóveda, barra lateral, visualizador con 4
   distribuciones, edición de Markdown con autoguardado y restauración de sesión).
-- **Fase 2 — Más formatos y pulido:** en curso. Hechos el lightbox de imágenes y los visores de
-  HTML, CSV y PDF; siguiente, hojas de cálculo `xlsx` o enlaces wiki.
+- **Fase 2 — Más formatos y pulido:** en curso. Hechos el lightbox de imágenes, los visores de
+  HTML, CSV y PDF y los enlaces wiki; siguiente, hojas de cálculo `xlsx`.
 - **Fase 3 — Extras:** pendiente (tiradas de dados, mapas con pines y línea temporal opcional).
 - **Fase 4 — Empaquetado y distribución:** en curso (icono definitivo hecho; instalables y firma
   pendientes).
@@ -28,7 +28,8 @@ Consulta `docs/ROADMAP.md` para el detalle de tareas y criterios de salida.
 - **Ver contenido**: notas Markdown renderizadas, archivos `.txt`, imágenes
   (`jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`), páginas HTML (aisladas, sin scripts) y
   tablas CSV con filtro y orden por columna, y PDF con cambio de página, zoom, búsqueda y
-  miniaturas. Haz clic en una imagen para ampliarla en pantalla completa con zoom y arrastre.
+  miniaturas. Los enlaces wiki `[[nota]]` de las notas se pueden pulsar para abrir la nota destino.
+  Haz clic en una imagen para ampliarla en pantalla completa con zoom y arrastre.
 - **Organizar el visualizador**: elige entre 3 columnas, 4 cards, 4 columnas o 6 cards con los
   iconos de la esquina superior derecha.
 - **Abrir y combinar**: haz clic en un archivo o arrástralo a una tarjeta. Si sueltas un archivo
@@ -42,7 +43,6 @@ Consulta `docs/ROADMAP.md` para el detalle de tareas y criterios de salida.
 ## Próximamente (Fase 2)
 
 - Visor de hojas de cálculo `xlsx`.
-- Enlaces wiki `[[nombre-de-nota]]` en modo solo lectura.
 - Sistema de temas completo (crear, editar, importar y exportar temas).
 - Atajos de teclado y accesibilidad básica.
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import CodeMirror from '@uiw/react-codemirror'
 import { markdown } from '@codemirror/lang-markdown'
 import { vscodeDark, vscodeLight } from '@uiw/codemirror-theme-vscode'
@@ -8,11 +8,27 @@ import remarkGfm from 'remark-gfm'
 import type { ContenidoAbierto } from '../../../tipos/visualizador'
 import { usarEstadoBoveda } from '../../../estado/estadoBoveda'
 import { usarEstadoTemas } from '../../../estado/estadoTemas'
+import { usarEstadoVisualizador } from '../../../estado/estadoVisualizador'
 import { escribirArchivoDeTexto, leerArchivoDeTexto } from '../../../utilidades/comandosDeBoveda'
+import {
+  convertirEnlacesWikiAMarkdown,
+  PREFIJO_ENLACE_WIKI,
+  resolverEnlaceWiki,
+} from '../../../utilidades/enlacesWiki'
 import { mensajeDeError } from '../../../utilidades/mensajesDeError'
 
 const RETARDO_AUTOGUARDADO_MS = 800
 const EXTENSIONES_EDITOR = [markdown()]
+
+/** Recupera el destino legible de un enlace wiki ya convertido. */
+function decodificarDestinoWiki(href: string): string {
+  const codificado = href.slice(PREFIJO_ENLACE_WIKI.length)
+  try {
+    return decodeURIComponent(codificado)
+  } catch {
+    return codificado
+  }
+}
 
 type EstadoGuardado = 'guardado' | 'guardando' | 'error'
 type ModoVisor = 'lectura' | 'edicion'
@@ -20,13 +36,16 @@ type ModoVisor = 'lectura' | 'edicion'
 /** Muestra una nota Markdown y permite editarla con autoguardado y Ctrl/Cmd+S. */
 export function VisorMarkdown({ contenido }: { contenido: ContenidoAbierto }) {
   const rutaBoveda = usarEstadoBoveda((estado) => estado.rutaBoveda)
+  const arbol = usarEstadoBoveda((estado) => estado.arbol)
   const temaActivo = usarEstadoTemas((estado) => estado.temaActivo)
+  const abrirArchivo = usarEstadoVisualizador((estado) => estado.abrirArchivo)
   const [cargando, setCargando] = useState(true)
   const [errorCarga, setErrorCarga] = useState<string | null>(null)
   const [texto, setTexto] = useState('')
   const [modo, setModo] = useState<ModoVisor>('lectura')
   const [estadoGuardado, setEstadoGuardado] = useState<EstadoGuardado>('guardado')
   const [errorGuardado, setErrorGuardado] = useState<string | null>(null)
+  const [avisoEnlace, setAvisoEnlace] = useState<string | null>(null)
 
   // Referencias con el contenido actual y el último guardado, para no depender
   // de cierres obsoletos en temporizadores y callbacks.
@@ -125,6 +144,18 @@ export function VisorMarkdown({ contenido }: { contenido: ContenidoAbierto }) {
     }, RETARDO_AUTOGUARDADO_MS)
   }
 
+  const textoConEnlaces = useMemo(() => convertirEnlacesWikiAMarkdown(texto), [texto])
+
+  const manejarClicEnlaceWiki = (destino: string) => {
+    const archivo = resolverEnlaceWiki(destino, arbol)
+    if (!archivo) {
+      setAvisoEnlace(`No se encontró «${destino}» en la bóveda.`)
+      return
+    }
+    setAvisoEnlace(null)
+    abrirArchivo({ ruta: archivo.ruta, nombre: archivo.nombre })
+  }
+
   const error = rutaBoveda ? errorCarga : 'No hay una bóveda abierta'
 
   if (error) {
@@ -191,12 +222,42 @@ export function VisorMarkdown({ contenido }: { contenido: ContenidoAbierto }) {
           {errorGuardado}
         </p>
       )}
+      {modo === 'lectura' && avisoEnlace && (
+        <p className="avisoEnlaceWiki" role="status">
+          {avisoEnlace}
+        </p>
+      )}
       {modo === 'lectura' ? (
         texto.trim().length === 0 ? (
           <p className="mensajeVisor">Esta nota está vacía.</p>
         ) : (
           <div className="contenidoMarkdown">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{texto}</ReactMarkdown>
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={{
+                a: ({ href, children }) => {
+                  if (href?.startsWith(PREFIJO_ENLACE_WIKI)) {
+                    const destino = decodificarDestinoWiki(href)
+                    return (
+                      <a
+                        href={href}
+                        className="enlaceWiki"
+                        title={`Abrir «${destino}»`}
+                        onClick={(evento) => {
+                          evento.preventDefault()
+                          manejarClicEnlaceWiki(destino)
+                        }}
+                      >
+                        {children}
+                      </a>
+                    )
+                  }
+                  return <a href={href}>{children}</a>
+                },
+              }}
+            >
+              {textoConEnlaces}
+            </ReactMarkdown>
           </div>
         )
       ) : (
