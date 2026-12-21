@@ -1,14 +1,16 @@
 import { create } from 'zustand'
-import type { NodoDeArbol } from '../tipos/boveda'
+import type { NodoDelArbol } from '../tipos/boveda'
 import { abrirDialogoDeCarpeta, leerArbolDeBoveda } from '../utilidades/comandosDeBoveda'
 
 interface EstadoBoveda {
   rutaBoveda: string | null
-  arbol: NodoDeArbol[]
+  arbol: NodoDelArbol[]
+  filtro: string
   cargando: boolean
   error: string | null
   abrirBoveda: () => Promise<void>
   cerrarBoveda: () => void
+  cambiarFiltro: (filtro: string) => void
 }
 
 function mensajeDeError(error: unknown): string {
@@ -24,6 +26,7 @@ function mensajeDeError(error: unknown): string {
 export const usarEstadoBoveda = create<EstadoBoveda>((set) => ({
   rutaBoveda: null,
   arbol: [],
+  filtro: '',
   cargando: false,
   error: null,
   abrirBoveda: async () => {
@@ -35,12 +38,15 @@ export const usarEstadoBoveda = create<EstadoBoveda>((set) => ({
         return
       }
       const arbol = await leerArbolDeBoveda(rutaElegida)
-      set({ rutaBoveda: rutaElegida, arbol, cargando: false })
+      set({ rutaBoveda: rutaElegida, arbol, filtro: '', cargando: false })
     } catch (error) {
       set({ cargando: false, error: mensajeDeError(error) })
     }
   },
   cerrarBoveda: () => {
-    set({ rutaBoveda: null, arbol: [], error: null })
+    set({ rutaBoveda: null, arbol: [], filtro: '', error: null })
+  },
+  cambiarFiltro: (filtro) => {
+    set({ filtro })
   },
 }))

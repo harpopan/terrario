@@ -43,8 +43,15 @@ body {
 }
 
 .contenidoAplicacion {
+  display: flex;
   flex: 1;
   min-height: 0;
+}
+
+.cabeceraIzquierda {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--espaciado-base) / 2);
 }
 
 .cabeceraAcciones {
@@ -82,7 +89,7 @@ body {
   outline-offset: 1px;
 }
 
-.botonTema {
+.botonIconoCabecera {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -96,21 +103,172 @@ body {
   cursor: pointer;
 }
 
-.botonTema:hover {
+.botonIconoCabecera:hover {
   background-color: var(--color-fondo-elevado);
   border-color: var(--color-borde);
 }
 
-.botonTema:focus-visible {
+.botonIconoCabecera:focus-visible {
   outline: 2px solid var(--color-acento);
   outline-offset: 1px;
 }
 
-.panelVisualizador {
+.barraLateral {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 260px;
+  min-height: 0;
+  background-color: var(--color-fondo-secundario);
+  border-right: 1px solid var(--color-borde);
+}
+
+.tituloBarraLateral {
+  margin: 0;
+  padding: calc(var(--espaciado-base) * 1.25) var(--espaciado-base) calc(var(--espaciado-base) / 2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-texto-secundario);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mensajeBarraLateral {
+  margin: 0;
+  padding: var(--espaciado-base);
+  font-size: 13px;
+  color: var(--color-texto-secundario);
+}
+
+.campoFiltro {
   display: flex;
   align-items: center;
+  gap: calc(var(--espaciado-base) / 2);
+  margin: 0 var(--espaciado-base) calc(var(--espaciado-base) / 2);
+  padding: 0 calc(var(--espaciado-base) / 2);
+  background-color: var(--color-fondo-principal);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+}
+
+.campoFiltro:focus-within {
+  border-color: var(--color-acento);
+}
+
+.iconoCampoFiltro {
+  flex-shrink: 0;
+  color: var(--color-texto-secundario);
+}
+
+.entradaCampoFiltro {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--color-texto-principal);
+  background-color: transparent;
+  border: none;
+  outline: none;
+}
+
+.entradaCampoFiltro::placeholder {
+  color: var(--color-texto-secundario);
+}
+
+.botonLimpiarFiltro {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  color: var(--color-texto-secundario);
+  background-color: transparent;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.botonLimpiarFiltro:hover {
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-elevado);
+}
+
+.botonLimpiarFiltro:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+.contenedorArbol {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-bottom: var(--espaciado-base);
+}
+
+.arbolDeArchivos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nodoArbol {
+  margin: 0;
+  padding: 0;
+}
+
+.filaNodoArbol {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   width: 100%;
+  height: 24px;
+  padding-right: var(--espaciado-base);
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--color-texto-principal);
+  text-align: left;
+  background-color: transparent;
+  border: none;
+}
+
+.filaCarpeta {
+  cursor: pointer;
+}
+
+.filaCarpeta:hover,
+.filaArchivo:hover {
+  background-color: var(--color-fondo-elevado);
+}
+
+.filaCarpeta:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: -2px;
+}
+
+.huecoDesplegable {
+  flex-shrink: 0;
+  width: 14px;
+}
+
+.nombreNodoArbol {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.panelVisualizador {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
   height: 100%;
   padding: var(--espaciado-base);
   overflow: auto;

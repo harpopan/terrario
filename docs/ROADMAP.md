@@ -35,9 +35,9 @@ Objetivo: un flujo completo y usable para abrir una bóveda y consultar document
       infraestructura para ampliar a sistema de temas completo (Fase 2).
 - [x] **Abrir bóveda**: diálogo de selección de carpeta (plugin `dialog` + comandos Rust propios).
 - [ ] **Barra lateral**:
-  - [ ] Árbol de carpetas expandible (respeta subcarpetas).
-  - [ ] Campo de **filtro por nombre** (filtra el árbol en vivo).
-  - [ ] Botón para **mostrar/ocultar** la barra lateral.
+  - [x] Árbol de carpetas expandible (respeta subcarpetas).
+  - [x] Campo de **filtro por nombre** (filtra el árbol en vivo).
+  - [x] Botón para **mostrar/ocultar** la barra lateral.
   - [ ] **Gestión de archivos**: crear nota; renombrar y borrar **siempre con confirmación**
         (comparte bóvedas, así que nada destructivo sin avisar).
 - [ ] **Panel visualizador**:

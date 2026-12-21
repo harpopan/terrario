@@ -12,7 +12,7 @@ export function BotonTema() {
   return (
     <button
       type="button"
-      className="botonTema"
+      className="botonIconoCabecera"
       onClick={alternarTema}
       aria-label={etiqueta}
       title={etiqueta}
