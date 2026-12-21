@@ -18,7 +18,7 @@ Objetivo: dejar el proyecto montado y listo para desarrollar.
 - [x] Instalar toolchain: Node 20+, Rust (stable) y CLI de Tauri 2.
 - [x] Crear el proyecto Tauri 2 con **React + TypeScript + Vite**.
 - [x] Configurar identificador de paquete (`com.terrario.app`, revisable).
-- [x] Generar **icono placeholder** con `tauri icon` (se sustituye por el definitivo en Fase 4).
+- [x] Generar **icono placeholder** con `tauri icon` (sustituido por el icono definitivo).
 - [x] Configurar ESLint + Prettier con reglas acordes a las convenciones.
 - [x] Crear la estructura de carpetas en castellano (`src/componentes`, `src/estado`, etc.).
 - [x] Dejar `AGENTS.md` y `docs/` (este repo) como base de gestión.
@@ -90,7 +90,7 @@ Objetivo: funcionalidades opcionales, en orden de prioridad acordado.
 Objetivo: entregar la app a usuarios en los tres sistemas.
 
 - [ ] Compilar instalables: Windows (`.msi`/`.exe`), Linux (`.deb`/`.AppImage`) y macOS (`.dmg`).
-- [ ] Sustituir el icono placeholder por el **icono definitivo**.
+- [x] Sustituir el icono placeholder por el **icono definitivo** (original en `assets/`).
 - [ ] Completar el **README** orientado a usuarios (instalación y uso).
 - [ ] Firma de binarios (opcional) y publicación.
 

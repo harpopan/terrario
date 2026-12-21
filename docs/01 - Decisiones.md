@@ -30,7 +30,7 @@ conocimiento: la organización y el enlazado se hacen en una app externa tipo Ob
 | Estructura de la barra lateral | **Árbol de carpetas expandible**                                | Respeta subcarpetas                                       |
 | Alcance de Markdown            | **Básico + tablas, checkboxes y callouts**                      | Mermaid/embeds descartados por ahora                      |
 | Imágenes                       | **Clic para ampliar (lightbox/zoom)**                           | Útil para mapas y arte                                    |
-| Icono de la app                | **Placeholder provisional**                                     | Se sustituye por el definitivo en Fase 4                  |
+| Icono de la app                | **Icono definitivo**                                            | Original en `assets/Terrario - Logo Final.png`            |
 
 ## Formatos soportados
 
@@ -57,17 +57,17 @@ conocimiento: la organización y el enlazado se hacen en una app externa tipo Ob
 
 ## Decisiones técnicas
 
-| Tema                     | Decisión                                                              | Alternativas                                                                                |
-| ------------------------ | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Framework de UI          | **React + TypeScript + Vite** ✅ confirmado                           | Vue, Svelte                                                                                 |
-| Gestión de estado        | **Zustand**                                                           | Redux, Context                                                                              |
-| Editor de código         | **CodeMirror 6** (`@uiw/react-codemirror`)                            | Monaco                                                                                      |
-| Renderizado Markdown     | **react-markdown + remark-gfm** + plugin propio de callouts/wikilinks | markdown-it                                                                                 |
-| Visor de PDF             | **PDF.js** (`react-pdf`)                                              | —                                                                                           |
-| Hojas de cálculo         | Por decidir (SheetJS / visor ligero)                                  | —                                                                                           |
-| Drag & drop              | **dnd-kit** (`@dnd-kit/core`)                                         | HTML5 nativo                                                                                |
-| Iconos de UI             | **Lucide React**                                                      | Font Awesome, Feather                                                                       |
-| Identificador de paquete | `com.terrario.app`                                                    | —                                                                                           |
-| Lint y formato           | **ESLint 10 (flat config) + Prettier**                                | oxlint (el que propone `create-vite`), Biome                                                |
-| Versión de TypeScript    | **~5.9** (fijada)                                                     | TypeScript 7 (el que propone `create-vite`), incompatible con `typescript-eslint` por ahora |
-| Icono                    | **Placeholder generado con `tauri icon`**                             | Se sustituye por el definitivo en Fase 4                                                    |
+| Tema                     | Decisión                                                              | Alternativas                                                                                              |
+| ------------------------ | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Framework de UI          | **React + TypeScript + Vite** ✅ confirmado                           | Vue, Svelte                                                                                               |
+| Gestión de estado        | **Zustand**                                                           | Redux, Context                                                                                            |
+| Editor de código         | **CodeMirror 6** (`@uiw/react-codemirror`)                            | Monaco                                                                                                    |
+| Renderizado Markdown     | **react-markdown + remark-gfm** + plugin propio de callouts/wikilinks | markdown-it                                                                                               |
+| Visor de PDF             | **PDF.js** (`react-pdf`)                                              | —                                                                                                         |
+| Hojas de cálculo         | Por decidir (SheetJS / visor ligero)                                  | —                                                                                                         |
+| Drag & drop              | **dnd-kit** (`@dnd-kit/core`)                                         | HTML5 nativo                                                                                              |
+| Iconos de UI             | **Lucide React**                                                      | Font Awesome, Feather                                                                                     |
+| Identificador de paquete | `com.terrario.app`                                                    | —                                                                                                         |
+| Lint y formato           | **ESLint 10 (flat config) + Prettier**                                | oxlint (el que propone `create-vite`), Biome                                                              |
+| Versión de TypeScript    | **~5.9** (fijada)                                                     | TypeScript 7 (el que propone `create-vite`), incompatible con `typescript-eslint` por ahora               |
+| Icono                    | **Icono definitivo generado con `tauri icon`**                        | Original `assets/Terrario - Logo Final.png`; versión cuadrada con margen en `assets/Terrario - Icono.png` |

@@ -54,6 +54,7 @@ PDF, HTML y hojas de cálculo) y tener todo el contenido abierto a la vez en un 
 Terrario/
 ├── AGENTS.md                     # Este archivo
 ├── README.md                     # Orientado a usuarios finales
+├── assets/                       # Recursos originales (logo oficial de la app)
 ├── docs/                         # Documentación del proyecto
 │   ├── INDICE - Documentación.md # Índice de toda la documentación (buscar aquí primero)
 │   ├── ROADMAP.md                # Hoja de ruta por fases
