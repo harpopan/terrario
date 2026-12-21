@@ -1,5 +1,7 @@
 import type { ContenidoAbierto } from '../../../tipos/visualizador'
 import { obtenerTipoDeContenido } from '../../../utilidades/formatosDeArchivo'
+import { VisorCsv } from './VisorCsv'
+import { VisorHtml } from './VisorHtml'
 import { VisorImagen } from './VisorImagen'
 import { VisorMarkdown } from './VisorMarkdown'
 import { VisorTexto } from './VisorTexto'
@@ -17,10 +19,17 @@ export function VisorContenido({ contenido }: { contenido: ContenidoAbierto }) {
   if (tipo === 'imagen') {
     return <VisorImagen contenido={contenido} />
   }
+  if (tipo === 'html') {
+    return <VisorHtml key={contenido.ruta} contenido={contenido} />
+  }
+  if (tipo === 'csv') {
+    return <VisorCsv key={contenido.ruta} contenido={contenido} />
+  }
 
   return (
     <p className="mensajeVisor">
-      Este formato todavía no se puede mostrar. De momento se admiten Markdown, texto e imágenes.
+      Este formato todavía no se puede mostrar. De momento se admiten Markdown, texto, imágenes,
+      HTML y CSV.
     </p>
   )
 }

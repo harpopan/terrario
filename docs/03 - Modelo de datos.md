@@ -100,16 +100,16 @@ Los wrappers de TypeScript están en `src/utilidades/comandosDeBoveda.ts` con no
 Todos rechazan rutas absolutas, rutas con `..` o fuera de la bóveda. El árbol omite las entradas
 ocultas (las que empiezan por `.`) y no sigue enlaces simbólicos.
 
-| Comando                     | Parámetros                                  | Devuelve         | Qué hace                                                                                                       |
-| --------------------------- | ------------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------- |
-| `abrir_dialogo_de_carpeta`  | —                                           | `string \| null` | Abre el diálogo nativo de carpeta; devuelve `null` si se cancela                                               |
-| `leer_arbol_de_boveda`      | `rutaBoveda`                                | `NodoDelArbol[]` | Lee el árbol recursivo y ordena carpetas primero y luego por nombre sin distinguir mayúsculas                  |
-| `crear_nota`                | `rutaBoveda`, `rutaCarpeta`, `nombre`       | `string`         | Crea una nota `.md` vacía (añade la extensión si falta) y devuelve su ruta relativa; falla si ya existe        |
-| `renombrar_elemento`        | `rutaBoveda`, `rutaRelativa`, `nuevoNombre` | `string`         | Renombra archivo o carpeta y devuelve la nueva ruta relativa; valida el nombre y evita colisiones              |
-| `borrar_elemento`           | `rutaBoveda`, `rutaRelativa`                | —                | Borra un archivo o una carpeta con todo su contenido; no permite borrar la raíz                                |
-| `leer_archivo_de_texto`     | `rutaBoveda`, `rutaRelativa`                | `string`         | Solo `.md`, `.markdown` y `.txt`; máximo 5 MB; decodifica con reemplazo si no es UTF-8                         |
-| `escribir_archivo_de_texto` | `rutaBoveda`, `rutaRelativa`, `contenido`   | —                | Guarda una nota `.md` o `.markdown` existente; no crea archivos                                                |
-| `leer_imagen_de_boveda`     | `rutaBoveda`, `rutaRelativa`                | `string`         | Devuelve la imagen como data URL base64 (`jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`); máximo 25 MB |
+| Comando                     | Parámetros                                  | Devuelve         | Qué hace                                                                                                        |
+| --------------------------- | ------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------- |
+| `abrir_dialogo_de_carpeta`  | —                                           | `string \| null` | Abre el diálogo nativo de carpeta; devuelve `null` si se cancela                                                |
+| `leer_arbol_de_boveda`      | `rutaBoveda`                                | `NodoDelArbol[]` | Lee el árbol recursivo y ordena carpetas primero y luego por nombre sin distinguir mayúsculas                   |
+| `crear_nota`                | `rutaBoveda`, `rutaCarpeta`, `nombre`       | `string`         | Crea una nota `.md` vacía (añade la extensión si falta) y devuelve su ruta relativa; falla si ya existe         |
+| `renombrar_elemento`        | `rutaBoveda`, `rutaRelativa`, `nuevoNombre` | `string`         | Renombra archivo o carpeta y devuelve la nueva ruta relativa; valida el nombre y evita colisiones               |
+| `borrar_elemento`           | `rutaBoveda`, `rutaRelativa`                | —                | Borra un archivo o una carpeta con todo su contenido; no permite borrar la raíz                                 |
+| `leer_archivo_de_texto`     | `rutaBoveda`, `rutaRelativa`                | `string`         | Solo `.md`, `.markdown`, `.txt`, `.html`, `.htm` y `.csv`; máximo 5 MB; decodifica con reemplazo si no es UTF-8 |
+| `escribir_archivo_de_texto` | `rutaBoveda`, `rutaRelativa`, `contenido`   | —                | Guarda una nota `.md` o `.markdown` existente; no crea archivos                                                 |
+| `leer_imagen_de_boveda`     | `rutaBoveda`, `rutaRelativa`                | `string`         | Devuelve la imagen como data URL base64 (`jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`); máximo 25 MB  |
 
 - Los parámetros en Rust son `snake_case` y Tauri los expone al frontend como `camelCase`
   (`rutaBoveda`, `rutaRelativa`…).

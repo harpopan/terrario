@@ -1,7 +1,7 @@
 # Formatos y visores
 
-> Detalle de los visores de contenido de Terrario. Refleja el estado real del código al cerrar el
-> primer bloque de la Fase 2 (lightbox de imágenes). Mantenlo sincronizado con el código.
+> Detalle de los visores de contenido de Terrario. Refleja el estado real del código en la
+> Fase 2 (lightbox de imágenes, visores de HTML y CSV). Mantenlo sincronizado con el código.
 
 ## Selección del visor
 
@@ -13,10 +13,12 @@ usar según la extensión del archivo (`src/utilidades/formatosDeArchivo.ts`):
 | `markdown`               | `md`, `markdown`                                          | `VisorMarkdown`  | Hecho  |
 | `texto`                  | `txt`                                                     | `VisorTexto`     | Hecho  |
 | `imagen`                 | `jpg`, `jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif` | `VisorImagen`    | Hecho  |
+| `html`                   | `html`, `htm`                                             | `VisorHtml`      | Hecho  |
+| `csv`                    | `csv`                                                     | `VisorCsv`       | Hecho  |
 | `desconocido`            | cualquier otra                                            | Mensaje de aviso | —      |
 
-Los archivos desconocidos (por ejemplo, PDF, HTML o hojas de cálculo) muestran un aviso de que el
-formato todavía no se puede mostrar.
+Los archivos desconocidos (por ejemplo, PDF o `xlsx`) muestran un aviso de que el formato todavía
+no se puede mostrar.
 
 ## Imágenes
 
@@ -49,12 +51,31 @@ formato todavía no se puede mostrar.
   `escribir_archivo_de_texto` (solo notas `.md`/`.markdown` existentes dentro de la bóveda).
 - Pendiente en Fase 2: callouts y enlaces wiki `[[...]]` en modo solo lectura.
 
+## HTML
+
+- `VisorHtml` lee el archivo con `leer_archivo_de_texto` y lo muestra en un `<iframe>` con `srcDoc`
+  y `sandbox=""`: la página se aísla y **no se ejecutan scripts** ni se conceden permisos.
+- La barra superior avisa de que la vista es aislada. Los recursos externos y relativos no se
+  cargan; las imágenes y estilos incrustados sí.
+
+## CSV
+
+- `VisorCsv` lee el archivo con `leer_archivo_de_texto` y lo analiza con `analizarCsv`
+  (`src/utilidades/csv.ts`), un analizador propio sin librería externa.
+- Detecta el delimitador de la primera línea (coma, punto y coma o tabulador), respeta campos entre
+  comillas, comillas dobles escapadas (`""`) y saltos de línea dentro de comillas, y quita el BOM.
+- La primera fila es la cabecera; las filas vacías se descartan y las filas más cortas se completan
+  con celdas vacías.
+- La interfaz ofrece filtro de texto (busca en todas las celdas sin distinguir mayúsculas) y orden
+  ascendente/descendente por columna al pulsar en la cabecera (orden numérico y alfabético en
+  castellano). Muestra cuántas filas se ven del total.
+
 ## Estado de la Fase 2
 
 - [x] Lightbox/zoom de imágenes.
 - [ ] Visor de PDF.
-- [ ] Visor de HTML.
-- [ ] Visor de hojas de cálculo.
+- [x] Visor de HTML.
+- [ ] Visor de hojas de cálculo (`csv` hecho; `xlsx` pendiente).
 - [ ] Enlaces wiki de solo lectura (detalle en `docs/05 - Enlaces wiki.md`, por crear).
 - [ ] Sistema de temas completo (detalle en `docs/04 - Sistema de temas.md`, por crear).
 - [ ] Atajos de teclado y accesibilidad básica.
@@ -65,10 +86,6 @@ formato todavía no se puede mostrar.
 
 _(Por definir: `react-pdf`/PDF.js con cambio de página, zoom, búsqueda interna y miniaturas.)_
 
-### HTML
+### Hojas de cálculo (`xlsx`)
 
-_(Por definir: visualización de páginas guardadas en iframe aislado.)_
-
-### Hojas de cálculo (`xlsx`/`csv`)
-
-_(Por definir: tabla interactiva con ordenar y filtrar; librería por decidir.)_
+_(Por definir: tabla interactiva con ordenar y filtrar; librería por decidir. El `csv` ya está hecho.)_

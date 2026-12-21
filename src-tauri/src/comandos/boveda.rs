@@ -126,12 +126,12 @@ pub fn borrar_elemento(ruta_boveda: String, ruta_relativa: String) -> Result<(),
     resultado.map_err(|error| format!("No se pudo borrar: {error}"))
 }
 
-/// Lee el contenido de un archivo de texto o Markdown de la bóveda.
+/// Lee el contenido de un archivo de texto, Markdown, HTML o CSV de la bóveda.
 #[tauri::command]
 pub fn leer_archivo_de_texto(ruta_boveda: String, ruta_relativa: String) -> Result<String, String> {
     let extension = extension_de(&ruta_relativa)?;
-    if !matches!(extension.as_str(), "md" | "markdown" | "txt") {
-        return Err("Este archivo no es de texto o Markdown".to_string());
+    if !matches!(extension.as_str(), "md" | "markdown" | "txt" | "html" | "htm" | "csv") {
+        return Err("Este archivo no es de un formato de texto compatible".to_string());
     }
     let ruta = resolver_ruta_en_boveda(&ruta_boveda, &ruta_relativa)?;
     let metadatos = fs::metadata(&ruta).map_err(|_| "El archivo ya no existe".to_string())?;

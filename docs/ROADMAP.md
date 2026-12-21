@@ -61,13 +61,14 @@ abiertas a la vez en el visualizador, corregirlas puntualmente y retomar su trab
 
 ## Fase 2 — Más formatos y pulido
 
-**Estado:** en curso (lightbox de imágenes hecho).
+**Estado:** en curso (lightbox de imágenes, visor de HTML y visor de CSV hechos).
 
 Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 
 - [ ] **Visor de PDF**: cambiar de página, zoom, búsqueda dentro del PDF y miniaturas de página.
-- [ ] **Visor de HTML**: mostrar páginas web guardadas.
-- [ ] **Visor de hojas de cálculo** (`xlsx`/`csv`): tablas interactivas (ordenar y filtrar).
+- [x] **Visor de HTML**: mostrar páginas web guardadas.
+- [ ] **Visor de hojas de cálculo** (`xlsx`/`csv`): tablas interactivas (ordenar y filtrar). `csv` hecho;
+      falta `xlsx`.
 - [ ] **Enlaces wiki `[[...]]` en modo solo lectura**: se renderizan y navegan, sin edición
       (el enlazado se hace en la app externa).
 - [x] **Lightbox/zoom** de imágenes (clic para ampliar, útil para mapas).

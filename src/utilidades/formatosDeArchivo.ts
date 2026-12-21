@@ -1,9 +1,11 @@
 /** Tipo de visor que se usa para un archivo según su extensión. */
-export type TipoDeContenido = 'markdown' | 'texto' | 'imagen' | 'desconocido'
+export type TipoDeContenido = 'markdown' | 'texto' | 'imagen' | 'html' | 'csv' | 'desconocido'
 
 export const EXTENSIONES_DE_MARKDOWN = ['md', 'markdown']
 export const EXTENSIONES_DE_TEXTO = ['txt']
 export const EXTENSIONES_DE_IMAGEN = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg', 'avif']
+export const EXTENSIONES_DE_HTML = ['html', 'htm']
+export const EXTENSIONES_DE_CSV = ['csv']
 
 /** Devuelve la extensión en minúsculas (sin el punto), o cadena vacía si no hay. */
 export function obtenerExtension(ruta: string): string {
@@ -23,6 +25,12 @@ export function obtenerTipoDeContenido(ruta: string): TipoDeContenido {
   }
   if (EXTENSIONES_DE_IMAGEN.includes(extension)) {
     return 'imagen'
+  }
+  if (EXTENSIONES_DE_HTML.includes(extension)) {
+    return 'html'
+  }
+  if (EXTENSIONES_DE_CSV.includes(extension)) {
+    return 'csv'
   }
   return 'desconocido'
 }

@@ -56,7 +56,9 @@ Terrario/
 │   │   │       ├── VisorMarkdown.tsx
 │   │   │       ├── VisorTexto.tsx
 │   │   │       ├── VisorImagen.tsx
-│   │   │       └── LightboxImagen.tsx
+│   │   │       ├── LightboxImagen.tsx
+│   │   │       ├── VisorHtml.tsx
+│   │   │       └── VisorCsv.tsx
 │   │   └── tema/
 │   │       └── BotonTema.tsx
 │   ├── estado/
@@ -76,6 +78,7 @@ Terrario/
 │       ├── arbolDeArchivos.ts
 │       ├── arrastreDeArchivos.ts
 │       ├── comandosDeBoveda.ts
+│       ├── csv.ts
 │       ├── distribuciones.ts
 │       ├── formatosDeArchivo.ts
 │       ├── mensajesDeError.ts
@@ -93,7 +96,7 @@ Terrario/
     └── icons/
 ```
 
-Los archivos previstos para el resto de la Fase 2 (visores de PDF, HTML y hojas de cálculo,
+Los archivos previstos para el resto de la Fase 2 (visor de PDF, hoja de cálculo `xlsx`,
 `resolucionDeEnlaces.ts`) se crearán cuando se implementen esas tareas.
 
 ## Modelo de estado (resumen)
@@ -126,7 +129,14 @@ Los parámetros y validaciones de cada comando están en `docs/03 - Modelo de da
 - **Gestión de archivos**: `DialogoGestionArchivo` pide el nombre o confirma el borrado antes de
   ejecutar `crear_nota`, `renombrar_elemento` o `borrar_elemento`. Después se vuelve a leer el árbol.
 - **Leer contenido**: `VisorContenido` elige el visor según la extensión (`formatosDeArchivo.ts`):
-  `VisorMarkdown`, `VisorTexto` o `VisorImagen`. Los tres usan los comandos Rust de lectura.
+  `VisorMarkdown`, `VisorTexto`, `VisorImagen`, `VisorHtml` o `VisorCsv`. Todos usan los comandos
+  Rust de lectura.
+- **Visor de HTML**: `VisorHtml` lee el archivo con `leer_archivo_de_texto` y lo muestra en un
+  `<iframe>` con `srcDoc` y `sandbox=""` (sin scripts ni permisos).
+- **Visor de CSV**: `VisorCsv` lee el archivo con `leer_archivo_de_texto`, lo analiza con
+  `analizarCsv` (`utilidades/csv.ts`, delimitador detectado entre `,`, `;` y tabulador) y lo muestra
+  como tabla con filtro de texto y orden ascendente/descendente por columna. La primera fila es la
+  cabecera.
 - **Lightbox de imágenes**: al hacer clic en una imagen, `VisorImagen` abre `LightboxImagen` (un
   `<dialog>` modal a pantalla completa) con zoom del 50% al 500% mediante botones, rueda, doble clic
   y teclas `+`/`-`/`0`; con zoom mayor que 100% se puede arrastrar para desplazarse.
@@ -149,8 +159,8 @@ Los parámetros y validaciones de cada comando están en `docs/03 - Modelo de da
 - **Temas**: `BotonTema` alterna oscuro/claro; `estadoTemas` aplica `data-tema` en `<html>` y guarda
   la elección en `terrario:tema`.
 
-Pendiente en Fase 2: renderizado de PDF, HTML y hojas de cálculo; enlaces wiki `[[...]]`; sistema de
-temas completo; atajos de teclado y accesibilidad. El detalle de los visores está en
+Pendiente en Fase 2: renderizado de PDF y hojas de cálculo `xlsx`; enlaces wiki `[[...]]`; sistema
+de temas completo; atajos de teclado y accesibilidad. El detalle de los visores está en
 `docs/06 - Formatos y visores.md`.
 
 ## Visores de contenido
@@ -161,8 +171,9 @@ temas completo; atajos de teclado y accesibilidad. El detalle de los visores est
 | Texto plano      | nativo                                         | Implementado | Se muestra en un `<pre>` con scroll                                                                  |
 | Imágenes         | nativo (data URL desde Rust)                   | Implementado | `jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`; lightbox con zoom y arrastre                 |
 | PDF              | `react-pdf` (PDF.js)                           | Fase 2       | Páginas, zoom, búsqueda y miniaturas                                                                 |
-| HTML             | iframe/sandbox                                 | Fase 2       | Páginas guardadas                                                                                    |
-| Hojas de cálculo | por decidir                                    | Fase 2       | Ordenar y filtrar tablas                                                                             |
+| HTML             | nativo (`<iframe sandbox="">` con `srcDoc`)    | Implementado | Páginas guardadas, aisladas y sin scripts                                                            |
+| CSV              | analizador propio (`utilidades/csv.ts`)        | Implementado | Tabla con filtro y orden por columna                                                                 |
+| Hojas de cálculo | por decidir (`xlsx` pendiente)                 | Fase 2       | Ordenar y filtrar tablas                                                                             |
 
 ## Estilos y temas
 
