@@ -1,39 +1,154 @@
 /*
  * Variables de tema de Terrario.
  * Cada tema se aplica con el atributo `data-tema` en <html>.
+ * Este archivo es el único lugar con colores literales: el resto de estilos usa estos tokens.
  * El tema oscuro es el valor por defecto.
  */
-:root,
-:root[data-tema='oscuro'] {
-  color-scheme: dark;
-
-  --color-fondo-principal: #1e1e1e;
-  --color-fondo-secundario: #252526;
-  --color-fondo-elevado: #333333;
-  --color-texto-principal: #cccccc;
-  --color-texto-secundario: #9d9d9d;
-  --color-borde: #3c3c3c;
-  --color-acento: #4e9a6b;
-  --color-error: #e06c6c;
-
+:root {
   --espaciado-base: 8px;
   --tipografia-base: 'Segoe UI', system-ui, sans-serif;
   --tamano-texto-base: 14px;
 }
 
+/* =========================
+   Tema oscuro (por defecto)
+========================= */
+:root,
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+
+  /* --- Fondos --- */
+  --color-fondo-principal: #1e1e1e;
+  --color-fondo-secundario: #252526;
+  --color-fondo-elevado: #333333;
+  --color-fondo-editor: #1e1e1e;
+  --color-fondo-panel: #252526;
+  --color-fondo-activo: #3d3d3d;
+  --color-fondo-destacado: #2a3d31;
+  --color-fondo-documento: #ffffff;
+  --color-fondo-backdrop: rgba(0, 0, 0, 0.5);
+  --color-fondo-backdrop-lightbox: rgba(0, 0, 0, 0.7);
+
+  /* --- Texto --- */
+  --color-texto-principal: #cccccc;
+  --color-texto-secundario: #9d9d9d;
+  --color-texto-inactivo: #7a7a7a;
+  --color-texto-sobre-acento: #ffffff;
+  --color-texto-sobre-error: #ffffff;
+
+  /* --- Bordes --- */
+  --color-borde: #3c3c3c;
+  --color-borde-suave: #2f2f2f;
+  --color-borde-fuerte: #4a4a4a;
+
+  /* --- Acento y estados --- */
+  --color-acento: #4e9a6b;
+  --color-error: #e06c6c;
+  --color-aviso: #d7b35a;
+  --color-info: #5b8fb9;
+  --color-exito: #4e9a6b;
+  --color-resaltado-busqueda: rgba(255, 213, 0, 0.5);
+
+  /* --- Pestañas --- */
+  --color-pestana-activa-fondo: #1e1e1e;
+  --color-pestana-activa-borde: #4e9a6b;
+  --color-pestana-inactiva-fondo: #252526;
+  --color-pestana-inactiva-texto: #9d9d9d;
+
+  /* --- Cabecera e iconos --- */
+  --color-cabecera-fondo: #252526;
+  --color-icono: #cccccc;
+  --color-icono-activo: #cccccc;
+  --color-icono-inactivo: #9d9d9d;
+
+  /* --- Barra lateral y desplazamiento --- */
+  --color-item-hover: #333333;
+  --color-item-activo: #3d3d3d;
+  --color-scrollbar: #4a4a4a;
+  --color-scrollbar-hover: #5a5a5a;
+
+  /* --- Sombras --- */
+  --sombra-flotante: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --sombra-documento: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --sombra-miniatura: 0 1px 4px rgba(0, 0, 0, 0.3);
+
+  /* --- Lightbox de imágenes (fondo oscuro fijo para destacar la imagen) --- */
+  --color-fondo-lightbox: rgba(15, 15, 15, 0.94);
+  --color-fondo-barra-lightbox: rgba(0, 0, 0, 0.55);
+  --color-borde-lightbox: rgba(255, 255, 255, 0.12);
+  --color-texto-lightbox: #f0f0f0;
+  --color-texto-lightbox-secundario: #d0d0d0;
+  --color-hover-lightbox: rgba(255, 255, 255, 0.12);
+  --color-borde-hover-lightbox: rgba(255, 255, 255, 0.2);
+}
+
+/* =========================
+   Tema claro
+========================= */
 :root[data-tema='claro'] {
   color-scheme: light;
 
+  /* --- Fondos --- */
   --color-fondo-principal: #ffffff;
   --color-fondo-secundario: #f3f3f3;
   --color-fondo-elevado: #e5e5e5;
+  --color-fondo-editor: #ffffff;
+  --color-fondo-panel: #f3f3f3;
+  --color-fondo-activo: #dcdcdc;
+  --color-fondo-destacado: #e3efe7;
+  --color-fondo-documento: #ffffff;
+  --color-fondo-backdrop: rgba(0, 0, 0, 0.5);
+  --color-fondo-backdrop-lightbox: rgba(0, 0, 0, 0.7);
+
+  /* --- Texto --- */
   --color-texto-principal: #2e2e2e;
   --color-texto-secundario: #6b6b6b;
+  --color-texto-inactivo: #8a8a8a;
+  --color-texto-sobre-acento: #ffffff;
+  --color-texto-sobre-error: #ffffff;
+
+  /* --- Bordes --- */
   --color-borde: #d4d4d4;
+  --color-borde-suave: #e4e4e4;
+  --color-borde-fuerte: #bdbdbd;
+
+  /* --- Acento y estados --- */
   --color-acento: #2f7d4f;
   --color-error: #b3261e;
+  --color-aviso: #8a6d1f;
+  --color-info: #2b6a94;
+  --color-exito: #2f7d4f;
+  --color-resaltado-busqueda: rgba(255, 213, 0, 0.5);
 
-  --espaciado-base: 8px;
-  --tipografia-base: 'Segoe UI', system-ui, sans-serif;
-  --tamano-texto-base: 14px;
+  /* --- Pestañas --- */
+  --color-pestana-activa-fondo: #ffffff;
+  --color-pestana-activa-borde: #2f7d4f;
+  --color-pestana-inactiva-fondo: #f3f3f3;
+  --color-pestana-inactiva-texto: #6b6b6b;
+
+  /* --- Cabecera e iconos --- */
+  --color-cabecera-fondo: #f3f3f3;
+  --color-icono: #2e2e2e;
+  --color-icono-activo: #2e2e2e;
+  --color-icono-inactivo: #6b6b6b;
+
+  /* --- Barra lateral y desplazamiento --- */
+  --color-item-hover: #e5e5e5;
+  --color-item-activo: #dcdcdc;
+  --color-scrollbar: #c8c8c8;
+  --color-scrollbar-hover: #b0b0b0;
+
+  /* --- Sombras --- */
+  --sombra-flotante: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --sombra-documento: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --sombra-miniatura: 0 1px 4px rgba(0, 0, 0, 0.3);
+
+  /* --- Lightbox de imágenes (fondo oscuro fijo para destacar la imagen) --- */
+  --color-fondo-lightbox: rgba(15, 15, 15, 0.94);
+  --color-fondo-barra-lightbox: rgba(0, 0, 0, 0.55);
+  --color-borde-lightbox: rgba(255, 255, 255, 0.12);
+  --color-texto-lightbox: #f0f0f0;
+  --color-texto-lightbox-secundario: #d0d0d0;
+  --color-hover-lightbox: rgba(255, 255, 255, 0.12);
+  --color-borde-hover-lightbox: rgba(255, 255, 255, 0.2);
 }

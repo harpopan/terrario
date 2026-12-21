@@ -87,7 +87,7 @@ personalizados. Análisis e inventario en `docs/04 - Sistema de temas.md`.
 - [x] **T1 — Análisis de los temas de origen.** Inventario de `tmp/themes.css` (4 temas, 83
       variables cada uno), grupos que aplican a Terrario y mapa de equivalencias de tokens. Ver
       `docs/04 - Sistema de temas.md`.
-- [ ] **T2 — Contrato de tokens de Terrario.** Ampliar `variablesTema.css` con un conjunto cerrado
+- [x] **T2 — Contrato de tokens de Terrario.** Ampliar `variablesTema.css` con un conjunto cerrado
       de tokens de interfaz en castellano (fondos, texto, bordes, acento, estados, pestañas,
       cabecera, barra lateral, scrollbar e iconos) y migrar `oscuro` y `claro` a ese contrato sin
       cambiar su aspecto. Eliminar o justificar los colores fijos de `estilosGlobales.css`.

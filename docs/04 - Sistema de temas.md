@@ -1,8 +1,8 @@
 # Sistema de temas
 
-> Estado: análisis de los temas de origen (etapa T1 del ROADMAP). Recoge los temas de
-> `tmp/themes.css` (app externa), su equivalencia con los tokens de Terrario y el plan por etapas
-> para integrarlos y, más adelante, crear temas propios.
+> Estado: análisis de los temas de origen (T1) y contrato de tokens de Terrario (T2) hechos.
+> Recoge los temas de `tmp/themes.css` (app externa), su equivalencia con los tokens de Terrario y
+> el plan por etapas para integrarlos y, más adelante, crear temas propios.
 
 ## Temas de origen (`tmp/themes.css`)
 
@@ -51,19 +51,37 @@ Terrario hoy tiene 8 tokens de color. Esta es la equivalencia directa con el arc
 | Acento                    | `--color-acento`        | `--color-acento`           |
 | Error                     | `--estado-error`        | `--color-error`            |
 
-Tokens adicionales recomendados para la etapa T2 (se añaden con nombre en castellano):
+## Contrato de tokens (T2, hecho)
 
-- Fondos: `--color-fondo-editor`, `--color-fondo-panel`, `--color-fondo-activo`,
-  `--color-fondo-destacado`.
-- Texto: `--color-texto-inactivo`.
-- Bordes: `--color-borde-suave`, `--color-borde-fuerte`.
-- Pestañas: `--color-pestana-activa-fondo`, `--color-pestana-activa-borde`,
+`src/estilos/variablesTema.css` es el único archivo con colores literales. Tokens disponibles:
+
+- **Fondos**: `--color-fondo-principal`, `--color-fondo-secundario`, `--color-fondo-elevado`,
+  `--color-fondo-editor`, `--color-fondo-panel`, `--color-fondo-activo`,
+  `--color-fondo-destacado`, `--color-fondo-documento`, `--color-fondo-backdrop`,
+  `--color-fondo-backdrop-lightbox`.
+- **Texto**: `--color-texto-principal`, `--color-texto-secundario`, `--color-texto-inactivo`,
+  `--color-texto-sobre-acento`, `--color-texto-sobre-error`.
+- **Bordes**: `--color-borde`, `--color-borde-suave`, `--color-borde-fuerte`.
+- **Acento y estados**: `--color-acento`, `--color-error`, `--color-aviso`, `--color-info`,
+  `--color-exito`, `--color-resaltado-busqueda`.
+- **Pestañas**: `--color-pestana-activa-fondo`, `--color-pestana-activa-borde`,
   `--color-pestana-inactiva-fondo`, `--color-pestana-inactiva-texto`.
-- Cabecera: `--color-cabecera-fondo`, `--color-icono-activo`, `--color-icono-inactivo`.
-- Barra lateral: `--color-item-hover`, `--color-item-activo`.
-- Scrollbar: `--color-scrollbar`, `--color-scrollbar-hover`.
-- Estados: `--color-aviso`, `--color-info`, `--color-exito`.
-- Icono: `--color-icono`.
+- **Cabecera e iconos**: `--color-cabecera-fondo`, `--color-icono`, `--color-icono-activo`,
+  `--color-icono-inactivo`.
+- **Barra lateral y desplazamiento**: `--color-item-hover`, `--color-item-activo`,
+  `--color-scrollbar`, `--color-scrollbar-hover`.
+- **Sombras**: `--sombra-flotante`, `--sombra-documento`, `--sombra-miniatura`.
+- **Lightbox de imágenes**: `--color-fondo-lightbox`, `--color-fondo-barra-lightbox`,
+  `--color-borde-lightbox`, `--color-texto-lightbox`, `--color-texto-lightbox-secundario`,
+  `--color-hover-lightbox`, `--color-borde-hover-lightbox`.
+- **No de color**: `--espaciado-base`, `--tipografia-base`, `--tamano-texto-base`.
+
+Cada `DefinicionTema` incluye ahora `modo` (`claro` u `oscuro`) para elegir el tema de CodeMirror
+(`obtenerModoTema` en `estadoTemas.ts`). Los tokens aún sin uso en componentes
+(`--color-fondo-editor`, `--color-fondo-panel`, `--color-fondo-activo`,
+`--color-fondo-destacado`, `--color-texto-inactivo`, `--color-borde-suave`,
+`--color-borde-fuerte`, `--color-item-activo`, `--color-scrollbar*`, `--color-icono*`,
+`--color-aviso`, `--color-info`, `--color-exito`) quedan preparados para T3/T4.
 
 ## Puntos a revisar al integrar
 
@@ -83,8 +101,8 @@ Tokens adicionales recomendados para la etapa T2 (se añaden con nombre en caste
 El detalle con criterios de salida está en `docs/ROADMAP.md`, sección «Bloque de Temas». Resumen:
 
 1. **T1 — Análisis** (hecho): inventario y mapa de equivalencias (este documento).
-2. **T2 — Contrato de tokens**: ampliar `variablesTema.css`, migrar `oscuro` y `claro` sin cambiar
-   su aspecto y eliminar colores fijos.
+2. **T2 — Contrato de tokens** (hecho): `variablesTema.css` ampliado, `oscuro` y `claro` migrados
+   sin cambiar su aspecto y sin colores fijos en `estilosGlobales.css`.
 3. **T3 — Integrar los 4 temas existentes**: Vivero, Nautilus, Akkoro y Samjoko con `data-tema`.
 4. **T4 — Selector de temas**: lista con nombre y muestra, persistencia y modo claro/oscuro.
 5. **T5 — Tema nuevo propio**: paleta nueva con el mismo contrato.

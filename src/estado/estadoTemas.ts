@@ -1,10 +1,10 @@
 import { create } from 'zustand'
-import type { DefinicionTema, NombreTema } from '../tipos/tema'
+import type { DefinicionTema, ModoTema, NombreTema } from '../tipos/tema'
 
 /** Temas base disponibles en la Fase 1. */
 export const TEMAS_DISPONIBLES: DefinicionTema[] = [
-  { id: 'oscuro', nombre: 'Oscuro' },
-  { id: 'claro', nombre: 'Claro' },
+  { id: 'oscuro', nombre: 'Oscuro', modo: 'oscuro' },
+  { id: 'claro', nombre: 'Claro', modo: 'claro' },
 ]
 
 const CLAVE_TEMA_GUARDADO = 'terrario:tema'
@@ -12,6 +12,11 @@ const TEMA_POR_DEFECTO: NombreTema = 'oscuro'
 
 function esTemaDisponible(valor: unknown): valor is NombreTema {
   return TEMAS_DISPONIBLES.some((tema) => tema.id === valor)
+}
+
+/** Devuelve el modo claro u oscuro de un tema (oscuro si no se encuentra). */
+export function obtenerModoTema(tema: NombreTema): ModoTema {
+  return TEMAS_DISPONIBLES.find((definicion) => definicion.id === tema)?.modo ?? 'oscuro'
 }
 
 function leerTemaGuardado(): NombreTema {

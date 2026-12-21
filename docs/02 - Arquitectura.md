@@ -193,8 +193,10 @@ los visores está en `docs/06 - Formatos y visores.md`.
 
 ## Estilos y temas
 
-- `variablesTema.css`: tokens en castellano (`--color-fondo-principal`, `--color-acento`,
-  `--espaciado-base`…) para el tema oscuro (por defecto) y el claro, aplicados con `data-tema`.
+- `variablesTema.css`: **único archivo con colores literales**. Tokens en castellano
+  (`--color-fondo-principal`, `--color-acento`, `--color-pestana-activa-fondo`,
+  `--color-texto-sobre-acento`, `--sombra-flotante`…, `--espaciado-base`) para el tema oscuro (por
+  defecto) y el claro, aplicados con `data-tema`. Contrato completo en `docs/04 - Sistema de temas.md`.
 - `estilosGlobales.css`: estilos de componentes y visores con clases descriptivas en castellano.
   No se usan CSS Modules ni librerías de estilos.
 

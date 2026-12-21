@@ -7,7 +7,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import type { ContenidoAbierto } from '../../../tipos/visualizador'
 import { usarEstadoBoveda } from '../../../estado/estadoBoveda'
-import { usarEstadoTemas } from '../../../estado/estadoTemas'
+import { obtenerModoTema, usarEstadoTemas } from '../../../estado/estadoTemas'
 import { usarEstadoVisualizador } from '../../../estado/estadoVisualizador'
 import { escribirArchivoDeTexto, leerArchivoDeTexto } from '../../../utilidades/comandosDeBoveda'
 import {
@@ -265,7 +265,7 @@ export function VisorMarkdown({ contenido }: { contenido: ContenidoAbierto }) {
           <CodeMirror
             value={texto}
             height="100%"
-            theme={temaActivo === 'claro' ? vscodeLight : vscodeDark}
+            theme={obtenerModoTema(temaActivo) === 'claro' ? vscodeLight : vscodeDark}
             extensions={EXTENSIONES_EDITOR}
             onChange={manejarCambio}
             basicSetup={{ lineNumbers: false, foldGutter: false, highlightActiveLine: false }}
