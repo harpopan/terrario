@@ -1,20 +1,28 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
+import { iniciarPersistenciaDeSesion, restaurarUltimaSesion } from './estado/estadoSesion'
 import { inicializarTema } from './estado/estadoTemas'
 import './estilos/variablesTema.css'
 import './estilos/estilosGlobales.css'
 
 inicializarTema()
 
-const contenedorRaiz = document.getElementById('raiz')
+/// Restaura la última sesión antes de pintar la app y empieza a guardarla.
+async function iniciarAplicacion(): Promise<void> {
+  await restaurarUltimaSesion()
+  iniciarPersistenciaDeSesion()
 
-if (!contenedorRaiz) {
-  throw new Error('No se encontró el elemento raíz de la aplicación')
+  const contenedorRaiz = document.getElementById('raiz')
+  if (!contenedorRaiz) {
+    throw new Error('No se encontró el elemento raíz de la aplicación')
+  }
+
+  createRoot(contenedorRaiz).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
 }
 
-createRoot(contenedorRaiz).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+void iniciarAplicacion()

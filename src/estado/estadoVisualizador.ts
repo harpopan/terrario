@@ -41,6 +41,8 @@ interface EstadoVisualizador {
   /** Tarjeta que recibe los archivos abiertos con clic desde la barra lateral. */
   tarjetaActivaId: string
   cambiarDistribucion: (distribucion: IdentificadorDistribucion) => void
+  /** Vacía todas las tarjetas y pestañas al abrir otra bóveda. */
+  limpiarTarjetas: () => void
   abrirArchivo: (contenido: ContenidoAbierto) => void
   abrirArchivoEnTarjeta: (idTarjeta: string, contenido: ContenidoAbierto) => void
   activarTarjeta: (idTarjeta: string) => void
@@ -93,6 +95,12 @@ export const usarEstadoVisualizador = create<EstadoVisualizador>((set, get) => (
 
       return { distribucion, tarjetas, tarjetaActivaId }
     })
+  },
+  limpiarTarjetas: () => {
+    set((estado) => ({
+      tarjetas: crearTarjetas(obtenerNumeroDeTarjetas(estado.distribucion)),
+      tarjetaActivaId: 'tarjeta-0',
+    }))
   },
   abrirArchivo: (contenido) => {
     const { tarjetas, tarjetaActivaId } = get()

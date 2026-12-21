@@ -8,6 +8,7 @@ import {
   renombrarElemento,
 } from '../utilidades/comandosDeBoveda'
 import { mensajeDeError } from '../utilidades/mensajesDeError'
+import { usarEstadoVisualizador } from './estadoVisualizador'
 
 interface EstadoBoveda {
   rutaBoveda: string | null
@@ -46,6 +47,9 @@ export const usarEstadoBoveda = create<EstadoBoveda>((set, get) => {
         }
         const arbol = await leerArbolDeBoveda(rutaElegida)
         set({ rutaBoveda: rutaElegida, arbol, filtro: '', cargando: false })
+        // Al cambiar de bóveda se vacían las tarjetas: las rutas relativas
+        // anteriores ya no pertenecen a la bóveda nueva.
+        usarEstadoVisualizador.getState().limpiarTarjetas()
       } catch (error) {
         set({ cargando: false, error: mensajeDeError(error) })
       }

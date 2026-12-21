@@ -15,6 +15,7 @@ documentación visible a la vez, en un entorno con apariencia de Visual Studio C
   Markdown y texto.
 - **Corrige sobre la marcha**: ediciones puntuales de tus notas, con autoguardado.
 - **Conecta tu mundo**: los enlaces entre notas (`[[nombre-de-nota]]`) se muestran y navegan.
+- **Retoma donde lo dejaste**: al volver a abrir la app se recuperan la última bóveda, la distribución y las pestañas abiertas.
 - **Elige tu tema**: alterna entre tema oscuro y tema claro.
 
 ## Sistemas soportados

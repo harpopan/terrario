@@ -48,7 +48,7 @@ Objetivo: un flujo completo y usable para abrir una bóveda y consultar document
   - [x] **Arrastrar** un archivo a una card ocupada → aparecen **pestañas** para intercambiar contenidos.
 - [x] **Edición puntual de Markdown**: editor simple para corregir sobre la marcha;
       **autoguardado** y atajo `Ctrl/Cmd+S`.
-- [ ] **Restaurar última sesión** al abrir (bóveda, distribución y pestañas).
+- [x] **Restaurar última sesión** al abrir (bóveda, distribución y pestañas).
 
 **Criterio de salida:** un usuario puede abrir su bóveda, navegar, tener varias notas e imágenes
 abiertas a la vez en el visualizador, corregirlas puntualmente y retomar su trabajo al reabrir la app.

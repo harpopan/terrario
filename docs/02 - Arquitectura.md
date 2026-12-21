@@ -58,6 +58,10 @@ src/
 │   ├── variablesTema.css
 │   └── ...
 ├── tipos/                  # Tipos e interfaces
+│   ├── boveda.ts
+│   ├── sesion.ts
+│   ├── tema.ts
+│   └── visualizador.ts
 └── App.tsx
 src-tauri/
 ├── src/                    # Código Rust (mínimo)
@@ -73,11 +77,11 @@ src-tauri/
 - `estadoBoveda`: ruta de la bóveda abierta, árbol de archivos, filtro activo.
 - `estadoVisualizador`: barra lateral visible, distribución actual, tarjetas con sus pestañas y tarjeta activa.
 - `estadoTemas`: tema activo y temas disponibles.
-- `estadoSesion`: persistencia de bóveda + visualizador para restaurar al abrir.
+- `estadoSesion`: lee, valida y guarda la sesión (bóveda, distribución, tarjetas y pestaña activa) en `localStorage` para restaurarla al abrir.
 
 ## Flujos clave
 
-- **Abrir bóveda**: frontend → comando Rust `abrir_dialogo_de_carpeta` → leer árbol de archivos → estado.
+- **Abrir bóveda**: frontend → comando Rust `abrir_dialogo_de_carpeta` → leer árbol de archivos → estado. Al abrir una bóveda nueva se vacían las tarjetas.
 - **Leer contenido**: comandos Rust `leer_archivo_de_texto` (Markdown y `.txt`) y `leer_imagen_de_boveda` (data URL en base64). El frontend elige el visor según la extensión.
 - **Editar Markdown**: `VisorMarkdown` carga la nota, muestra la vista renderizada y permite pasar a un editor CodeMirror 6. Los cambios se guardan con retardo de 800 ms, con `Ctrl/Cmd+S`, con el botón «Guardar ahora» y al desmontar la vista, mediante `escribir_archivo_de_texto`.
 - **Filtro por nombre**: filtrado en el frontend sobre el árbol en memoria (rápido para bóvedas medias).
@@ -87,7 +91,7 @@ src-tauri/
 - **Arrastrar a card ocupada**: el destino crea/abre una **pestaña** sin perder el contenido previo.
 - **Guardar Markdown**: autoguardado (800 ms de retardo) + `Ctrl/Cmd+S` → comando Rust `escribir_archivo_de_texto`.
 - **Renombrar/borrar**: siempre con confirmación explícita antes de ejecutar.
-- **Restaurar sesión**: al arrancar, leer persistencia y reconstruir bóveda + visualizador.
+- **Restaurar sesión**: al arrancar, `main.tsx` llama a `restaurarUltimaSesion()`: lee `terrario:sesion` de `localStorage`, valida el formato, vuelve a leer el árbol de la bóveda, descarta pestañas de archivos inexistentes y reconstruye bóveda + visualizador. Después, `iniciarPersistenciaDeSesion()` escucha ambos stores y guarda cada cambio. Si la bóveda falla, se muestra el error y la sesión guardada se conserva.
 
 ## Visores de contenido (dependencias)
 
