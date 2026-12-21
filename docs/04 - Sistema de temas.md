@@ -1,8 +1,9 @@
 # Sistema de temas
 
-> Estado: análisis de los temas de origen (T1), contrato de tokens (T2) e integración de los 4
-> temas existentes (T3) hechos. Recoge los temas de `tmp/themes.css` (app externa), su equivalencia
-> con los tokens de Terrario y el plan por etapas para integrarlos y crear temas propios.
+> Estado: análisis de los temas de origen (T1), contrato de tokens (T2), integración de los 4 temas
+> existentes (T3) y selector de temas (T4) hechos. Recoge los temas de `tmp/themes.css` (app
+> externa), su equivalencia con los tokens de Terrario y el plan por etapas para integrarlos y crear
+> temas propios.
 
 ## Temas de origen (`tmp/themes.css`)
 
@@ -82,7 +83,19 @@ Mapeo aplicado desde el archivo de origen:
   Vivero (`#1f2a1f`), Akkoro (`#1b1524`) y Samjoko (`#0f0f11`) usan texto oscuro porque sus
   acentos claros no dan contraste suficiente con blanco.
 - Los tokens comunes a todos los temas (documento, backdrop y lightbox) viven en `:root`.
-- Los temas nuevos siguen disponibles para T4 (selector) sin cambios en las fórmulas.
+
+## Selector de temas (T4, hecho)
+
+- `BotonTema` (cabecera) ya no alterna oscuro/claro: abre un menú desplegable con la lista de
+  temas. Cada opción muestra una muestra circular (fondo principal y color de acento) y una marca
+  de verificación en el tema activo.
+- La muestra usa `data-tema` en el propio elemento. Por eso los selectores de tema de
+  `variablesTema.css` son `[data-tema='...']` (sin `:root`) y los tokens se resuelven también
+  dentro de la muestra.
+- El menú se cierra al elegir un tema, al pulsar fuera o con `Esc`. Usa `role="listbox"` y
+  `aria-expanded`/`aria-selected`; la navegación con flechas queda para T7.
+- Se mantienen `terrario:tema` y los ids `oscuro` y `claro`; al reiniciar se conserva la elección.
+  CodeMirror elige su variante con `obtenerModoTema` (campo `modo` del tema).
 
 ## Contrato de tokens (T2, hecho)
 
@@ -141,7 +154,8 @@ El detalle con criterios de salida está en `docs/ROADMAP.md`, sección «Bloque
    sin cambiar su aspecto y sin colores fijos en `estilosGlobales.css`.
 3. **T3 — Integrar los 4 temas existentes** (hecho): Vivero, Nautilus, Akkoro y Samjoko con
    `data-tema`.
-4. **T4 — Selector de temas**: lista con nombre y muestra, persistencia y modo claro/oscuro.
+4. **T4 — Selector de temas** (hecho): lista con nombre y muestra, persistencia y modo
+   claro/oscuro.
 5. **T5 — Tema nuevo propio**: paleta nueva con el mismo contrato.
 6. **T6 — Temas personalizados**: crear, editar, importar y exportar temas propios.
 7. **T7 — Pulido y accesibilidad**: contrastes, foco y revisión en todos los visores.

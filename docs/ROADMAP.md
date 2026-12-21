@@ -98,7 +98,7 @@ personalizados. Análisis e inventario en `docs/04 - Sistema de temas.md`.
       `semillero-*`; `mapa-*` se reserva para la Fase 3. Ajustar contrastes (texto de botones sobre
       acento) y añadir el campo `modo` (claro/oscuro) a cada tema.
       **Criterio de salida:** los 6 temas se aplican y se leen bien en todos los visores.
-- [ ] **T4 — Selector de temas.** Sustituir el botón que alterna oscuro/claro por un selector con
+- [x] **T4 — Selector de temas.** Sustituir el botón que alterna oscuro/claro por un selector con
       lista de temas (nombre y muestra de color). Mantener `terrario:tema` y los ids `oscuro` y
       `claro`; usar el `modo` de cada tema para el tema de CodeMirror.
       **Criterio de salida:** elegir tema en la cabecera, reiniciar la app y conservar la elección.

@@ -1,6 +1,8 @@
 /*
  * Variables de tema de Terrario.
  * Cada tema se aplica con el atributo `data-tema` en <html>.
+ * Como los selectores no exigen `:root`, el mismo atributo sirve en cualquier elemento
+ * (por ejemplo, las muestras de color del selector de temas).
  * Este archivo es el único lugar con colores literales: el resto de estilos usa estos tokens.
  * El tema oscuro es el valor por defecto.
  *
@@ -29,7 +31,7 @@
    Tema oscuro (por defecto)
 ========================= */
 :root,
-:root[data-tema='oscuro'] {
+[data-tema='oscuro'] {
   color-scheme: dark;
 
   /* --- Fondos --- */
@@ -88,7 +90,7 @@
 /* =========================
    Tema claro
 ========================= */
-:root[data-tema='claro'] {
+[data-tema='claro'] {
   color-scheme: light;
 
   /* --- Fondos --- */
@@ -147,7 +149,7 @@
 /* =========================
    Tema Vivero (claro, natural)
 ========================= */
-:root[data-tema='vivero'] {
+[data-tema='vivero'] {
   color-scheme: light;
 
   /* --- Fondos --- */
@@ -206,7 +208,7 @@
 /* =========================
    Tema Nautilus (claro cálido, sin blancos)
 ========================= */
-:root[data-tema='nautilus'] {
+[data-tema='nautilus'] {
   color-scheme: light;
 
   /* --- Fondos --- */
@@ -265,7 +267,7 @@
 /* =========================
    Tema Akkoro (oscuro cyberpunk)
 ========================= */
-:root[data-tema='akkoro'] {
+[data-tema='akkoro'] {
   color-scheme: dark;
 
   /* --- Fondos --- */
@@ -324,7 +326,7 @@
 /* =========================
    Tema Samjoko (oscuro grafito cálido)
 ========================= */
-:root[data-tema='samjoko'] {
+[data-tema='samjoko'] {
   color-scheme: dark;
 
   /* --- Fondos --- */

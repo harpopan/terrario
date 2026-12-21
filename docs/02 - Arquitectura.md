@@ -63,7 +63,7 @@ Terrario/
 │   │   │       ├── TablaInteractiva.tsx
 │   │   │       └── VisorPdf.tsx
 │   │   └── tema/
-│   │       └── BotonTema.tsx
+│   │       └── BotonTema.tsx      # Selector de temas con muestra de color
 │   ├── estado/
 │   │   ├── estadoBoveda.ts
 │   │   ├── estadoVisualizador.ts
@@ -173,8 +173,9 @@ Los parámetros y validaciones de cada comando están en `docs/03 - Modelo de da
   descarta pestañas de archivos inexistentes y reconstruye bóveda y visualizador. Después,
   `iniciarPersistenciaDeSesion()` escucha ambos stores y guarda cada cambio. Si la bóveda falla, se
   muestra el error y la sesión guardada se conserva.
-- **Temas**: `BotonTema` alterna oscuro/claro; `estadoTemas` aplica `data-tema` en `<html>` y guarda
-  la elección en `terrario:tema`.
+- **Temas**: `BotonTema` abre el selector de temas (lista con muestra de color); `estadoTemas`
+  aplica `data-tema` en `<html>` y guarda la elección en `terrario:tema`. Temas: oscuro, claro,
+  vivero, nautilus, akkoro y samjoko. Detalle en `docs/04 - Sistema de temas.md`.
 
 Pendiente en Fase 2: sistema de temas completo; atajos de teclado y accesibilidad. El detalle de
 los visores está en `docs/06 - Formatos y visores.md`.

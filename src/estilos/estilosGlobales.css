@@ -89,6 +89,78 @@ body {
   outline-offset: 1px;
 }
 
+.selectorTema {
+  position: relative;
+  display: inline-flex;
+}
+
+.menuTemas {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 20;
+  min-width: 180px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background-color: var(--color-fondo-secundario);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  box-shadow: var(--sombra-flotante);
+}
+
+.opcionTema {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--color-texto-principal);
+  text-align: left;
+  background-color: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.opcionTema:hover {
+  background-color: var(--color-item-hover);
+}
+
+.opcionTema:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: -2px;
+}
+
+.opcionTemaActiva {
+  color: var(--color-acento);
+  background-color: var(--color-fondo-elevado);
+}
+
+.muestraTema {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--color-borde);
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    var(--color-fondo-principal) 0 50%,
+    var(--color-acento) 50% 100%
+  );
+}
+
+.nombreOpcionTema {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .botonIconoCabecera {
   display: inline-flex;
   align-items: center;

@@ -38,7 +38,8 @@ Consulta `docs/ROADMAP.md` para el detalle de tareas y criterios de salida.
   `Ctrl/Cmd+S`) y **Vista previa** vuelve al modo lectura.
 - **Retomar la sesión**: al reabrir la app se recuperan la última bóveda, la distribución y las
   pestañas abiertas. Si un archivo ya no existe, su pestaña se descarta.
-- **Elegir tema**: alterna entre el tema oscuro y el tema claro.
+- **Elegir tema**: abre el selector (icono de paleta en la cabecera) y elige entre Oscuro, Claro,
+  Vivero, Nautilus, Akkoro y Samjoko. La elección se recuerda al reabrir la app.
 
 ## Próximamente (Fase 2)
 
