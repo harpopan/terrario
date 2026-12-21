@@ -61,7 +61,7 @@ abiertas a la vez en el visualizador, corregirlas puntualmente y retomar su trab
 
 ## Fase 2 — Más formatos y pulido
 
-**Estado:** en curso (lightbox de imágenes, visores de HTML, CSV, PDF y hojas de cálculo y enlaces wiki hechos).
+**Estado:** en curso (lightbox de imágenes, visores de HTML, CSV, PDF y hojas de cálculo y enlaces wiki hechos; sistema de temas con plan detallado abajo).
 
 Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 
@@ -71,11 +71,47 @@ Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 - [x] **Enlaces wiki `[[...]]` en modo solo lectura**: se renderizan y navegan, sin edición
       (el enlazado se hace en la app externa).
 - [x] **Lightbox/zoom** de imágenes (clic para ampliar, útil para mapas).
-- [ ] **Sistema de temas completo**: crear/editar/importar/exportar temas propios.
+- [ ] **Sistema de temas completo**: crear/editar/importar/exportar temas propios. Plan por etapas en
+      la sección «Bloque de Temas» (`docs/04 - Sistema de temas.md`).
 - [ ] Atajos de teclado y accesibilidad básica.
 
 **Criterio de salida:** la bóveda admite PDF, HTML y hojas de cálculo, los enlaces wiki se
 renderizan y navegan, y la apariencia es personalizable.
+
+### Bloque de Temas (dentro de la Fase 2)
+
+Objetivo: integrar con calma los 4 temas de la app externa (`tmp/themes.css`), unificar los tokens
+en castellano, añadir después un tema nuevo propio y, por último, el sistema completo de temas
+personalizados. Análisis e inventario en `docs/04 - Sistema de temas.md`.
+
+- [x] **T1 — Análisis de los temas de origen.** Inventario de `tmp/themes.css` (4 temas, 83
+      variables cada uno), grupos que aplican a Terrario y mapa de equivalencias de tokens. Ver
+      `docs/04 - Sistema de temas.md`.
+- [ ] **T2 — Contrato de tokens de Terrario.** Ampliar `variablesTema.css` con un conjunto cerrado
+      de tokens de interfaz en castellano (fondos, texto, bordes, acento, estados, pestañas,
+      cabecera, barra lateral, scrollbar e iconos) y migrar `oscuro` y `claro` a ese contrato sin
+      cambiar su aspecto. Eliminar o justificar los colores fijos de `estilosGlobales.css`.
+      **Criterio de salida:** todos los componentes usan tokens de tema; `oscuro` y `claro` se ven
+      igual que antes.
+- [ ] **T3 — Integrar los 4 temas existentes.** Añadir Vivero, Nautilus, Akkoro y Samjoko con
+      `data-tema` mapeando las variables de origen al contrato de T2. No se integran `grafo-*` ni
+      `semillero-*`; `mapa-*` se reserva para la Fase 3. Ajustar contrastes (texto de botones sobre
+      acento) y añadir el campo `modo` (claro/oscuro) a cada tema.
+      **Criterio de salida:** los 6 temas se aplican y se leen bien en todos los visores.
+- [ ] **T4 — Selector de temas.** Sustituir el botón que alterna oscuro/claro por un selector con
+      lista de temas (nombre y muestra de color). Mantener `terrario:tema` y los ids `oscuro` y
+      `claro`; usar el `modo` de cada tema para el tema de CodeMirror.
+      **Criterio de salida:** elegir tema en la cabecera, reiniciar la app y conservar la elección.
+- [ ] **T5 — Tema nuevo propio.** Crear un tema adicional con la paleta nueva (por definir),
+      siguiendo el mismo contrato de tokens y revisando el contraste.
+      **Criterio de salida:** el tema nuevo está disponible en el selector y documentado en
+      `docs/04 - Sistema de temas.md`.
+- [ ] **T6 — Temas personalizados.** Editor para crear y editar temas propios, e importar/exportar
+      en JSON validado; se guardan en `localStorage` y conviven con los temas incluidos.
+      **Criterio de salida:** crear un tema, exportarlo e importarlo en otra sesión.
+- [ ] **T7 — Pulido y accesibilidad.** Revisar contrastes, foco, scrollbars y estados; probar todos
+      los temas en todos los visores.
+      **Criterio de salida:** ningún texto ilegible ni control sin foco visible en ningún tema.
 
 ---
 

@@ -15,12 +15,12 @@
 
 ## Documentación técnica
 
-| Archivo                           | Qué contiene                                                                             | Estado                              |
-| --------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------- |
-| `docs/03 - Modelo de datos.md`    | Tipos del dominio, stores de Zustand, comandos de Tauri y persistencia local             | Actualizado (Fase 2 en curso)       |
-| `docs/04 - Sistema de temas.md`   | Cómo funciona el sistema de temas completo (crear, editar, importar, exportar)           | Pendiente (Fase 2)                  |
-| `docs/05 - Enlaces wiki.md`       | Render y navegación de enlaces `[[...]]` en modo solo lectura                            | Hecho (Fase 2)                      |
-| `docs/06 - Formatos y visores.md` | Visores de contenido: texto, Markdown con enlaces wiki, imágenes, HTML, CSV, PDF y Excel | Al día (solo faltan temas y atajos) |
+| Archivo                           | Qué contiene                                                                             | Estado                               |
+| --------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------ |
+| `docs/03 - Modelo de datos.md`    | Tipos del dominio, stores de Zustand, comandos de Tauri y persistencia local             | Actualizado (Fase 2 en curso)        |
+| `docs/04 - Sistema de temas.md`   | Temas de origen, equivalencia de tokens y plan de integración y temas propios            | Análisis hecho (T1); resto por hacer |
+| `docs/05 - Enlaces wiki.md`       | Render y navegación de enlaces `[[...]]` en modo solo lectura                            | Hecho (Fase 2)                       |
+| `docs/06 - Formatos y visores.md` | Visores de contenido: texto, Markdown con enlaces wiki, imágenes, HTML, CSV, PDF y Excel | Al día (solo faltan temas y atajos)  |
 
 ## Documentación orientada al usuario
 
