@@ -1178,6 +1178,241 @@ body {
   overflow-wrap: anywhere;
 }
 
+.visorPdf {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.barraVisorPdf {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  gap: 6px 10px;
+  padding: 4px var(--espaciado-base);
+  background-color: var(--color-fondo-principal);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.botonPdf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--color-texto-principal);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.botonPdf:hover:not(:disabled) {
+  background-color: var(--color-fondo-elevado);
+  border-color: var(--color-borde);
+}
+
+.botonPdf:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.botonPdf:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+.botonPdfActivo {
+  color: var(--color-acento);
+  background-color: var(--color-fondo-elevado);
+  border-color: var(--color-borde);
+}
+
+.navegacionPdf,
+.zoomPdf {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.entradaPaginaPdf {
+  width: 40px;
+  height: 24px;
+  padding: 0 4px;
+  font-family: inherit;
+  font-size: 12px;
+  text-align: center;
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-principal);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  outline: none;
+}
+
+.entradaPaginaPdf:focus {
+  border-color: var(--color-acento);
+}
+
+.totalPaginasPdf,
+.porcentajeZoomPdf,
+.contadorBusquedaPdf {
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+  white-space: nowrap;
+}
+
+.porcentajeZoomPdf {
+  min-width: 42px;
+  text-align: center;
+}
+
+.busquedaPdf {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 140px;
+  gap: 4px;
+  max-width: 320px;
+  padding: 0 6px;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+}
+
+.busquedaPdf:focus-within {
+  border-color: var(--color-acento);
+}
+
+.iconoBusquedaPdf {
+  flex-shrink: 0;
+  color: var(--color-texto-secundario);
+}
+
+.entradaBusquedaPdf {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  padding: 0;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--color-texto-principal);
+  background-color: transparent;
+  border: none;
+  outline: none;
+}
+
+.entradaBusquedaPdf::placeholder {
+  color: var(--color-texto-secundario);
+}
+
+.navegacionCoincidenciasPdf {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.botonAjustePdf {
+  border-color: var(--color-borde);
+}
+
+.cuerpoVisorPdf {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.miniaturasPdf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  width: 148px;
+  padding: 8px;
+  overflow-y: auto;
+  background-color: var(--color-fondo-secundario);
+  border-right: 1px solid var(--color-borde);
+}
+
+.miniaturasPdf .react-pdf__Document {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.miniaturaPdf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.miniaturaPdf:hover {
+  border-color: var(--color-borde);
+}
+
+.miniaturaPdfActiva {
+  border-color: var(--color-acento);
+  background-color: var(--color-fondo-elevado);
+}
+
+.miniaturaPdf:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+.miniaturaPdf .react-pdf__Page {
+  line-height: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.numeroMiniaturaPdf {
+  font-size: 11px;
+  color: var(--color-texto-secundario);
+}
+
+.huecoMiniaturaPdf {
+  display: block;
+  width: 110px;
+  height: 140px;
+  background-color: var(--color-fondo-elevado);
+}
+
+.contenedorPaginaPdf {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--espaciado-base);
+}
+
+.contenedorPaginaPdf .react-pdf__Document {
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.contenedorPaginaPdf .react-pdf__Page {
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.resaltadoPdf {
+  padding: 0;
+  color: inherit;
+  background-color: rgba(255, 213, 0, 0.5);
+}
+
 .vistaArrastre {
   display: inline-block;
   max-width: 240px;

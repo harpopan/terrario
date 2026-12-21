@@ -110,6 +110,7 @@ ocultas (las que empiezan por `.`) y no sigue enlaces simbólicos.
 | `leer_archivo_de_texto`     | `rutaBoveda`, `rutaRelativa`                | `string`         | Solo `.md`, `.markdown`, `.txt`, `.html`, `.htm` y `.csv`; máximo 5 MB; decodifica con reemplazo si no es UTF-8 |
 | `escribir_archivo_de_texto` | `rutaBoveda`, `rutaRelativa`, `contenido`   | —                | Guarda una nota `.md` o `.markdown` existente; no crea archivos                                                 |
 | `leer_imagen_de_boveda`     | `rutaBoveda`, `rutaRelativa`                | `string`         | Devuelve la imagen como data URL base64 (`jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`); máximo 25 MB  |
+| `leer_pdf_de_boveda`        | `rutaBoveda`, `rutaRelativa`                | `string`         | Devuelve el PDF como data URL base64 (`application/pdf`); máximo 50 MB                                          |
 
 - Los parámetros en Rust son `snake_case` y Tauri los expone al frontend como `camelCase`
   (`rutaBoveda`, `rutaRelativa`…).

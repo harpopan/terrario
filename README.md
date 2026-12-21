@@ -1,7 +1,7 @@
 # Terrario
 
 **Visualizador de sesión** para juegos de rol y videojuegos. Abre tu _bóveda de conocimiento_ — una
-carpeta con notas en Markdown, texto, imágenes (y más adelante PDF, HTML y hojas de cálculo) — y ten
+carpeta con notas en Markdown, texto, imágenes, PDF, HTML y CSV (y más adelante hojas de cálculo) — y ten
 toda la documentación visible a la vez, en un entorno con apariencia de Visual Studio Code.
 
 > ⚠️ Proyecto en desarrollo. **Fase 1 (núcleo esencial) completada; Fase 2 en curso.** Esta
@@ -13,7 +13,7 @@ toda la documentación visible a la vez, en un entorno con apariencia de Visual 
 - **Fase 1 — Núcleo esencial:** completada (abrir bóveda, barra lateral, visualizador con 4
   distribuciones, edición de Markdown con autoguardado y restauración de sesión).
 - **Fase 2 — Más formatos y pulido:** en curso. Hechos el lightbox de imágenes y los visores de
-  HTML y CSV; siguiente, el visor de PDF.
+  HTML, CSV y PDF; siguiente, hojas de cálculo `xlsx` o enlaces wiki.
 - **Fase 3 — Extras:** pendiente (tiradas de dados, mapas con pines y línea temporal opcional).
 - **Fase 4 — Empaquetado y distribución:** en curso (icono definitivo hecho; instalables y firma
   pendientes).
@@ -27,8 +27,8 @@ Consulta `docs/ROADMAP.md` para el detalle de tareas y criterios de salida.
 - **Gestionar archivos**: crea notas Markdown; renombra y borra siempre con confirmación previa.
 - **Ver contenido**: notas Markdown renderizadas, archivos `.txt`, imágenes
   (`jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`), páginas HTML (aisladas, sin scripts) y
-  tablas CSV con filtro y orden por columna. Haz clic en una imagen para ampliarla en pantalla
-  completa con zoom y arrastre.
+  tablas CSV con filtro y orden por columna, y PDF con cambio de página, zoom, búsqueda y
+  miniaturas. Haz clic en una imagen para ampliarla en pantalla completa con zoom y arrastre.
 - **Organizar el visualizador**: elige entre 3 columnas, 4 cards, 4 columnas o 6 cards con los
   iconos de la esquina superior derecha.
 - **Abrir y combinar**: haz clic en un archivo o arrástralo a una tarjeta. Si sueltas un archivo
@@ -41,7 +41,7 @@ Consulta `docs/ROADMAP.md` para el detalle de tareas y criterios de salida.
 
 ## Próximamente (Fase 2)
 
-- Visores de PDF y hojas de cálculo `xlsx`.
+- Visor de hojas de cálculo `xlsx`.
 - Enlaces wiki `[[nombre-de-nota]]` en modo solo lectura.
 - Sistema de temas completo (crear, editar, importar y exportar temas).
 - Atajos de teclado y accesibilidad básica.

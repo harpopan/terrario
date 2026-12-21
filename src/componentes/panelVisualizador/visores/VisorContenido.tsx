@@ -4,6 +4,7 @@ import { VisorCsv } from './VisorCsv'
 import { VisorHtml } from './VisorHtml'
 import { VisorImagen } from './VisorImagen'
 import { VisorMarkdown } from './VisorMarkdown'
+import { VisorPdf } from './VisorPdf'
 import { VisorTexto } from './VisorTexto'
 
 /** Elige el visor adecuado según la extensión del archivo abierto. */
@@ -25,11 +26,14 @@ export function VisorContenido({ contenido }: { contenido: ContenidoAbierto }) {
   if (tipo === 'csv') {
     return <VisorCsv key={contenido.ruta} contenido={contenido} />
   }
+  if (tipo === 'pdf') {
+    return <VisorPdf key={contenido.ruta} contenido={contenido} />
+  }
 
   return (
     <p className="mensajeVisor">
       Este formato todavía no se puede mostrar. De momento se admiten Markdown, texto, imágenes,
-      HTML y CSV.
+      HTML, CSV y PDF.
     </p>
   )
 }

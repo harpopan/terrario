@@ -1,7 +1,7 @@
 # Formatos y visores
 
 > Detalle de los visores de contenido de Terrario. Refleja el estado real del código en la
-> Fase 2 (lightbox de imágenes, visores de HTML y CSV). Mantenlo sincronizado con el código.
+> Fase 2 (lightbox de imágenes, visores de HTML, CSV y PDF). Mantenlo sincronizado con el código.
 
 ## Selección del visor
 
@@ -15,10 +15,11 @@ usar según la extensión del archivo (`src/utilidades/formatosDeArchivo.ts`):
 | `imagen`                 | `jpg`, `jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif` | `VisorImagen`    | Hecho  |
 | `html`                   | `html`, `htm`                                             | `VisorHtml`      | Hecho  |
 | `csv`                    | `csv`                                                     | `VisorCsv`       | Hecho  |
+| `pdf`                    | `pdf`                                                     | `VisorPdf`       | Hecho  |
 | `desconocido`            | cualquier otra                                            | Mensaje de aviso | —      |
 
-Los archivos desconocidos (por ejemplo, PDF o `xlsx`) muestran un aviso de que el formato todavía
-no se puede mostrar.
+Los archivos desconocidos (por ejemplo, `xlsx`) muestran un aviso de que el formato todavía no se
+puede mostrar.
 
 ## Imágenes
 
@@ -70,10 +71,24 @@ no se puede mostrar.
   ascendente/descendente por columna al pulsar en la cabecera (orden numérico y alfabético en
   castellano). Muestra cuántas filas se ven del total.
 
+## PDF
+
+- El backend lee el PDF con `leer_pdf_de_boveda` (data URL base64, máximo 50 MB) y el frontend lo
+  convierte a `Uint8Array` para `react-pdf` (PDF.js). El trabajador de PDF.js (`pdfjs-dist`) se
+  empaqueta con Vite desde `VisorPdf.tsx`.
+- **Navegación**: botones anterior/siguiente y campo para escribir el número de página (se confirma
+  con Enter o al salir del campo); se muestra «de N» páginas.
+- **Zoom**: del 50% al 300% con botones de acercar y alejar; modo **Ajustar al ancho** activado por
+  defecto (se recalcula al cambiar el tamaño del panel).
+- **Búsqueda**: al enviar el término se recorre el texto de todas las páginas (sin distinguir
+  mayúsculas) y se muestran las coincidencias; los botones de anterior/siguiente saltan a la página
+  de cada coincidencia y las coincidencias visibles se resaltan en la capa de texto.
+- **Miniaturas**: panel lateral opcional con todas las páginas; un clic salta a esa página.
+
 ## Estado de la Fase 2
 
 - [x] Lightbox/zoom de imágenes.
-- [ ] Visor de PDF.
+- [x] Visor de PDF.
 - [x] Visor de HTML.
 - [ ] Visor de hojas de cálculo (`csv` hecho; `xlsx` pendiente).
 - [ ] Enlaces wiki de solo lectura (detalle en `docs/05 - Enlaces wiki.md`, por crear).
@@ -81,10 +96,6 @@ no se puede mostrar.
 - [ ] Atajos de teclado y accesibilidad básica.
 
 ## Pendiente en Fase 2
-
-### PDF
-
-_(Por definir: `react-pdf`/PDF.js con cambio de página, zoom, búsqueda interna y miniaturas.)_
 
 ### Hojas de cálculo (`xlsx`)
 

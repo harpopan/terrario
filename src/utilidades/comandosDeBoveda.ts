@@ -58,3 +58,8 @@ export async function leerImagenDeBoveda(
 ): Promise<string> {
   return invoke<string>('leer_imagen_de_boveda', { rutaBoveda, rutaRelativa })
 }
+
+/** Lee un PDF de la bóveda y lo devuelve como data URL (base64). */
+export async function leerPdfDeBoveda(rutaBoveda: string, rutaRelativa: string): Promise<string> {
+  return invoke<string>('leer_pdf_de_boveda', { rutaBoveda, rutaRelativa })
+}

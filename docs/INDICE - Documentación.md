@@ -15,12 +15,12 @@
 
 ## Documentación técnica
 
-| Archivo                           | Qué contiene                                                                   | Estado                        |
-| --------------------------------- | ------------------------------------------------------------------------------ | ----------------------------- |
-| `docs/03 - Modelo de datos.md`    | Tipos del dominio, stores de Zustand, comandos de Tauri y persistencia local   | Actualizado (Fase 2 en curso) |
-| `docs/04 - Sistema de temas.md`   | Cómo funciona el sistema de temas completo (crear, editar, importar, exportar) | Pendiente (Fase 2)            |
-| `docs/05 - Enlaces wiki.md`       | Render y navegación de enlaces `[[...]]` en modo solo lectura                  | Pendiente (Fase 2)            |
-| `docs/06 - Formatos y visores.md` | Visores de contenido: texto, Markdown, imágenes, HTML, CSV y pendientes        | En curso (HTML y CSV hechos)  |
+| Archivo                           | Qué contiene                                                                   | Estado                            |
+| --------------------------------- | ------------------------------------------------------------------------------ | --------------------------------- |
+| `docs/03 - Modelo de datos.md`    | Tipos del dominio, stores de Zustand, comandos de Tauri y persistencia local   | Actualizado (Fase 2 en curso)     |
+| `docs/04 - Sistema de temas.md`   | Cómo funciona el sistema de temas completo (crear, editar, importar, exportar) | Pendiente (Fase 2)                |
+| `docs/05 - Enlaces wiki.md`       | Render y navegación de enlaces `[[...]]` en modo solo lectura                  | Pendiente (Fase 2)                |
+| `docs/06 - Formatos y visores.md` | Visores de contenido: texto, Markdown, imágenes, HTML, CSV, PDF y pendientes   | En curso (HTML, CSV y PDF hechos) |
 
 ## Documentación orientada al usuario
 
