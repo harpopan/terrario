@@ -1,6 +1,12 @@
 import { create } from 'zustand'
 import type { NodoDelArbol } from '../tipos/boveda'
-import { abrirDialogoDeCarpeta, leerArbolDeBoveda } from '../utilidades/comandosDeBoveda'
+import {
+  abrirDialogoDeCarpeta,
+  borrarElemento,
+  crearNota,
+  leerArbolDeBoveda,
+  renombrarElemento,
+} from '../utilidades/comandosDeBoveda'
 
 interface EstadoBoveda {
   rutaBoveda: string | null
@@ -11,6 +17,9 @@ interface EstadoBoveda {
   abrirBoveda: () => Promise<void>
   cerrarBoveda: () => void
   cambiarFiltro: (filtro: string) => void
+  crearNotaEnCarpeta: (rutaCarpeta: string | null, nombre: string) => Promise<void>
+  renombrarNodo: (rutaRelativa: string, nuevoNombre: string) => Promise<void>
+  borrarNodo: (rutaRelativa: string) => Promise<void>
 }
 
 function mensajeDeError(error: unknown): string {
@@ -20,33 +29,65 @@ function mensajeDeError(error: unknown): string {
   if (error instanceof Error) {
     return error.message
   }
-  return 'No se pudo abrir la bóveda'
+  return 'No se pudo completar la operación'
 }
 
-export const usarEstadoBoveda = create<EstadoBoveda>((set) => ({
-  rutaBoveda: null,
-  arbol: [],
-  filtro: '',
-  cargando: false,
-  error: null,
-  abrirBoveda: async () => {
-    set({ cargando: true, error: null })
-    try {
-      const rutaElegida = await abrirDialogoDeCarpeta()
-      if (!rutaElegida) {
-        set({ cargando: false })
+export const usarEstadoBoveda = create<EstadoBoveda>((set, get) => {
+  /** Vuelve a leer el árbol de la bóveda abierta tras una operación de archivos. */
+  async function recargarArbol(rutaBoveda: string): Promise<void> {
+    const arbol = await leerArbolDeBoveda(rutaBoveda)
+    set({ arbol })
+  }
+
+  return {
+    rutaBoveda: null,
+    arbol: [],
+    filtro: '',
+    cargando: false,
+    error: null,
+    abrirBoveda: async () => {
+      set({ cargando: true, error: null })
+      try {
+        const rutaElegida = await abrirDialogoDeCarpeta()
+        if (!rutaElegida) {
+          set({ cargando: false })
+          return
+        }
+        const arbol = await leerArbolDeBoveda(rutaElegida)
+        set({ rutaBoveda: rutaElegida, arbol, filtro: '', cargando: false })
+      } catch (error) {
+        set({ cargando: false, error: mensajeDeError(error) })
+      }
+    },
+    cerrarBoveda: () => {
+      set({ rutaBoveda: null, arbol: [], filtro: '', error: null })
+    },
+    cambiarFiltro: (filtro) => {
+      set({ filtro })
+    },
+    crearNotaEnCarpeta: async (rutaCarpeta, nombre) => {
+      const { rutaBoveda } = get()
+      if (!rutaBoveda) {
         return
       }
-      const arbol = await leerArbolDeBoveda(rutaElegida)
-      set({ rutaBoveda: rutaElegida, arbol, filtro: '', cargando: false })
-    } catch (error) {
-      set({ cargando: false, error: mensajeDeError(error) })
-    }
-  },
-  cerrarBoveda: () => {
-    set({ rutaBoveda: null, arbol: [], filtro: '', error: null })
-  },
-  cambiarFiltro: (filtro) => {
-    set({ filtro })
-  },
-}))
+      await crearNota(rutaBoveda, rutaCarpeta, nombre)
+      await recargarArbol(rutaBoveda)
+    },
+    renombrarNodo: async (rutaRelativa, nuevoNombre) => {
+      const { rutaBoveda } = get()
+      if (!rutaBoveda) {
+        return
+      }
+      await renombrarElemento(rutaBoveda, rutaRelativa, nuevoNombre)
+      await recargarArbol(rutaBoveda)
+    },
+    borrarNodo: async (rutaRelativa) => {
+      const { rutaBoveda } = get()
+      if (!rutaBoveda) {
+        return
+      }
+      await borrarElemento(rutaBoveda, rutaRelativa)
+      await recargarArbol(rutaBoveda)
+    },
+  }
+})

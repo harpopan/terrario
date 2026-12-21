@@ -3,10 +3,13 @@ import {
   ChevronDown,
   ChevronRight,
   File,
+  FilePlus,
   FileText,
   Folder,
   FolderOpen,
   Image as IconoImagen,
+  Pencil,
+  Trash2,
 } from 'lucide-react'
 import type { NodoDelArbol as DatosNodoDelArbol } from '../../tipos/boveda'
 
@@ -18,6 +21,9 @@ interface PropiedadesNodoDeArbol {
   profundidad: number
   /** Cuando hay un filtro activo, las carpetas se muestran abiertas. */
   expandidoPorFiltro: boolean
+  onCrearNota: (rutaCarpeta: string | null) => void
+  onRenombrar: (nodo: DatosNodoDelArbol) => void
+  onBorrar: (nodo: DatosNodoDelArbol) => void
 }
 
 function obtenerExtension(nombre: string): string {
@@ -36,8 +42,61 @@ function IconoDeArchivo({ nombre }: { nombre: string }) {
   return <File size={15} aria-hidden="true" />
 }
 
+function AccionesNodo({
+  nodo,
+  onCrearNota,
+  onRenombrar,
+  onBorrar,
+}: {
+  nodo: DatosNodoDelArbol
+  onCrearNota: (rutaCarpeta: string | null) => void
+  onRenombrar: (nodo: DatosNodoDelArbol) => void
+  onBorrar: (nodo: DatosNodoDelArbol) => void
+}) {
+  return (
+    <div className="accionesNodo">
+      {nodo.esCarpeta && (
+        <button
+          type="button"
+          className="botonAccionNodo"
+          onClick={() => onCrearNota(nodo.ruta)}
+          aria-label={`Crear nota en ${nodo.nombre}`}
+          title="Nueva nota en esta carpeta"
+        >
+          <FilePlus size={13} aria-hidden="true" />
+        </button>
+      )}
+      <button
+        type="button"
+        className="botonAccionNodo"
+        onClick={() => onRenombrar(nodo)}
+        aria-label={`Renombrar ${nodo.nombre}`}
+        title="Renombrar"
+      >
+        <Pencil size={13} aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        className="botonAccionNodo botonAccionPeligro"
+        onClick={() => onBorrar(nodo)}
+        aria-label={`Borrar ${nodo.nombre}`}
+        title="Borrar"
+      >
+        <Trash2 size={13} aria-hidden="true" />
+      </button>
+    </div>
+  )
+}
+
 /** Fila del árbol: una carpeta desplegable o un archivo. */
-export function NodoDeArbol({ nodo, profundidad, expandidoPorFiltro }: PropiedadesNodoDeArbol) {
+export function NodoDeArbol({
+  nodo,
+  profundidad,
+  expandidoPorFiltro,
+  onCrearNota,
+  onRenombrar,
+  onBorrar,
+}: PropiedadesNodoDeArbol) {
   const [expandidoManualmente, setExpandidoManualmente] = useState(false)
   const expandido = expandidoPorFiltro || expandidoManualmente
   const estiloSangria = { paddingLeft: `${profundidad * 14 + 8}px` }
@@ -45,37 +104,49 @@ export function NodoDeArbol({ nodo, profundidad, expandidoPorFiltro }: Propiedad
   if (!nodo.esCarpeta) {
     return (
       <li className="nodoArbol">
-        <span className="filaNodoArbol filaArchivo" style={estiloSangria} title={nodo.ruta}>
+        <div className="filaNodoArbol filaArchivo" style={estiloSangria} title={nodo.ruta}>
           <span className="huecoDesplegable" aria-hidden="true" />
           <IconoDeArchivo nombre={nodo.nombre} />
           <span className="nombreNodoArbol">{nodo.nombre}</span>
-        </span>
+          <AccionesNodo
+            nodo={nodo}
+            onCrearNota={onCrearNota}
+            onRenombrar={onRenombrar}
+            onBorrar={onBorrar}
+          />
+        </div>
       </li>
     )
   }
 
   return (
     <li className="nodoArbol">
-      <button
-        type="button"
-        className="filaNodoArbol filaCarpeta"
-        style={estiloSangria}
-        onClick={() => setExpandidoManualmente((valor) => !valor)}
-        aria-expanded={expandido}
-        title={nodo.ruta}
-      >
-        {expandido ? (
-          <ChevronDown size={14} aria-hidden="true" />
-        ) : (
-          <ChevronRight size={14} aria-hidden="true" />
-        )}
-        {expandido ? (
-          <FolderOpen size={15} aria-hidden="true" />
-        ) : (
-          <Folder size={15} aria-hidden="true" />
-        )}
-        <span className="nombreNodoArbol">{nodo.nombre}</span>
-      </button>
+      <div className="filaNodoArbol filaCarpeta" style={estiloSangria} title={nodo.ruta}>
+        <button
+          type="button"
+          className="botonAlternarCarpeta"
+          onClick={() => setExpandidoManualmente((valor) => !valor)}
+          aria-expanded={expandido}
+        >
+          {expandido ? (
+            <ChevronDown size={14} aria-hidden="true" />
+          ) : (
+            <ChevronRight size={14} aria-hidden="true" />
+          )}
+          {expandido ? (
+            <FolderOpen size={15} aria-hidden="true" />
+          ) : (
+            <Folder size={15} aria-hidden="true" />
+          )}
+          <span className="nombreNodoArbol">{nodo.nombre}</span>
+        </button>
+        <AccionesNodo
+          nodo={nodo}
+          onCrearNota={onCrearNota}
+          onRenombrar={onRenombrar}
+          onBorrar={onBorrar}
+        />
+      </div>
       {expandido && nodo.hijos.length > 0 && (
         <ul className="arbolDeArchivos">
           {nodo.hijos.map((hijo) => (
@@ -84,6 +155,9 @@ export function NodoDeArbol({ nodo, profundidad, expandidoPorFiltro }: Propiedad
               nodo={hijo}
               profundidad={profundidad + 1}
               expandidoPorFiltro={expandidoPorFiltro}
+              onCrearNota={onCrearNota}
+              onRenombrar={onRenombrar}
+              onBorrar={onBorrar}
             />
           ))}
         </ul>

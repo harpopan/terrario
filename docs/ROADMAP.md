@@ -38,7 +38,7 @@ Objetivo: un flujo completo y usable para abrir una bóveda y consultar document
   - [x] Árbol de carpetas expandible (respeta subcarpetas).
   - [x] Campo de **filtro por nombre** (filtra el árbol en vivo).
   - [x] Botón para **mostrar/ocultar** la barra lateral.
-  - [ ] **Gestión de archivos**: crear nota; renombrar y borrar **siempre con confirmación**
+  - [x] **Gestión de archivos**: crear nota; renombrar y borrar **siempre con confirmación**
         (comparte bóvedas, así que nada destructivo sin avisar).
 - [ ] **Panel visualizador**:
   - [ ] Distribución en rejilla (grid) con los **4 layouts**: 3 columnas, 4 cards, 4 columnas, 6 cards.

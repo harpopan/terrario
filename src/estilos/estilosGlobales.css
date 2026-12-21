@@ -123,9 +123,18 @@ body {
   border-right: 1px solid var(--color-borde);
 }
 
+.cabeceraBarraLateral {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--espaciado-base) / 2);
+  padding: calc(var(--espaciado-base) * 1.25) calc(var(--espaciado-base) / 2)
+    calc(var(--espaciado-base) / 2) var(--espaciado-base);
+}
+
 .tituloBarraLateral {
+  flex: 1;
+  min-width: 0;
   margin: 0;
-  padding: calc(var(--espaciado-base) * 1.25) var(--espaciado-base) calc(var(--espaciado-base) / 2);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -134,6 +143,32 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.botonIconoBarraLateral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--color-texto-secundario);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.botonIconoBarraLateral:hover {
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-elevado);
+  border-color: var(--color-borde);
+}
+
+.botonIconoBarraLateral:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
 }
 
 .mensajeBarraLateral {
@@ -238,16 +273,29 @@ body {
   border: none;
 }
 
-.filaCarpeta {
-  cursor: pointer;
-}
-
 .filaCarpeta:hover,
 .filaArchivo:hover {
   background-color: var(--color-fondo-elevado);
 }
 
-.filaCarpeta:focus-visible {
+.botonAlternarCarpeta {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+  height: 100%;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  text-align: left;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.botonAlternarCarpeta:focus-visible {
   outline: 2px solid var(--color-acento);
   outline-offset: -2px;
 }
@@ -258,9 +306,172 @@ body {
 }
 
 .nombreNodoArbol {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+.accionesNodo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 2px;
+  opacity: 0;
+}
+
+.filaNodoArbol:hover .accionesNodo,
+.filaNodoArbol:focus-within .accionesNodo {
+  opacity: 1;
+}
+
+.botonAccionNodo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  color: var(--color-texto-secundario);
+  background-color: transparent;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.botonAccionNodo:hover {
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-secundario);
+}
+
+.botonAccionPeligro:hover {
+  color: var(--color-error);
+}
+
+.botonAccionNodo:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+.dialogoGestion {
+  width: min(420px, calc(100vw - 32px));
+  padding: 0;
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-secundario);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+}
+
+.dialogoGestion::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.formularioDialogo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaciado-base);
+  padding: calc(var(--espaciado-base) * 2);
+}
+
+.tituloDialogo {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cuerpoDialogo {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--espaciado-base) / 2);
+}
+
+.textoDialogo,
+.ayudaDialogo {
+  margin: 0;
+  font-size: 13px;
+}
+
+.textoDialogo {
+  color: var(--color-texto-principal);
+}
+
+.textoAviso,
+.ayudaDialogo {
+  color: var(--color-texto-secundario);
+}
+
+.etiquetaDialogo {
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+}
+
+.entradaDialogo {
+  height: 30px;
+  padding: 0 calc(var(--espaciado-base) / 2);
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-principal);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  outline: none;
+}
+
+.entradaDialogo:focus {
+  border-color: var(--color-acento);
+}
+
+.mensajeErrorDialogo {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-error);
+}
+
+.accionesDialogo {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(var(--espaciado-base) / 2);
+  margin-top: calc(var(--espaciado-base) / 2);
+}
+
+.botonDialogo {
+  height: 28px;
+  padding: 0 calc(var(--espaciado-base) * 1.25);
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-elevado);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.botonDialogo:hover:not(:disabled) {
+  border-color: var(--color-acento);
+}
+
+.botonDialogo:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.botonDialogo:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+.botonDialogoPrincipal {
+  color: #ffffff;
+  background-color: var(--color-acento);
+  border-color: var(--color-acento);
+}
+
+.botonDialogoPeligro {
+  color: #ffffff;
+  background-color: var(--color-error);
+  border-color: var(--color-error);
 }
 
 .panelVisualizador {

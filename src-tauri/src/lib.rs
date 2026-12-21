@@ -8,7 +8,10 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
             comandos::boveda::abrir_dialogo_de_carpeta,
-            comandos::boveda::leer_arbol_de_boveda
+            comandos::boveda::leer_arbol_de_boveda,
+            comandos::boveda::crear_nota,
+            comandos::boveda::renombrar_elemento,
+            comandos::boveda::borrar_elemento
         ])
         .setup(|app| {
             if cfg!(debug_assertions) {
