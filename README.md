@@ -13,7 +13,8 @@ toda la documentación visible a la vez, en un entorno con apariencia de Visual 
 - **Fase 1 — Núcleo esencial:** completada (abrir bóveda, barra lateral, visualizador con 4
   distribuciones, edición de Markdown con autoguardado y restauración de sesión).
 - **Fase 2 — Más formatos y pulido:** en curso. Hechos el lightbox de imágenes, los visores de
-  HTML, CSV, PDF y hojas de cálculo y los enlaces wiki; siguiente, el sistema de temas completo.
+  HTML, CSV, PDF y hojas de cálculo, los enlaces wiki y el sistema de temas (6 integrados, selector
+  y temas propios); faltan un tema nuevo propio (T5), atajos de teclado y accesibilidad.
 - **Fase 3 — Extras:** pendiente (tiradas de dados, mapas con pines y línea temporal opcional).
 - **Fase 4 — Empaquetado y distribución:** en curso (icono definitivo hecho; instalables y firma
   pendientes).
@@ -40,10 +41,12 @@ Consulta `docs/ROADMAP.md` para el detalle de tareas y criterios de salida.
   pestañas abiertas. Si un archivo ya no existe, su pestaña se descarta.
 - **Elegir tema**: abre el selector (icono de paleta en la cabecera) y elige entre Oscuro, Claro,
   Vivero, Nautilus, Akkoro y Samjoko. La elección se recuerda al reabrir la app.
+- **Temas propios**: en el mismo selector, **Nuevo** crea un tema (nombre, modo y colores),
+  **Importar** añade uno desde JSON y cada tema propio se puede editar, exportar o eliminar.
 
 ## Próximamente (Fase 2)
 
-- Sistema de temas completo (crear, editar, importar y exportar temas).
+- Tema nuevo propio (T5), a la espera de la paleta definitiva.
 - Atajos de teclado y accesibilidad básica.
 
 ## Sistemas soportados

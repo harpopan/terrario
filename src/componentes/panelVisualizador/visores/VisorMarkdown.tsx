@@ -38,6 +38,7 @@ export function VisorMarkdown({ contenido }: { contenido: ContenidoAbierto }) {
   const rutaBoveda = usarEstadoBoveda((estado) => estado.rutaBoveda)
   const arbol = usarEstadoBoveda((estado) => estado.arbol)
   const temaActivo = usarEstadoTemas((estado) => estado.temaActivo)
+  const temasDisponibles = usarEstadoTemas((estado) => estado.temasDisponibles)
   const abrirArchivo = usarEstadoVisualizador((estado) => estado.abrirArchivo)
   const [cargando, setCargando] = useState(true)
   const [errorCarga, setErrorCarga] = useState<string | null>(null)
@@ -265,7 +266,9 @@ export function VisorMarkdown({ contenido }: { contenido: ContenidoAbierto }) {
           <CodeMirror
             value={texto}
             height="100%"
-            theme={obtenerModoTema(temaActivo) === 'claro' ? vscodeLight : vscodeDark}
+            theme={
+              obtenerModoTema(temaActivo, temasDisponibles) === 'claro' ? vscodeLight : vscodeDark
+            }
             extensions={EXTENSIONES_EDITOR}
             onChange={manejarCambio}
             basicSetup={{ lineNumbers: false, foldGutter: false, highlightActiveLine: false }}

@@ -1,5 +1,27 @@
 * {
   box-sizing: border-box;
+  scrollbar-color: var(--color-scrollbar) transparent;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--color-scrollbar);
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-scrollbar-hover);
 }
 
 html,
@@ -161,6 +183,185 @@ body {
   white-space: nowrap;
 }
 
+.filaOpcionTema {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.filaOpcionTema .opcionTema {
+  flex: 1;
+  min-width: 0;
+}
+
+.accionesOpcionTema {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.botonAccionTema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--color-texto-secundario);
+  background-color: transparent;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.botonAccionTema:hover {
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-elevado);
+}
+
+.botonAccionTema:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+.botonAccionTemaPeligro:hover {
+  color: var(--color-error);
+}
+
+.separadorTemas {
+  height: 1px;
+  margin: 4px 0;
+  background-color: var(--color-borde);
+}
+
+.accionesMenuTemas {
+  display: flex;
+  gap: 4px;
+  padding: 2px;
+}
+
+.accionMenuTema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-elevado);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.accionMenuTema:hover {
+  border-color: var(--color-acento);
+}
+
+.accionMenuTema:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+.dialogoTema {
+  width: min(760px, calc(100vw - 32px));
+}
+
+.dialogoTema .formularioDialogo {
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+.grupoTokensTema {
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+}
+
+.rejillaTokensTema {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 6px 10px;
+}
+
+.campoTokenTema {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+}
+
+.nombreTokenTema {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.controlesTokenTema {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.selectorColorToken {
+  flex-shrink: 0;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--color-borde);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.selectorColorToken:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+.entradaTokenTema {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  padding: 0 6px;
+  font-family: 'Consolas', 'Menlo', monospace;
+  font-size: 12px;
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-principal);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  outline: none;
+}
+
+.entradaTokenTema:focus {
+  border-color: var(--color-acento);
+}
+
+.areaTextoJson {
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  padding: 8px;
+  font-family: 'Consolas', 'Menlo', monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-principal);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  outline: none;
+}
+
+.areaTextoJson:focus {
+  border-color: var(--color-acento);
+}
+
 .botonIconoCabecera {
   display: inline-flex;
   align-items: center;
@@ -168,7 +369,7 @@ body {
   width: 28px;
   height: 28px;
   padding: 0;
-  color: var(--color-texto-principal);
+  color: var(--color-icono);
   background-color: transparent;
   border: 1px solid transparent;
   border-radius: 4px;
@@ -176,6 +377,7 @@ body {
 }
 
 .botonIconoCabecera:hover {
+  color: var(--color-icono-activo);
   background-color: var(--color-fondo-elevado);
   border-color: var(--color-borde);
 }
@@ -225,7 +427,7 @@ body {
   width: 24px;
   height: 24px;
   padding: 0;
-  color: var(--color-texto-secundario);
+  color: var(--color-icono-inactivo);
   background-color: transparent;
   border: 1px solid transparent;
   border-radius: 4px;
@@ -233,7 +435,7 @@ body {
 }
 
 .botonIconoBarraLateral:hover {
-  color: var(--color-texto-principal);
+  color: var(--color-icono-activo);
   background-color: var(--color-fondo-elevado);
   border-color: var(--color-borde);
 }
@@ -284,7 +486,7 @@ body {
 }
 
 .entradaCampoFiltro::placeholder {
-  color: var(--color-texto-secundario);
+  color: var(--color-texto-inactivo);
 }
 
 .botonLimpiarFiltro {
@@ -616,7 +818,7 @@ body {
 
 .botonDistribucionActiva {
   color: var(--color-acento);
-  background-color: var(--color-fondo-elevado);
+  background-color: var(--color-item-activo);
 }
 
 .botonDistribucion:focus-visible {
@@ -1176,7 +1378,7 @@ body {
 }
 
 .entradaFiltroTabla::placeholder {
-  color: var(--color-texto-secundario);
+  color: var(--color-texto-inactivo);
 }
 
 .contadorTabla {
@@ -1203,7 +1405,7 @@ body {
   padding: 4px 8px;
   text-align: left;
   vertical-align: top;
-  border: 1px solid var(--color-borde);
+  border: 1px solid var(--color-borde-suave);
   overflow-wrap: anywhere;
 }
 
@@ -1444,7 +1646,7 @@ body {
 }
 
 .entradaBusquedaPdf::placeholder {
-  color: var(--color-texto-secundario);
+  color: var(--color-texto-inactivo);
 }
 
 .navegacionCoincidenciasPdf {

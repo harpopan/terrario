@@ -1,7 +1,23 @@
 import { create } from 'zustand'
-import type { DefinicionTema, ModoTema, NombreTema } from '../tipos/tema'
+import type {
+  DatosTemaPersonalizado,
+  DefinicionTema,
+  IdentificadorTema,
+  ModoTema,
+  NombreTema,
+  ResultadoImportacionTema,
+  TemaPersonalizado,
+} from '../tipos/tema'
+import {
+  analizarTemaImportado,
+  aplicarTokensEnLinea,
+  crearIdTemaPersonalizado,
+  guardarTemasPersonalizadosGuardados,
+  leerTemasPersonalizadosGuardados,
+  limpiarTokensEnLinea,
+} from '../utilidades/temasPersonalizados'
 
-/** Temas disponibles: los base de la Fase 1 y los integrados de la app externa. */
+/** Temas integrados en la aplicación. */
 export const TEMAS_DISPONIBLES: DefinicionTema[] = [
   { id: 'oscuro', nombre: 'Oscuro', modo: 'oscuro' },
   { id: 'claro', nombre: 'Claro', modo: 'claro' },
@@ -14,28 +30,40 @@ export const TEMAS_DISPONIBLES: DefinicionTema[] = [
 const CLAVE_TEMA_GUARDADO = 'terrario:tema'
 const TEMA_POR_DEFECTO: NombreTema = 'oscuro'
 
-function esTemaDisponible(valor: unknown): valor is NombreTema {
-  return TEMAS_DISPONIBLES.some((tema) => tema.id === valor)
+function temasConPersonalizados(personalizados: TemaPersonalizado[]): DefinicionTema[] {
+  return [
+    ...TEMAS_DISPONIBLES,
+    ...personalizados.map((tema) => ({ id: tema.id, nombre: tema.nombre, modo: tema.modo })),
+  ]
+}
+
+function esTemaDisponible(
+  valor: unknown,
+  personalizados: TemaPersonalizado[],
+): valor is IdentificadorTema {
+  return (
+    TEMAS_DISPONIBLES.some((tema) => tema.id === valor) ||
+    personalizados.some((tema) => tema.id === valor)
+  )
 }
 
 /** Devuelve el modo claro u oscuro de un tema (oscuro si no se encuentra). */
-export function obtenerModoTema(tema: NombreTema): ModoTema {
-  return TEMAS_DISPONIBLES.find((definicion) => definicion.id === tema)?.modo ?? 'oscuro'
+export function obtenerModoTema(
+  tema: IdentificadorTema,
+  temas: DefinicionTema[] = TEMAS_DISPONIBLES,
+): ModoTema {
+  return temas.find((definicion) => definicion.id === tema)?.modo ?? 'oscuro'
 }
 
-function leerTemaGuardado(): NombreTema {
+function leerTemaGuardado(): unknown {
   try {
-    const valorGuardado = window.localStorage.getItem(CLAVE_TEMA_GUARDADO)
-    if (esTemaDisponible(valorGuardado)) {
-      return valorGuardado
-    }
+    return window.localStorage.getItem(CLAVE_TEMA_GUARDADO)
   } catch {
-    // Si el almacenamiento local no está disponible, se usa el tema por defecto.
+    return null
   }
-  return TEMA_POR_DEFECTO
 }
 
-function guardarTema(tema: NombreTema): void {
+function guardarTema(tema: IdentificadorTema): void {
   try {
     window.localStorage.setItem(CLAVE_TEMA_GUARDADO, tema)
   } catch {
@@ -43,26 +71,43 @@ function guardarTema(tema: NombreTema): void {
   }
 }
 
-/** Aplica el tema al documento mediante el atributo `data-tema` de `<html>`. */
-export function aplicarTemaAlDocumento(tema: NombreTema): void {
+/** Aplica el tema al documento mediante `data-tema` y, en temas propios, tokens en línea. */
+export function aplicarTemaAlDocumento(
+  tema: IdentificadorTema,
+  personalizados: TemaPersonalizado[],
+): void {
+  const personalizado = personalizados.find((definicion) => definicion.id === tema)
+  if (personalizado) {
+    document.documentElement.dataset.tema = 'personalizado'
+    aplicarTokensEnLinea(personalizado.tokens)
+    return
+  }
+  limpiarTokensEnLinea()
   document.documentElement.dataset.tema = tema
 }
 
 interface EstadoTemas {
-  temaActivo: NombreTema
+  temaActivo: IdentificadorTema
+  /** Temas integrados y personalizados, en el orden en que se muestran. */
   temasDisponibles: DefinicionTema[]
-  cambiarTema: (tema: NombreTema) => void
+  temasPersonalizados: TemaPersonalizado[]
+  cambiarTema: (tema: IdentificadorTema) => void
   alternarTema: () => void
+  /** Crea o actualiza un tema personalizado y devuelve su identificador. */
+  guardarTemaPersonalizado: (datos: DatosTemaPersonalizado) => IdentificadorTema
+  eliminarTemaPersonalizado: (id: IdentificadorTema) => void
+  importarTemaPersonalizado: (textoJson: string) => ResultadoImportacionTema
 }
 
 export const usarEstadoTemas = create<EstadoTemas>((set, get) => ({
   temaActivo: TEMA_POR_DEFECTO,
   temasDisponibles: TEMAS_DISPONIBLES,
+  temasPersonalizados: [],
   cambiarTema: (tema) => {
-    if (!esTemaDisponible(tema)) {
+    if (!esTemaDisponible(tema, get().temasPersonalizados)) {
       return
     }
-    aplicarTemaAlDocumento(tema)
+    aplicarTemaAlDocumento(tema, get().temasPersonalizados)
     guardarTema(tema)
     set({ temaActivo: tema })
   },
@@ -70,11 +115,68 @@ export const usarEstadoTemas = create<EstadoTemas>((set, get) => ({
     const temaSiguiente: NombreTema = get().temaActivo === 'oscuro' ? 'claro' : 'oscuro'
     get().cambiarTema(temaSiguiente)
   },
+  guardarTemaPersonalizado: (datos) => {
+    const nombre = datos.nombre.trim()
+    const personalizados = get().temasPersonalizados
+    const existente = personalizados.find((tema) => tema.id === datos.id)
+    let id: IdentificadorTema
+    let actualizados: TemaPersonalizado[]
+
+    if (existente) {
+      id = existente.id
+      actualizados = personalizados.map((tema) =>
+        tema.id === id ? { ...tema, nombre, modo: datos.modo, tokens: { ...datos.tokens } } : tema,
+      )
+    } else {
+      id = crearIdTemaPersonalizado(personalizados.map((tema) => tema.id))
+      actualizados = [
+        ...personalizados,
+        { id, nombre, modo: datos.modo, tokens: { ...datos.tokens } },
+      ]
+    }
+
+    guardarTemasPersonalizadosGuardados(actualizados)
+    set({
+      temasPersonalizados: actualizados,
+      temasDisponibles: temasConPersonalizados(actualizados),
+    })
+    if (get().temaActivo === id) {
+      aplicarTemaAlDocumento(id, actualizados)
+    }
+    return id
+  },
+  eliminarTemaPersonalizado: (id) => {
+    const restantes = get().temasPersonalizados.filter((tema) => tema.id !== id)
+    guardarTemasPersonalizadosGuardados(restantes)
+    set({
+      temasPersonalizados: restantes,
+      temasDisponibles: temasConPersonalizados(restantes),
+    })
+    if (get().temaActivo === id) {
+      get().cambiarTema(TEMA_POR_DEFECTO)
+    }
+  },
+  importarTemaPersonalizado: (textoJson) => {
+    const resultado = analizarTemaImportado(textoJson)
+    if (!resultado.ok || !resultado.datos) {
+      return { ok: false, error: resultado.error ?? 'El tema importado no es válido' }
+    }
+    const id = get().guardarTemaPersonalizado(resultado.datos)
+    return { ok: true, id }
+  },
 }))
 
-/** Lee el tema guardado y lo aplica antes de renderizar la aplicación. */
+/** Lee los temas personalizados y el tema guardado, y los aplica antes de renderizar. */
 export function inicializarTema(): void {
-  const temaGuardado = leerTemaGuardado()
-  aplicarTemaAlDocumento(temaGuardado)
-  usarEstadoTemas.setState({ temaActivo: temaGuardado })
+  const personalizados = leerTemasPersonalizadosGuardados()
+  const guardado = leerTemaGuardado()
+  const temaGuardado: IdentificadorTema = esTemaDisponible(guardado, personalizados)
+    ? guardado
+    : TEMA_POR_DEFECTO
+  usarEstadoTemas.setState({
+    temaActivo: temaGuardado,
+    temasPersonalizados: personalizados,
+    temasDisponibles: temasConPersonalizados(personalizados),
+  })
+  aplicarTemaAlDocumento(temaGuardado, personalizados)
 }

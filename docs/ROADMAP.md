@@ -106,12 +106,14 @@ personalizados. Análisis e inventario en `docs/04 - Sistema de temas.md`.
       siguiendo el mismo contrato de tokens y revisando el contraste.
       **Criterio de salida:** el tema nuevo está disponible en el selector y documentado en
       `docs/04 - Sistema de temas.md`.
-- [ ] **T6 — Temas personalizados.** Editor para crear y editar temas propios, e importar/exportar
+- [x] **T6 — Temas personalizados.** Editor para crear y editar temas propios, e importar/exportar
       en JSON validado; se guardan en `localStorage` y conviven con los temas incluidos.
       **Criterio de salida:** crear un tema, exportarlo e importarlo en otra sesión.
-- [ ] **T7 — Pulido y accesibilidad.** Revisar contrastes, foco, scrollbars y estados; probar todos
+- [x] **T7 — Pulido y accesibilidad.** Revisar contrastes, foco, scrollbars y estados; probar todos
       los temas en todos los visores.
       **Criterio de salida:** ningún texto ilegible ni control sin foco visible en ningún tema.
+
+> Pendiente del bloque: **T5 — Tema nuevo propio**, a la espera de la paleta definitiva.
 
 ---
 

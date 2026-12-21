@@ -1,9 +1,10 @@
 # Sistema de temas
 
 > Estado: análisis de los temas de origen (T1), contrato de tokens (T2), integración de los 4 temas
-> existentes (T3) y selector de temas (T4) hechos. Recoge los temas de `tmp/themes.css` (app
-> externa), su equivalencia con los tokens de Terrario y el plan por etapas para integrarlos y crear
-> temas propios.
+> existentes (T3), selector de temas (T4), temas personalizados (T6) y pulido (T7) hechos. Recoge
+> los temas de `tmp/themes.css` (app externa), su equivalencia con los tokens de Terrario y el plan
+> por etapas para integrarlos y crear temas propios. Queda pendiente **T5** (tema nuevo propio con
+> la paleta definitiva).
 
 ## Temas de origen (`tmp/themes.css`)
 
@@ -97,6 +98,42 @@ Mapeo aplicado desde el archivo de origen:
 - Se mantienen `terrario:tema` y los ids `oscuro` y `claro`; al reiniciar se conserva la elección.
   CodeMirror elige su variante con `obtenerModoTema` (campo `modo` del tema).
 
+## Temas personalizados (T6, hecho)
+
+- En el menú de temas, abajo, están **Nuevo** (crear) e **Importar**. Cada tema personalizado
+  muestra tres acciones: editar (lápiz), exportar (descarga) y eliminar (papelera, pide
+  confirmación).
+- **Editor** (`DialogoTemaPersonalizado`): nombre, modo claro/oscuro y los 36 tokens del contrato
+  agrupados (fondos, texto, bordes, acento y estados, pestañas, cabecera e iconos, barra lateral y
+  desplazamiento, sombras). Los tokens de color tienen selector de color y campo de texto; las
+  sombras son texto. Al crear uno nuevo, los tokens se precargan copiando el aspecto del tema
+  activo.
+- **Validación** (`src/utilidades/temasPersonalizados.ts`): nombre de 1 a 60 caracteres, modo
+  `claro` u `oscuro`, todos los tokens obligatorios; los colores deben ser `#hex`, `rgb()`, `rgba()`,
+  `hsl()` o `hsla()`; se rechazan valores con `;`, `{`, `}`, `<`, `>` o `url(`. Al leer de
+  `localStorage`, los temas inválidos se descartan sin romper la app.
+- **Aplicación**: los temas integrados usan `data-tema`; los personalizados ponen `data-tema` en
+  `personalizado` y aplican sus 36 tokens como variables en línea en `<html>`. Los tokens comunes de
+  `:root` (documento, backdrop y lightbox) no se editan.
+- **Persistencia**: clave `terrario:temasPersonalizados` con `{ version: 1, temas: [...] }`. El
+  tema activo se sigue guardando en `terrario:tema` con su id (`personalizado-…`).
+- **Importar/exportar**: el JSON exportado es
+  `{ "version": 1, "nombre": "…", "modo": "oscuro" | "claro", "tokens": { "--color-…": "…", … } }`.
+  La importación crea un tema nuevo con su propio id y lo aplica; la exportación muestra el JSON
+  con un botón para copiarlo al portapapeles.
+
+## Pulido y accesibilidad (T7, hecho)
+
+- Navegación por teclado en el menú de temas: flechas arriba/abajo, `Inicio`, `Fin`, `Esc` (cierra y
+  devuelve el foco al botón) y foco inicial en la opción activa.
+- Barra de desplazamiento con los tokens `--color-scrollbar` y `--color-scrollbar-hover` (Firefox y
+  motores WebKit).
+- Placeholders con `--color-texto-inactivo`; iconos de cabecera y barra lateral con
+  `--color-icono`, `--color-icono-activo` e `--color-icono-inactivo`; distribución activa con
+  `--color-item-activo`; rejillas de tabla con `--color-borde-suave`.
+- Contraste de texto sobre acento revisado por tema en T3. No hay auditoría automática de
+  contraste; conviene revisar a ojo al añadir temas.
+
 ## Contrato de tokens (T2, hecho)
 
 `src/estilos/variablesTema.css` es el único archivo con colores literales. Tokens disponibles:
@@ -156,6 +193,7 @@ El detalle con criterios de salida está en `docs/ROADMAP.md`, sección «Bloque
    `data-tema`.
 4. **T4 — Selector de temas** (hecho): lista con nombre y muestra, persistencia y modo
    claro/oscuro.
-5. **T5 — Tema nuevo propio**: paleta nueva con el mismo contrato.
-6. **T6 — Temas personalizados**: crear, editar, importar y exportar temas propios.
-7. **T7 — Pulido y accesibilidad**: contrastes, foco y revisión en todos los visores.
+5. **T5 — Tema nuevo propio** (pendiente): paleta nueva con el mismo contrato; espera la paleta
+   definitiva.
+6. **T6 — Temas personalizados** (hecho): crear, editar, importar y exportar temas propios.
+7. **T7 — Pulido y accesibilidad** (hecho): scrollbars, iconos, placeholders, foco y teclado.
