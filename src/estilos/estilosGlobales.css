@@ -659,9 +659,11 @@ body {
 }
 
 .cuerpoTarjeta {
+  display: flex;
   flex: 1;
+  flex-direction: column;
   min-height: 0;
-  overflow: auto;
+  overflow: hidden;
   background-color: var(--color-fondo-principal);
 }
 
@@ -669,7 +671,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
+  flex: 1;
   margin: 0;
   padding: calc(var(--espaciado-base) * 2);
   font-size: 13px;
@@ -678,14 +680,101 @@ body {
 }
 
 .mensajeVisor {
-  margin: 0;
+  margin: auto 0;
   padding: calc(var(--espaciado-base) * 2);
   font-size: 13px;
   text-align: center;
   color: var(--color-texto-secundario);
 }
 
+.visorMarkdown {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.barraVisorMarkdown {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: var(--espaciado-base);
+  padding: 4px var(--espaciado-base);
+  background-color: var(--color-fondo-principal);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.estadoGuardado {
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+}
+
+.botonesVisorMarkdown {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.botonEditarMarkdown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-elevado);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.botonEditarMarkdown:hover {
+  border-color: var(--color-acento);
+}
+
+.botonEditarMarkdown:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+.botonEditarMarkdownIcono {
+  width: 24px;
+  padding: 0;
+}
+
+.avisoErrorGuardado {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 4px var(--espaciado-base);
+  font-size: 12px;
+  color: var(--color-error);
+  background-color: var(--color-fondo-principal);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.contenedorEditorMarkdown {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.contenedorEditorMarkdown .cm-editor {
+  height: 100%;
+}
+
+.contenedorEditorMarkdown .cm-scroller {
+  font-family: 'Consolas', 'Menlo', monospace;
+  font-size: 13px;
+}
+
 .contenidoMarkdown {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
   padding: var(--espaciado-base) calc(var(--espaciado-base) * 1.5);
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -791,6 +880,9 @@ body {
 }
 
 .contenidoTexto {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
   margin: 0;
   padding: var(--espaciado-base) calc(var(--espaciado-base) * 1.5);
   font-family: inherit;
@@ -802,14 +894,15 @@ body {
 
 .visorImagen {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
   padding: var(--espaciado-base);
 }
 
 .imagenContenido {
   display: block;
+  margin: auto;
   max-width: 100%;
   height: auto;
 }

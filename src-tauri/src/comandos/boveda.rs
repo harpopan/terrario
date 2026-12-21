@@ -145,6 +145,26 @@ pub fn leer_archivo_de_texto(ruta_boveda: String, ruta_relativa: String) -> Resu
     Ok(String::from_utf8_lossy(&bytes).into_owned())
 }
 
+/// Guarda contenido en una nota Markdown existente de la bóveda.
+/// Escribir vacío es válido: la nota queda vacía.
+#[tauri::command]
+pub fn escribir_archivo_de_texto(
+    ruta_boveda: String,
+    ruta_relativa: String,
+    contenido: String,
+) -> Result<(), String> {
+    let extension = extension_de(&ruta_relativa)?;
+    if !matches!(extension.as_str(), "md" | "markdown") {
+        return Err("Solo se pueden editar archivos Markdown".to_string());
+    }
+    let ruta = resolver_ruta_en_boveda(&ruta_boveda, &ruta_relativa)?;
+    if !ruta.is_file() {
+        return Err("El archivo ya no existe".to_string());
+    }
+    fs::write(&ruta, contenido.as_bytes())
+        .map_err(|error| format!("No se pudo guardar la nota: {error}"))
+}
+
 /// Lee una imagen de la bóveda y la devuelve como data URL en base64.
 /// Así el frontend no necesita permisos de acceso al sistema de archivos.
 #[tauri::command]

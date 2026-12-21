@@ -79,12 +79,13 @@ src-tauri/
 
 - **Abrir bóveda**: frontend → comando Rust `abrir_dialogo_de_carpeta` → leer árbol de archivos → estado.
 - **Leer contenido**: comandos Rust `leer_archivo_de_texto` (Markdown y `.txt`) y `leer_imagen_de_boveda` (data URL en base64). El frontend elige el visor según la extensión.
+- **Editar Markdown**: `VisorMarkdown` carga la nota, muestra la vista renderizada y permite pasar a un editor CodeMirror 6. Los cambios se guardan con retardo de 800 ms, con `Ctrl/Cmd+S`, con el botón «Guardar ahora» y al desmontar la vista, mediante `escribir_archivo_de_texto`.
 - **Filtro por nombre**: filtrado en el frontend sobre el árbol en memoria (rápido para bóvedas medias).
 - **Abrir contenido**: según la extensión se renderiza con su visor (Markdown, texto, imagen, PDF,
   HTML u hoja de cálculo).
 - **Enlaces wiki**: se renderizan y permiten navegar, pero no se editan (solo lectura).
 - **Arrastrar a card ocupada**: el destino crea/abre una **pestaña** sin perder el contenido previo.
-- **Guardar Markdown**: autoguardado (debounce) + `Ctrl/Cmd+S` → comando Rust de escritura.
+- **Guardar Markdown**: autoguardado (800 ms de retardo) + `Ctrl/Cmd+S` → comando Rust `escribir_archivo_de_texto`.
 - **Renombrar/borrar**: siempre con confirmación explícita antes de ejecutar.
 - **Restaurar sesión**: al arrancar, leer persistencia y reconstruir bóveda + visualizador.
 

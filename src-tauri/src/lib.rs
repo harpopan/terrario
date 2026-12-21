@@ -13,6 +13,7 @@ pub fn run() {
             comandos::boveda::renombrar_elemento,
             comandos::boveda::borrar_elemento,
             comandos::boveda::leer_archivo_de_texto,
+            comandos::boveda::escribir_archivo_de_texto,
             comandos::boveda::leer_imagen_de_boveda
         ])
         .setup(|app| {

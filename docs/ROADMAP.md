@@ -46,7 +46,7 @@ Objetivo: un flujo completo y usable para abrir una bóveda y consultar document
         (control segmentado con tooltip y estado activo).
   - [x] Abrir contenido en una card/columna: Markdown renderizado, `.txt` plano e imágenes.
   - [x] **Arrastrar** un archivo a una card ocupada → aparecen **pestañas** para intercambiar contenidos.
-- [ ] **Edición puntual de Markdown**: editor simple para corregir sobre la marcha;
+- [x] **Edición puntual de Markdown**: editor simple para corregir sobre la marcha;
       **autoguardado** y atajo `Ctrl/Cmd+S`.
 - [ ] **Restaurar última sesión** al abrir (bóveda, distribución y pestañas).
 

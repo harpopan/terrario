@@ -42,6 +42,15 @@ export async function leerArchivoDeTexto(
   return invoke<string>('leer_archivo_de_texto', { rutaBoveda, rutaRelativa })
 }
 
+/** Guarda contenido en una nota Markdown existente de la bóveda. */
+export async function escribirArchivoDeTexto(
+  rutaBoveda: string,
+  rutaRelativa: string,
+  contenido: string,
+): Promise<void> {
+  return invoke<void>('escribir_archivo_de_texto', { rutaBoveda, rutaRelativa, contenido })
+}
+
 /** Lee una imagen de la bóveda y la devuelve como data URL (base64). */
 export async function leerImagenDeBoveda(
   rutaBoveda: string,
