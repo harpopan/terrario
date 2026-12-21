@@ -10,6 +10,8 @@ const TAMANO_MAXIMO_TEXTO: u64 = 5 * 1024 * 1024;
 const TAMANO_MAXIMO_IMAGEN: u64 = 25 * 1024 * 1024;
 /// Límite de tamaño para mostrar archivos PDF (50 MB).
 const TAMANO_MAXIMO_PDF: u64 = 50 * 1024 * 1024;
+/// Límite de tamaño para mostrar hojas de cálculo (25 MB).
+const TAMANO_MAXIMO_HOJA_CALCULO: u64 = 25 * 1024 * 1024;
 
 /// Nodo del árbol de archivos de una bóveda.
 #[derive(Debug, Clone, Serialize)]
@@ -211,6 +213,32 @@ pub fn leer_pdf_de_boveda(ruta_boveda: String, ruta_relativa: String) -> Result<
     }
     let bytes = fs::read(&ruta).map_err(|error| format!("No se pudo leer el PDF: {error}"))?;
     Ok(format!("data:application/pdf;base64,{}", STANDARD.encode(bytes)))
+}
+
+/// Lee una hoja de cálculo (`.xlsx`/`.xls`) de la bóveda y la devuelve como data URL en base64.
+#[tauri::command]
+pub fn leer_hoja_de_calculo_de_boveda(
+    ruta_boveda: String,
+    ruta_relativa: String,
+) -> Result<String, String> {
+    let extension = extension_de(&ruta_relativa)?;
+    if !matches!(extension.as_str(), "xlsx" | "xls") {
+        return Err("Este archivo no es una hoja de cálculo compatible".to_string());
+    }
+    let ruta = resolver_ruta_en_boveda(&ruta_boveda, &ruta_relativa)?;
+    let metadatos = fs::metadata(&ruta).map_err(|_| "El archivo ya no existe".to_string())?;
+    if !metadatos.is_file() {
+        return Err("El elemento indicado no es un archivo".to_string());
+    }
+    if metadatos.len() > TAMANO_MAXIMO_HOJA_CALCULO {
+        return Err("La hoja de cálculo es demasiado grande para mostrarla".to_string());
+    }
+    let bytes = fs::read(&ruta)
+        .map_err(|error| format!("No se pudo leer la hoja de cálculo: {error}"))?;
+    Ok(format!(
+        "data:application/octet-stream;base64,{}",
+        STANDARD.encode(bytes)
+    ))
 }
 
 /// Devuelve la extensión de una ruta en minúsculas.

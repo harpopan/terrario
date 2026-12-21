@@ -15,6 +15,7 @@ import type { PDFDocumentProxy } from 'pdfjs-dist'
 import type { ContenidoAbierto } from '../../../tipos/visualizador'
 import { usarEstadoBoveda } from '../../../estado/estadoBoveda'
 import { leerPdfDeBoveda } from '../../../utilidades/comandosDeBoveda'
+import { convertirDataUrlABytes } from '../../../utilidades/datosBase64'
 import { mensajeDeError } from '../../../utilidades/mensajesDeError'
 
 // El trabajador de PDF.js se sirve como recurso estático que Vite empaqueta.
@@ -37,16 +38,6 @@ interface EstadoPdf {
 function limitarEscala(escala: number): number {
   const limitada = Math.min(ESCALA_MAXIMA, Math.max(ESCALA_MINIMA, escala))
   return Math.round(limitada * 100) / 100
-}
-
-function convertirDataUrlABytes(dataUrl: string): Uint8Array {
-  const base64 = dataUrl.split(',')[1] ?? ''
-  const binario = atob(base64)
-  const bytes = new Uint8Array(binario.length)
-  for (let indice = 0; indice < binario.length; indice += 1) {
-    bytes[indice] = binario.charCodeAt(indice)
-  }
-  return bytes
 }
 
 function escaparHtml(texto: string): string {

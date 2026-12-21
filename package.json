@@ -26,6 +26,7 @@
     "react-markdown": "^10.1.0",
     "react-pdf": "^11.1.0",
     "remark-gfm": "^4.0.1",
+    "xlsx": "^0.18.5",
     "zustand": "^5.1.0"
   },
   "devDependencies": {

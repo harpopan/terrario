@@ -1,6 +1,7 @@
 import type { ContenidoAbierto } from '../../../tipos/visualizador'
 import { obtenerTipoDeContenido } from '../../../utilidades/formatosDeArchivo'
 import { VisorCsv } from './VisorCsv'
+import { VisorHojaCalculo } from './VisorHojaCalculo'
 import { VisorHtml } from './VisorHtml'
 import { VisorImagen } from './VisorImagen'
 import { VisorMarkdown } from './VisorMarkdown'
@@ -29,11 +30,14 @@ export function VisorContenido({ contenido }: { contenido: ContenidoAbierto }) {
   if (tipo === 'pdf') {
     return <VisorPdf key={contenido.ruta} contenido={contenido} />
   }
+  if (tipo === 'hojaDeCalculo') {
+    return <VisorHojaCalculo key={contenido.ruta} contenido={contenido} />
+  }
 
   return (
     <p className="mensajeVisor">
       Este formato todavía no se puede mostrar. De momento se admiten Markdown, texto, imágenes,
-      HTML, CSV y PDF.
+      HTML, CSV, PDF y hojas de cálculo Excel.
     </p>
   )
 }

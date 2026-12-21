@@ -59,6 +59,8 @@ Terrario/
 │   │   │       ├── LightboxImagen.tsx
 │   │   │       ├── VisorHtml.tsx
 │   │   │       ├── VisorCsv.tsx
+│   │   │       ├── VisorHojaCalculo.tsx
+│   │   │       ├── TablaInteractiva.tsx
 │   │   │       └── VisorPdf.tsx
 │   │   └── tema/
 │   │       └── BotonTema.tsx
@@ -80,6 +82,7 @@ Terrario/
 │       ├── arrastreDeArchivos.ts
 │       ├── comandosDeBoveda.ts
 │       ├── csv.ts
+│       ├── datosBase64.ts
 │       ├── distribuciones.ts
 │       ├── enlacesWiki.ts
 │       ├── formatosDeArchivo.ts
@@ -98,8 +101,8 @@ Terrario/
     └── icons/
 ```
 
-Los archivos previstos para el resto de la Fase 2 (hoja de cálculo `xlsx`, `docs/04 - Sistema de
-temas.md`) se crearán cuando se implementen esas tareas.
+Los archivos previstos para el resto de la Fase 2 (sistema de temas y `docs/04 - Sistema de
+temas.md`, atajos de teclado) se crearán cuando se implementen esas tareas.
 
 ## Modelo de estado (resumen)
 
@@ -117,7 +120,7 @@ Detalle completo de tipos, acciones y persistencia en `docs/03 - Modelo de datos
 - **Bóveda y archivos**: `abrir_dialogo_de_carpeta`, `leer_arbol_de_boveda`, `crear_nota`,
   `renombrar_elemento`, `borrar_elemento`.
 - **Contenido**: `leer_archivo_de_texto`, `escribir_archivo_de_texto`, `leer_imagen_de_boveda`,
-  `leer_pdf_de_boveda`.
+  `leer_pdf_de_boveda`, `leer_hoja_de_calculo_de_boveda`.
 
 Los parámetros y validaciones de cada comando están en `docs/03 - Modelo de datos.md`.
 
@@ -132,8 +135,8 @@ Los parámetros y validaciones de cada comando están en `docs/03 - Modelo de da
 - **Gestión de archivos**: `DialogoGestionArchivo` pide el nombre o confirma el borrado antes de
   ejecutar `crear_nota`, `renombrar_elemento` o `borrar_elemento`. Después se vuelve a leer el árbol.
 - **Leer contenido**: `VisorContenido` elige el visor según la extensión (`formatosDeArchivo.ts`):
-  `VisorMarkdown`, `VisorTexto`, `VisorImagen`, `VisorHtml`, `VisorCsv` o `VisorPdf`. Todos usan
-  los comandos Rust de lectura.
+  `VisorMarkdown`, `VisorTexto`, `VisorImagen`, `VisorHtml`, `VisorCsv`, `VisorHojaCalculo` o
+  `VisorPdf`. Todos usan los comandos Rust de lectura.
 - **Visor de PDF**: `VisorPdf` lee el PDF con `leer_pdf_de_boveda` (data URL base64), lo pasa a
   `Uint8Array` y lo renderiza con `react-pdf` (`Document`/`Page`). Incluye navegación por páginas,
   zoom del 50% al 300% con «Ajustar al ancho», búsqueda de texto por páginas con resaltado y
@@ -142,8 +145,11 @@ Los parámetros y validaciones de cada comando están en `docs/03 - Modelo de da
   `<iframe>` con `srcDoc` y `sandbox=""` (sin scripts ni permisos).
 - **Visor de CSV**: `VisorCsv` lee el archivo con `leer_archivo_de_texto`, lo analiza con
   `analizarCsv` (`utilidades/csv.ts`, delimitador detectado entre `,`, `;` y tabulador) y lo muestra
-  como tabla con filtro de texto y orden ascendente/descendente por columna. La primera fila es la
-  cabecera.
+  con `TablaInteractiva` (filtro de texto y orden ascendente/descendente por columna). La primera
+  fila es la cabecera.
+- **Visor de hoja de cálculo**: `VisorHojaCalculo` lee el libro con `leer_hoja_de_calculo_de_boveda`
+  (data URL base64), lo pasa a `Uint8Array` y lo analiza con SheetJS (`xlsx`). Muestra pestañas si
+  hay varias hojas y reutiliza `TablaInteractiva`; la primera fila de cada hoja es la cabecera.
 - **Lightbox de imágenes**: al hacer clic en una imagen, `VisorImagen` abre `LightboxImagen` (un
   `<dialog>` modal a pantalla completa) con zoom del 50% al 500% mediante botones, rueda, doble clic
   y teclas `+`/`-`/`0`; con zoom mayor que 100% se puede arrastrar para desplazarse.
@@ -170,8 +176,8 @@ Los parámetros y validaciones de cada comando están en `docs/03 - Modelo de da
 - **Temas**: `BotonTema` alterna oscuro/claro; `estadoTemas` aplica `data-tema` en `<html>` y guarda
   la elección en `terrario:tema`.
 
-Pendiente en Fase 2: hojas de cálculo `xlsx`; sistema de temas completo; atajos de teclado y
-accesibilidad. El detalle de los visores está en `docs/06 - Formatos y visores.md`.
+Pendiente en Fase 2: sistema de temas completo; atajos de teclado y accesibilidad. El detalle de
+los visores está en `docs/06 - Formatos y visores.md`.
 
 ## Visores de contenido
 
@@ -183,7 +189,7 @@ accesibilidad. El detalle de los visores está en `docs/06 - Formatos y visores.
 | PDF              | `react-pdf` (PDF.js) + `pdfjs-dist`            | Implementado | Páginas, zoom, búsqueda y miniaturas                                                                                    |
 | HTML             | nativo (`<iframe sandbox="">` con `srcDoc`)    | Implementado | Páginas guardadas, aisladas y sin scripts                                                                               |
 | CSV              | analizador propio (`utilidades/csv.ts`)        | Implementado | Tabla con filtro y orden por columna                                                                                    |
-| Hojas de cálculo | por decidir (`xlsx` pendiente)                 | Fase 2       | Ordenar y filtrar tablas                                                                                                |
+| Hojas de cálculo | SheetJS (`xlsx`) para `xlsx`/`xls`             | Implementado | Pestañas por hoja; tabla con filtro y orden por columna                                                                 |
 
 ## Estilos y temas
 

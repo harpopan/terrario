@@ -1,6 +1,6 @@
 /** Tipo de visor que se usa para un archivo según su extensión. */
 export type TipoDeContenido =
-  'markdown' | 'texto' | 'imagen' | 'html' | 'csv' | 'pdf' | 'desconocido'
+  'markdown' | 'texto' | 'imagen' | 'html' | 'csv' | 'pdf' | 'hojaDeCalculo' | 'desconocido'
 
 export const EXTENSIONES_DE_MARKDOWN = ['md', 'markdown']
 export const EXTENSIONES_DE_TEXTO = ['txt']
@@ -8,6 +8,7 @@ export const EXTENSIONES_DE_IMAGEN = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp'
 export const EXTENSIONES_DE_HTML = ['html', 'htm']
 export const EXTENSIONES_DE_CSV = ['csv']
 export const EXTENSIONES_DE_PDF = ['pdf']
+export const EXTENSIONES_DE_HOJA_DE_CALCULO = ['xlsx', 'xls']
 
 /** Devuelve la extensión en minúsculas (sin el punto), o cadena vacía si no hay. */
 export function obtenerExtension(ruta: string): string {
@@ -36,6 +37,9 @@ export function obtenerTipoDeContenido(ruta: string): TipoDeContenido {
   }
   if (EXTENSIONES_DE_PDF.includes(extension)) {
     return 'pdf'
+  }
+  if (EXTENSIONES_DE_HOJA_DE_CALCULO.includes(extension)) {
+    return 'hojaDeCalculo'
   }
   return 'desconocido'
 }

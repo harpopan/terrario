@@ -1,25 +1,26 @@
 # Formatos y visores
 
 > Detalle de los visores de contenido de Terrario. Refleja el estado real del código en la
-> Fase 2 (lightbox de imágenes, visores de HTML, CSV y PDF). Mantenlo sincronizado con el código.
+> Fase 2 (lightbox de imágenes y visores de HTML, CSV, PDF y hojas de cálculo). Mantenlo
+> sincronizado con el código.
 
 ## Selección del visor
 
 `VisorContenido` (`src/componentes/panelVisualizador/visores/VisorContenido.tsx`) decide qué visor
 usar según la extensión del archivo (`src/utilidades/formatosDeArchivo.ts`):
 
-| Tipo (`TipoDeContenido`) | Extensiones                                               | Visor            | Estado |
-| ------------------------ | --------------------------------------------------------- | ---------------- | ------ |
-| `markdown`               | `md`, `markdown`                                          | `VisorMarkdown`  | Hecho  |
-| `texto`                  | `txt`                                                     | `VisorTexto`     | Hecho  |
-| `imagen`                 | `jpg`, `jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif` | `VisorImagen`    | Hecho  |
-| `html`                   | `html`, `htm`                                             | `VisorHtml`      | Hecho  |
-| `csv`                    | `csv`                                                     | `VisorCsv`       | Hecho  |
-| `pdf`                    | `pdf`                                                     | `VisorPdf`       | Hecho  |
-| `desconocido`            | cualquier otra                                            | Mensaje de aviso | —      |
+| Tipo (`TipoDeContenido`) | Extensiones                                               | Visor              | Estado |
+| ------------------------ | --------------------------------------------------------- | ------------------ | ------ |
+| `markdown`               | `md`, `markdown`                                          | `VisorMarkdown`    | Hecho  |
+| `texto`                  | `txt`                                                     | `VisorTexto`       | Hecho  |
+| `imagen`                 | `jpg`, `jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif` | `VisorImagen`      | Hecho  |
+| `html`                   | `html`, `htm`                                             | `VisorHtml`        | Hecho  |
+| `csv`                    | `csv`                                                     | `VisorCsv`         | Hecho  |
+| `pdf`                    | `pdf`                                                     | `VisorPdf`         | Hecho  |
+| `hojaDeCalculo`          | `xlsx`, `xls`                                             | `VisorHojaCalculo` | Hecho  |
+| `desconocido`            | cualquier otra                                            | Mensaje de aviso   | —      |
 
-Los archivos desconocidos (por ejemplo, `xlsx`) muestran un aviso de que el formato todavía no se
-puede mostrar.
+Los archivos desconocidos muestran un aviso de que el formato todavía no se puede mostrar.
 
 ## Imágenes
 
@@ -88,18 +89,28 @@ puede mostrar.
   de cada coincidencia y las coincidencias visibles se resaltan en la capa de texto.
 - **Miniaturas**: panel lateral opcional con todas las páginas; un clic salta a esa página.
 
+## Hojas de cálculo (`xlsx`/`xls`)
+
+- `VisorHojaCalculo` lee el libro con `leer_hoja_de_calculo_de_boveda` (data URL base64, máximo
+  25 MB) y lo analiza con SheetJS (`xlsx`).
+- Si el libro tiene varias hojas, se muestran pestañas para cambiar de hoja. La primera fila de
+  cada hoja es la cabecera; las filas vacías se descartan y las filas más cortas se completan con
+  celdas vacías.
+- La tabla es la misma que la del CSV (`TablaInteractiva`): filtro de texto y orden
+  ascendente/descendente por columna. Al cambiar de hoja se reinician filtro y orden.
+- Límite conocido: las fórmulas se muestran con su resultado calculado por SheetJS (no se recalcula
+  en los formatos que no guardan caché).
+
 ## Estado de la Fase 2
 
 - [x] Lightbox/zoom de imágenes.
 - [x] Visor de PDF.
 - [x] Visor de HTML.
-- [ ] Visor de hojas de cálculo (`csv` hecho; `xlsx` pendiente).
+- [x] Visor de hojas de cálculo (`xlsx`/`xls` y `csv`).
 - [x] Enlaces wiki de solo lectura (detalle en `docs/05 - Enlaces wiki.md`).
 - [ ] Sistema de temas completo (detalle en `docs/04 - Sistema de temas.md`, por crear).
 - [ ] Atajos de teclado y accesibilidad básica.
 
 ## Pendiente en Fase 2
 
-### Hojas de cálculo (`xlsx`)
-
-_(Por definir: tabla interactiva con ordenar y filtrar; librería por decidir. El `csv` ya está hecho.)_
+_(Sistema de temas completo y atajos de teclado/accesibilidad.)_

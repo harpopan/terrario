@@ -1050,14 +1050,14 @@ body {
   border: none;
 }
 
-.visorCsv {
+.visorTabla {
   display: flex;
   flex: 1;
   flex-direction: column;
   min-height: 0;
 }
 
-.barraVisorCsv {
+.barraVisorTabla {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1068,7 +1068,7 @@ body {
   border-bottom: 1px solid var(--color-borde);
 }
 
-.campoFiltroCsv {
+.campoFiltroTabla {
   display: flex;
   align-items: center;
   flex: 1;
@@ -1081,16 +1081,16 @@ body {
   border-radius: 4px;
 }
 
-.campoFiltroCsv:focus-within {
+.campoFiltroTabla:focus-within {
   border-color: var(--color-acento);
 }
 
-.iconoCampoFiltroCsv {
+.iconoCampoFiltroTabla {
   flex-shrink: 0;
   color: var(--color-texto-secundario);
 }
 
-.entradaFiltroCsv {
+.entradaFiltroTabla {
   flex: 1;
   min-width: 0;
   height: 24px;
@@ -1103,31 +1103,31 @@ body {
   outline: none;
 }
 
-.entradaFiltroCsv::placeholder {
+.entradaFiltroTabla::placeholder {
   color: var(--color-texto-secundario);
 }
 
-.contadorCsv {
+.contadorTabla {
   flex-shrink: 0;
   font-size: 12px;
   color: var(--color-texto-secundario);
   white-space: nowrap;
 }
 
-.contenedorTablaCsv {
+.contenedorTablaDatos {
   flex: 1;
   min-height: 0;
   overflow: auto;
 }
 
-.tablaCsv {
+.tablaDatos {
   width: 100%;
   border-collapse: collapse;
   font-size: 13px;
 }
 
-.tablaCsv th,
-.tablaCsv td {
+.tablaDatos th,
+.tablaDatos td {
   padding: 4px 8px;
   text-align: left;
   vertical-align: top;
@@ -1135,7 +1135,7 @@ body {
   overflow-wrap: anywhere;
 }
 
-.tablaCsv thead th {
+.tablaDatos thead th {
   position: sticky;
   top: 0;
   z-index: 1;
@@ -1143,11 +1143,11 @@ body {
   background-color: var(--color-fondo-secundario);
 }
 
-.tablaCsv tbody tr:nth-child(even) {
+.tablaDatos tbody tr:nth-child(even) {
   background-color: var(--color-fondo-secundario);
 }
 
-.botonCabeceraCsv {
+.botonCabeceraTabla {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1164,18 +1164,63 @@ body {
   cursor: pointer;
 }
 
-.botonCabeceraCsv:hover {
+.botonCabeceraTabla:hover {
   color: var(--color-acento);
 }
 
-.botonCabeceraCsv:focus-visible {
+.botonCabeceraTabla:focus-visible {
   outline: 2px solid var(--color-acento);
   outline-offset: -2px;
 }
 
-.textoCabeceraCsv {
+.textoCabeceraTabla {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.visorHojaCalculo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.pestanasHojas {
+  display: flex;
+  flex-shrink: 0;
+  overflow-x: auto;
+  background-color: var(--color-fondo-secundario);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.pestanaHoja {
+  flex-shrink: 0;
+  height: 28px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+  background-color: transparent;
+  border: none;
+  border-right: 1px solid var(--color-borde);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.pestanaHoja:hover {
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-elevado);
+}
+
+.pestanaHojaActiva {
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-principal);
+  border-bottom-color: var(--color-acento);
+}
+
+.pestanaHoja:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: -2px;
 }
 
 .enlaceWiki {

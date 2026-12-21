@@ -34,14 +34,14 @@ conocimiento: la organización y el enlazado se hacen en una app externa tipo Ob
 
 ## Formatos soportados
 
-| Formato                             | Alcance                                            | Fase            | Estado                      |
-| ----------------------------------- | -------------------------------------------------- | --------------- | --------------------------- |
-| Markdown (`.md`)                    | Renderizado + edición puntual                      | Fase 1          | Implementado                |
-| Texto plano (`.txt`)                | Visualización                                      | Fase 1          | Implementado                |
-| Imágenes (`jpg/png/webp…`)          | Visualización + lightbox/zoom                      | Fase 1 / Fase 2 | Implementado                |
-| **PDF**                             | Ver + navegar (zoom, búsqueda interna, miniaturas) | Fase 2          | Implementado                |
-| **HTML**                            | Visualización de páginas guardadas                 | Fase 2          | Implementado                |
-| **Hojas de cálculo (`xlsx`/`csv`)** | Tablas interactivas (ordenar/filtrar)              | Fase 2          | CSV hecho; `xlsx` pendiente |
+| Formato                             | Alcance                                            | Fase            | Estado       |
+| ----------------------------------- | -------------------------------------------------- | --------------- | ------------ |
+| Markdown (`.md`)                    | Renderizado + edición puntual                      | Fase 1          | Implementado |
+| Texto plano (`.txt`)                | Visualización                                      | Fase 1          | Implementado |
+| Imágenes (`jpg/png/webp…`)          | Visualización + lightbox/zoom                      | Fase 1 / Fase 2 | Implementado |
+| **PDF**                             | Ver + navegar (zoom, búsqueda interna, miniaturas) | Fase 2          | Implementado |
+| **HTML**                            | Visualización de páginas guardadas                 | Fase 2          | Implementado |
+| **Hojas de cálculo (`xlsx`/`csv`)** | Tablas interactivas (ordenar/filtrar)              | Fase 2          | Implementado |
 
 ## Extras (en orden de prioridad)
 
@@ -64,7 +64,7 @@ conocimiento: la organización y el enlazado se hacen en una app externa tipo Ob
 | Editor de código                | **CodeMirror 6** (`@uiw/react-codemirror` + `@codemirror/lang-markdown`)                                                                                       | Monaco. Tema `vscodeDark`/`vscodeLight` (`@uiw/codemirror-theme-vscode`) según el tema activo                                                                                                                                                                   |
 | Renderizado Markdown            | **react-markdown + remark-gfm** con enlaces wiki `[[...]]` propios (convertidos a enlaces internos antes de renderizar)                                        | markdown-it                                                                                                                                                                                                                                                     |
 | Visor de PDF                    | **PDF.js** (`react-pdf` + `pdfjs-dist`) con trabajador empaquetado por Vite; comando Rust `leer_pdf_de_boveda` que devuelve data URL base64 (máximo 50 MB)     | `react-pdf` con `<Document>`/`<Page>`; navegación, zoom (50%–300% y ajustar al ancho), búsqueda de texto por páginas con resaltado y miniaturas. Detalle en `docs/06 - Formatos y visores.md`                                                                   |
-| Hojas de cálculo                | **CSV con analizador propio (sin librería)**: tabla con filtro y orden por columna; `xlsx` pendiente de decidir                                                | SheetJS para `xlsx`; el CSV se parsea en `src/utilidades/csv.ts` respetando comillas, saltos de línea y detectando el delimitador (`,`, `;` o tabulador)                                                                                                        |
+| Hojas de cálculo                | **CSV con analizador propio** (`src/utilidades/csv.ts`) y **`xlsx`/`xls` con SheetJS** (`xlsx`); comando Rust `leer_hoja_de_calculo_de_boveda` (máximo 25 MB)  | Ambos visores usan la misma tabla interactiva (`TablaInteractiva`: filtro y orden por columna). En Excel se muestran pestañas para elegir hoja; la primera fila de cada hoja es la cabecera. Detalle en `docs/06 - Formatos y visores.md`                       |
 | Visor de HTML                   | **`<iframe>` con `srcDoc` y `sandbox` vacío (sin scripts)**                                                                                                    | Aísla la página guardada del resto de la app: no se ejecuta JavaScript ni se codean permisos. Lectura con el comando `leer_archivo_de_texto`                                                                                                                    |
 | Drag & drop                     | **dnd-kit** (`@dnd-kit/core`)                                                                                                                                  | HTML5 nativo                                                                                                                                                                                                                                                    |
 | Iconos de UI                    | **Lucide React**                                                                                                                                               | Font Awesome, Feather                                                                                                                                                                                                                                           |

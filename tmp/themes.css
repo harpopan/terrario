@@ -1,0 +1,468 @@
+/* =========================
+   🎛️ TEMAS - VARIABLES CSS
+========================= */
+
+:root,
+/* =========================
+   🌿 TEMA VIVERO (natural)
+========================= */
+[data-theme="vivero"] {
+  /* Controles nativos (select, checkbox, scrollbar) en modo claro */
+  color-scheme: light;
+
+  /* --- Fondos principales --- */
+  --fondo-principal: #eef2ec; /* verde grisáceo muy suave, como hoja tierna */
+  --fondo-barra-lateral: #e6ece4; /* verde claro apagado */
+  --fondo-editor: #f3f6f2; /* verde marfil muy claro */
+  --fondo-panel: #e9eee8; /* tono musgo claro */
+  --fondo-hover: #dde5dd; /* verde grisáceo suave */
+  --fondo-activo: #d3dbd3; /* verde musgo apagado */
+  --fondo-destacado: #dfead7; /* verde hoja joven, muy suave */
+
+  /* --- Texto --- */
+  --texto-primario: #2f3a2f; /* verde oscuro natural */
+  --texto-secundario: #556255; /* verde grisáceo */
+  --texto-inactivo: #8a958a; /* verde apagado */
+
+  /* --- Acentos y bordes --- */
+  --color-acento: #7a9b5f; /* verde hoja madura, suave y elegante */
+  --borde-interfaz: #c7d1c7; /* borde verde grisáceo */
+  --borde-suave: #d8e0d8; /* borde muy suave */
+  --borde-fuerte: #b8c2b8; /* borde más marcado */
+
+  /* --- Tabs y barra superior --- */
+  --tab-activa-fondo: #eef2ec;
+  --tab-activa-borde: #7a9b5f;
+  --tab-inactiva-fondo: #e3e9e2;
+  --tab-inactiva-texto: #556255;
+  --barra-superior-fondo: #dfe6de;
+  --barra-superior-icono-activo: #2f3a2f;
+  --barra-superior-icono-inactivo: #7a857a;
+
+  /* --- Sidebar / Explorador --- */
+  --sidebar-texto-secundario: #556255;
+  --sidebar-item-hover: #dde5dd;
+  --sidebar-item-activo: #d3dbd3;
+  --sidebar-separador: #c7d1c7;
+
+  /* --- Scrollbars --- */
+  --color-scrollbar: #c3cec3;
+  --color-scrollbar-hover: #b1bcb1;
+
+  /* --- Estados --- */
+  --estado-error: #b86a63; /* rojo tierra apagado */
+  --estado-warning: #b8a44a; /* amarillo seco, como paja */
+  --estado-info: #6f8f8a; /* verde-azulado suave */
+  --estado-exito: #6f9c6a; /* verde saludable, natural */
+
+  /* --- Iconos --- */
+  --color-icono: #3a463a; /* verde oscuro suave */
+
+  /* --- Grafo 3D --- */
+  --grafo-nodo-color: #7a9b5f; /* verde hoja madura */
+  --grafo-nodo-borde: #5a7c47; /* verde más oscuro */
+  --grafo-texto-color: #ffffff; /* texto blanco */
+  --grafo-texto-contorno: rgba(0, 0, 0, 0.6); /* contorno de texto para legibilidad */
+  --grafo-arista-resaltada: #ffd166; /* dorado subrayador (Sprint G5b) */
+
+  /* --- Grafo: paleta de colores por carpeta (MACH-18/E1) --- */
+  --grafo-carpeta-1: #7a9b5f; /* verde hoja */
+  --grafo-carpeta-2: #4a8fa6; /* azul lago */
+  --grafo-carpeta-3: #c45b55; /* rojo tierra */
+  --grafo-carpeta-4: #b8a44a; /* amarillo paja */
+  --grafo-carpeta-5: #8a6aa0; /* morado suave */
+  --grafo-carpeta-6: #d4854a; /* naranja calabaza */
+  --grafo-carpeta-7: #5f9ea0; /* verde azulado */
+  --grafo-carpeta-8: #9b7a5f; /* marrón ocre */
+
+  /* --- Semillero: colores por tipo --- */
+  --semillero-tipo-nota: #7a9b5f; /* verde hoja — NOTA */
+  --semillero-tipo-idea: #b8a44a; /* amarillo paja — IDEA */
+  --semillero-tipo-tarea: #c45b55; /* rojo tierra — TAREA */
+  --semillero-tipo-proy: #6f8f8a; /* verde-azulado — PROY */
+  --semillero-tipo-ref: #8a7a6a; /* marrón suave — REF */
+  --semillero-tipo-meta: #5a7c47; /* verde bosque — META */
+  --semillero-tipo-chk: #6f9c6a; /* verde saludable — CHK */
+  --semillero-tipo-tip: #9b7a5f; /* ocre — TIP */
+  --semillero-tipo-guia: #5f7a9b; /* azul sereno — GUIA */
+  --semillero-tipo-doc: #7a6f8a; /* lila suave — DOC */
+  --semillero-tipo-prompt: #9b5f7a; /* rosa apagado — PROMPT */
+  --semillero-tipo-art: #8a9b5f; /* oliva — ART */
+  --semillero-tipo-pend: #b89a4a; /* ámbar — PEND */
+  --semillero-tipo-lab: #5f9b8a; /* turquesa — LAB */
+  --semillero-tipo-sam: #7a5f9b; /* púrpura — SAM */
+  --semillero-tipo-map: #4a7a6f; /* teal — MAP */
+  --semillero-tipo-spec: #6a5a7a; /* grafito púrpura — SPEC */
+  --semillero-tipo-conoc: #5a6a7a; /* azul gris — CONOC */
+  --semillero-tipo-log: #7a6a5a; /* caoba suave — LOG */
+  --semillero-tipo-legal: #5a5a6a; /* gris pizarra — LEGAL */
+  --semillero-tipo-plant: #6a7a5a; /*卡其 — PLANT */
+  --semillero-tipo-frag: #7a5a5a; /* ladrillo — FRAG */
+  --semillero-tipo-indice: #4a6a7a; /* azul petróleo — INDICE */
+  --semillero-tipo-plan: #8a7a4a; /* mostaza oscura — PLAN */
+  --semillero-tipo-anexo: #6a6a5a; /* gris oliva — ANEXO */
+  --semillero-tipo-cita: #8a5a6a; /* malva — CITA */
+
+  /* --- Mapas --- */
+  --mapa-fondo-grid: rgba(47, 58, 47, 0.06);
+  --mapa-card-borde: #7a9b5f;
+  --mapa-card-hijo-borde: #c7d1c7;
+  --mapa-card-fondo: #f3f6f2;
+  --mapa-card-hijo-fondo: #f9faf8;
+  --mapa-badge-fondo: rgba(122, 155, 95, 0.15);
+  --mapa-badge-texto: #5a7c47;
+  --mapa-enlace-roto: #b86a63;
+  --mapa-backlink: #6f8f8a;
+  --mapa-controles-fondo: rgba(238, 242, 236, 0.92);
+  --mapa-controles-borde: #c7d1c7;
+  --mapa-linea-conector: #7a9b5f;
+  --mapa-linea-animacion-duracion: 0.5s;
+}
+
+/* =========================
+   🐚 TEMA NAUTILUS (claro, sin blancos)
+========================= */
+[data-theme='nautilus'] {
+  /* Controles nativos en modo claro */
+  color-scheme: light;
+
+  /* --- Fondos principales --- */
+  --fondo-principal: #f6f1eb; /* marfil cálido */
+  --fondo-barra-lateral: #efe8e2; /* beige suave */
+  --fondo-editor: #f9f5f0; /* crema muy clara */
+  --fondo-panel: #f4eee8; /* beige rosado */
+  --fondo-hover: #e9e1db; /* beige cálido */
+  --fondo-activo: #e2d8d2; /* beige más marcado */
+  --fondo-destacado: #f1d5cf; /* coral pálido */
+
+  /* --- Texto --- */
+  --texto-primario: #3a2f2b; /* marrón suave */
+  --texto-secundario: #6b5a54; /* marrón grisáceo */
+  --texto-inactivo: #a08f88; /* marrón claro apagado */
+
+  /* --- Acentos y bordes --- */
+  --color-acento: #c45b55; /* coral rojizo */
+  --borde-interfaz: #d6c7c0; /* borde cálido */
+  --borde-suave: #e4d7d1; /* borde muy suave */
+  --borde-fuerte: #cbbab3; /* borde más marcado */
+
+  /* --- Tabs y barra superior --- */
+  --tab-activa-fondo: #f6f1eb; /* sin blanco */
+  --tab-activa-borde: #c45b55;
+  --tab-inactiva-fondo: #ede5df;
+  --tab-inactiva-texto: #6b5a54;
+  --barra-superior-fondo: #e7ddd7;
+  --barra-superior-icono-activo: #3a2f2b;
+  --barra-superior-icono-inactivo: #8c7a73;
+
+  /* --- Sidebar / Explorador --- */
+  --sidebar-texto-secundario: #6b5a54;
+  --sidebar-item-hover: #e9e1db;
+  --sidebar-item-activo: #e2d8d2;
+  --sidebar-separador: #d6c7c0;
+
+  /* --- Scrollbars --- */
+  --color-scrollbar: #d0c2bb;
+  --color-scrollbar-hover: #bdaea7;
+
+  /* --- Estados --- */
+  --estado-error: #c94b47; /* coral intenso */
+  --estado-warning: #c28a3a; /* dorado cálido */
+  --estado-info: #b35d7a; /* rosa‑vino suave */
+  --estado-exito: #7a9c6c; /* verde natural apagado */
+
+  /* --- Iconos --- */
+  --color-icono: #4a3f3a;
+
+  /* --- Grafo 3D --- */
+  --grafo-nodo-color: #c45b55; /* coral rojizo */
+  --grafo-nodo-borde: #a74944; /* coral más oscuro */
+  --grafo-texto-color: #ffffff; /* texto blanco */
+  --grafo-texto-contorno: rgba(0, 0, 0, 0.6); /* contorno de texto para legibilidad */
+  --grafo-arista-resaltada: #ffd166; /* dorado subrayador (Sprint G5b) */
+
+  /* --- Grafo: paleta de colores por carpeta (MACH-18/E1) --- */
+  --grafo-carpeta-1: #c45b55; /* coral */
+  --grafo-carpeta-2: #4a90a4; /* azul océano */
+  --grafo-carpeta-3: #6f8f4a; /* verde alga */
+  --grafo-carpeta-4: #c49a4a; /* arena dorada */
+  --grafo-carpeta-5: #8a6aa0; /* violeta marino */
+  --grafo-carpeta-6: #d47a2c; /* naranja atardecer */
+  --grafo-carpeta-7: #4aa08a; /* turquesa */
+  --grafo-carpeta-8: #a46a8a; /* rosa abisal */
+
+  /* --- Semillero: colores por tipo --- */
+  --semillero-tipo-nota: #c45b55; /* coral — NOTA */
+  --semillero-tipo-idea: #c28a3a; /* dorado cálido — IDEA */
+  --semillero-tipo-tarea: #a74944; /* rojo coral — TAREA */
+  --semillero-tipo-proy: #b35d7a; /* rosa-vino — PROY */
+  --semillero-tipo-ref: #8c7a73; /* marrón claro — REF */
+  --semillero-tipo-meta: #7a9c6c; /* verde natural — META */
+  --semillero-tipo-chk: #7a9c6c; /* verde saludable — CHK */
+  --semillero-tipo-tip: #b08a5a; /* ocre cálido — TIP */
+  --semillero-tipo-guia: #5a7a9b; /* azul sereno — GUIA */
+  --semillero-tipo-doc: #8a7a8c; /* lila suave — DOC */
+  --semillero-tipo-prompt: #9b5a7a; /* rosa apagado — PROMPT */
+  --semillero-tipo-art: #8a9b5f; /* oliva — ART */
+  --semillero-tipo-pend: #c29a4a; /* ámbar cálido — PEND */
+  --semillero-tipo-lab: #5a9b8a; /* turquesa — LAB */
+  --semillero-tipo-sam: #7a5a9b; /* púrpura — SAM */
+  --semillero-tipo-map: #4a7a6f; /* teal — MAP */
+  --semillero-tipo-spec: #6a5a7a; /* grafito púrpura — SPEC */
+  --semillero-tipo-conoc: #5a6a7a; /* azul gris — CONOC */
+  --semillero-tipo-log: #7a6a5a; /* caoba suave — LOG */
+  --semillero-tipo-legal: #5a5a6a; /* gris pizarra — LEGAL */
+  --semillero-tipo-plant: #6a7a5a; /*卡其 — PLANT */
+  --semillero-tipo-frag: #7a5a5a; /* ladrillo — FRAG */
+  --semillero-tipo-indice: #4a6a7a; /* azul petróleo — INDICE */
+  --semillero-tipo-plan: #8a7a4a; /* mostaza oscura — PLAN */
+  --semillero-tipo-anexo: #6a6a5a; /* gris oliva — ANEXO */
+  --semillero-tipo-cita: #8a5a6a; /* malva — CITA */
+
+  /* --- Mapas --- */
+  --mapa-fondo-grid: rgba(58, 47, 43, 0.06);
+  --mapa-card-borde: #c45b55;
+  --mapa-card-hijo-borde: #d6c7c0;
+  --mapa-card-fondo: #f9f5f0;
+  --mapa-card-hijo-fondo: #fcfaf8;
+  --mapa-badge-fondo: rgba(196, 91, 85, 0.12);
+  --mapa-badge-texto: #a74944;
+  --mapa-enlace-roto: #c94b47;
+  --mapa-backlink: #b35d7a;
+  --mapa-controles-fondo: rgba(246, 241, 235, 0.92);
+  --mapa-controles-borde: #d6c7c0;
+  --mapa-linea-conector: #c45b55;
+  --mapa-linea-animacion-duracion: 0.5s;
+}
+
+/* =========================
+   💜 TEMA AKKORO (cyberpunk)
+========================= */
+[data-theme='akkoro'] {
+  /* Controles nativos (popup de select, checkbox, scrollbar) en modo oscuro */
+  color-scheme: dark;
+
+  /* --- Fondos principales --- */
+  --fondo-principal: #1b1524; /* morado oscuro profundo */
+  --fondo-barra-lateral: #221a2e; /* violeta oscuro */
+  --fondo-editor: #1f1828; /* morado grisáceo suave */
+  --fondo-panel: #241d31; /* tono más frío, futurista */
+  --fondo-hover: #2c233b; /* violeta apagado */
+  --fondo-activo: #352b47; /* morado más claro para resaltar */
+  --fondo-destacado: #3f2f5a; /* morado neón apagado */
+
+  /* --- Texto --- */
+  --texto-primario: #e6d9ff; /* lila claro, legible */
+  --texto-secundario: #b8a6d6; /* lavanda suave */
+  --texto-inactivo: #8c7aa3; /* violeta grisáceo apagado */
+
+  /* --- Acentos y bordes --- */
+  --color-acento: #b45cff; /* morado neón suave, no saturado */
+  --borde-interfaz: #3a2d4f; /* borde violeta oscuro */
+  --borde-suave: #4a3a63; /* borde suave */
+  --borde-fuerte: #2e2340; /* borde profundo */
+
+  /* --- Tabs y barra superior --- */
+  --tab-activa-fondo: #1f1828;
+  --tab-activa-borde: #b45cff;
+  --tab-inactiva-fondo: #2a2238;
+  --tab-inactiva-texto: #b8a6d6;
+  --barra-superior-fondo: #2d2440;
+  --barra-superior-icono-activo: #e6d9ff;
+  --barra-superior-icono-inactivo: #9d8ab8;
+
+  /* --- Sidebar / Explorador --- */
+  --sidebar-texto-secundario: #b8a6d6;
+  --sidebar-item-hover: #2c233b;
+  --sidebar-item-activo: #352b47;
+  --sidebar-separador: #3a2d4f;
+
+  /* --- Scrollbars --- */
+  --color-scrollbar: #4a3a63;
+  --color-scrollbar-hover: #5a4a75;
+
+  /* --- Estados --- */
+  --estado-error: #d46a8c; /* rosa rojizo apagado */
+  --estado-warning: #c7a84a; /* amarillo dorado suave */
+  --estado-info: #7a8cff; /* azul violeta apagado */
+  --estado-exito: #7acfa3; /* verde menta suave, estilo neón tenue */
+
+  /* --- Iconos --- */
+  --color-icono: #d8c8ff; /* lila claro */
+
+  /* --- Grafo 3D --- */
+  --grafo-nodo-color: #b45cff; /* morado neón suave */
+  --grafo-nodo-borde: #9945dd; /* morado más oscuro */
+  --grafo-texto-color: #ffffff; /* texto blanco */
+  --grafo-texto-contorno: rgba(0, 0, 0, 0.6); /* contorno de texto para legibilidad */
+  --grafo-arista-resaltada: #ffd166; /* dorado subrayador (Sprint G5b) */
+
+  /* --- Grafo: paleta de colores por carpeta (MACH-18/E1) --- */
+  --grafo-carpeta-1: #b45cff; /* morado neón */
+  --grafo-carpeta-2: #55b8e8; /* azul eléctrico */
+  --grafo-carpeta-3: #e86a9b; /* rosa neón */
+  --grafo-carpeta-4: #e8c06a; /* ámbar */
+  --grafo-carpeta-5: #6ae8c0; /* menta */
+  --grafo-carpeta-6: #9a7ae8; /* lavanda */
+  --grafo-carpeta-7: #e88a6a; /* salmón */
+  --grafo-carpeta-8: #7a9be8; /* azul perdiz */
+
+  /* --- Semillero: colores por tipo --- */
+  --semillero-tipo-nota: #b45cff; /* morado neón — NOTA */
+  --semillero-tipo-idea: #c7a84a; /* dorado suave — IDEA */
+  --semillero-tipo-tarea: #d46a8c; /* rosa rojizo — TAREA */
+  --semillero-tipo-proy: #7a8cff; /* azul violeta — PROY */
+  --semillero-tipo-ref: #9d8ab8; /* lila apagado — REF */
+  --semillero-tipo-meta: #7acfa3; /* verde menta — META */
+  --semillero-tipo-chk: #7acfa3; /* verde saludable — CHK */
+  --semillero-tipo-tip: #b8a84a; /* amarillo neón — TIP */
+  --semillero-tipo-guia: #6a8acf; /* azul brillante — GUIA */
+  --semillero-tipo-doc: #a87acf; /* lila neón — DOC */
+  --semillero-tipo-prompt: #cf7ab4; /* rosa neón — PROMPT */
+  --semillero-tipo-art: #8acf7a; /* verde lima — ART */
+  --semillero-tipo-pend: #cfa84a; /* ámbar neón — PEND */
+  --semillero-tipo-lab: #4acfa8; /* turquesa neón — LAB */
+  --semillero-tipo-sam: #8a4acf; /* púrpura neón — SAM */
+  --semillero-tipo-map: #4acf9a; /* verde azulado — MAP */
+  --semillero-tipo-spec: #7a6acf; /* indigo — SPEC */
+  --semillero-tipo-conoc: #6a8a9c; /* azul gris — CONOC */
+  --semillero-tipo-log: #9c7a6a; /*Terracota — LOG */
+  --semillero-tipo-legal: #7a7a8c; /* gris violeta — LEGAL */
+  --semillero-tipo-plant: #6a9c7a; /* verde suave — PLANT */
+  --semillero-tipo-frag: #9c6a7a; /* rosa gris — FRAG */
+  --semillero-tipo-indice: #4aafcf; /* azul cielo — INDICE */
+  --semillero-tipo-plan: #cfaf4a; /* mostaza — PLAN */
+  --semillero-tipo-anexo: #9c9c7a; /* gris oliva claro — ANEXO */
+  --semillero-tipo-cita: #cf7a9c; /* rosa malva — CITA */
+
+  /* --- Mapas --- */
+  --mapa-fondo-grid: rgba(230, 217, 255, 0.05);
+  --mapa-card-borde: #b45cff;
+  --mapa-card-hijo-borde: #3a2d4f;
+  --mapa-card-fondo: #241d31;
+  --mapa-card-hijo-fondo: #1f1828;
+  --mapa-badge-fondo: rgba(180, 92, 255, 0.15);
+  --mapa-badge-texto: #c98aff;
+  --mapa-enlace-roto: #d46a8c;
+  --mapa-backlink: #7a8cff;
+  --mapa-controles-fondo: rgba(27, 21, 36, 0.92);
+  --mapa-controles-borde: #3a2d4f;
+  --mapa-linea-conector: #b45cff;
+  --mapa-linea-animacion-duracion: 0.5s;
+}
+
+/* =========================
+   🦅 TEMA SAMJOKO (oscuro)
+========================= */
+[data-theme='samjoko'] {
+  /* Controles nativos (popup de select, checkbox, scrollbar) en modo oscuro */
+  color-scheme: dark;
+
+  /* --- Fondos principales --- */
+  --fondo-principal: #0f0f11; /* negro grafito profundo */
+  --fondo-barra-lateral: #151518; /* negro pluma */
+  --fondo-editor: #121214; /* negro carbón suave */
+  --fondo-panel: #18181b; /* gris oscuro frío */
+  --fondo-hover: #1f1f23; /* sombra suave */
+  --fondo-activo: #26262b; /* gris pluma iluminado */
+  --fondo-destacado: #2e2e33; /* gris oscuro para resaltar */
+
+  /* --- Texto --- */
+  --texto-primario: #e5e3df; /* gris hueso del pico */
+  --texto-secundario: #b9b6b2; /* hueso apagado */
+  --texto-inactivo: #8c8986; /* gris ceniza */
+
+  /* --- Acentos y bordes --- */
+  --color-acento: #d47a2c; /* naranja pata de cuervo, cálido y apagado */
+  --borde-interfaz: #2c2c30; /* borde oscuro */
+  --borde-suave: #3a3a3f; /* borde suave */
+  --borde-fuerte: #1f1f23; /* borde profundo */
+
+  /* --- Tabs y barra superior --- */
+  --tab-activa-fondo: #121214;
+  --tab-activa-borde: #d47a2c;
+  --tab-inactiva-fondo: #1a1a1d;
+  --tab-inactiva-texto: #b9b6b2;
+  --barra-superior-fondo: #1c1c20;
+  --barra-superior-icono-activo: #e5e3df;
+  --barra-superior-icono-inactivo: #8c8986;
+
+  /* --- Sidebar / Explorador --- */
+  --sidebar-texto-secundario: #b9b6b2;
+  --sidebar-item-hover: #1f1f23;
+  --sidebar-item-activo: #26262b;
+  --sidebar-separador: #2c2c30;
+
+  /* --- Scrollbars --- */
+  --color-scrollbar: #3a3a3f;
+  --color-scrollbar-hover: #4a4a50;
+
+  /* --- Estados --- */
+  --estado-error: #c45b55; /* rojo apagado, discreto */
+  --estado-warning: #d49b3a; /* amarillo‑naranja cálido, tenue */
+  --estado-info: #6f7f9c; /* azul grisáceo frío */
+  --estado-exito: #6a9c7a; /* verde musgo apagado */
+
+  /* --- Iconos --- */
+  --color-icono: #dcd9d4; /* gris hueso claro */
+
+  /* --- Grafo 3D --- */
+  --grafo-nodo-color: #d47a2c; /* naranja pata de cuervo */
+  --grafo-nodo-borde: #b85a1a; /* naranja más oscuro */
+  --grafo-texto-color: #ffffff; /* texto blanco */
+  --grafo-texto-contorno: rgba(0, 0, 0, 0.6); /* contorno de texto para legibilidad */
+  --grafo-arista-resaltada: #ffe08a; /* dorado claro (Sprint G5b) */
+
+  /* --- Grafo: paleta de colores por carpeta (MACH-18/E1) --- */
+  --grafo-carpeta-1: #d47a2c; /* naranja cuervo */
+  --grafo-carpeta-2: #4a8ab0; /* azul petróleo */
+  --grafo-carpeta-3: #b05a4a; /* teja */
+  --grafo-carpeta-4: #d4b84a; /* dorado sol */
+  --grafo-carpeta-5: #8a6ab0; /* violeta crepúsculo */
+  --grafo-carpeta-6: #5aa88a; /* jade */
+  --grafo-carpeta-7: #c48a6a; /* melocotón tostado */
+  --grafo-carpeta-8: #6a7ad0; /* índigo */
+
+  /* --- Semillero: colores por tipo --- */
+  --semillero-tipo-nota: #d47a2c; /* naranja pata de cuervo — NOTA */
+  --semillero-tipo-idea: #d49b3a; /* amarillo-naranja — IDEA */
+  --semillero-tipo-tarea: #c45b55; /* rojo apagado — TAREA */
+  --semillero-tipo-proy: #6f7f9c; /* azul grisáceo — PROY */
+  --semillero-tipo-ref: #8c8986; /* gris ceniza — REF */
+  --semillero-tipo-meta: #6a9c7a; /* verde musgo — META */
+  --semillero-tipo-chk: #6a9c7a; /* verde saludable — CHK */
+  --semillero-tipo-tip: #b89a4a; /* ámbar cálido — TIP */
+  --semillero-tipo-guia: #5a7a9c; /* azul sereno — GUIA */
+  --semillero-tipo-doc: #9c7a9c; /* lila suave — DOC */
+  --semillero-tipo-prompt: #9c5a7a; /* rosa apagado — PROMPT */
+  --semillero-tipo-art: #8a9c5a; /* oliva — ART */
+  --semillero-tipo-pend: #c49a3a; /* ámbar — PEND */
+  --semillero-tipo-lab: #4a9c8a; /* turquesa — LAB */
+  --semillero-tipo-sam: #7a4a9c; /* púrpura — SAM */
+  --semillero-tipo-map: #4a8a6a; /* teal — MAP */
+  --semillero-tipo-spec: #6a5a7a; /* grafito púrpura — SPEC */
+  --semillero-tipo-conoc: #5a6a7a; /* azul gris — CONOC */
+  --semillero-tipo-log: #7a6a5a; /* caoba suave — LOG */
+  --semillero-tipo-legal: #5a5a6a; /* gris pizarra — LEGAL */
+  --semillero-tipo-plant: #6a7a5a; /*卡其 — PLANT */
+  --semillero-tipo-frag: #7a5a5a; /* ladrillo — FRAG */
+  --semillero-tipo-indice: #4a6a8a; /* azul acero — INDICE */
+  --semillero-tipo-plan: #8a7a4a; /* mostaza oscura — PLAN */
+  --semillero-tipo-anexo: #6a6a5a; /* gris oliva — ANEXO */
+  --semillero-tipo-cita: #8a5a7a; /* malva púrpura — CITA */
+
+  /* --- Mapas --- */
+  --mapa-fondo-grid: rgba(229, 227, 223, 0.05);
+  --mapa-card-borde: #d47a2c;
+  --mapa-card-hijo-borde: #2c2c30;
+  --mapa-card-fondo: #18181b;
+  --mapa-card-hijo-fondo: #121214;
+  --mapa-badge-fondo: rgba(212, 122, 44, 0.15);
+  --mapa-badge-texto: #e09a4a;
+  --mapa-enlace-roto: #c45b55;
+  --mapa-backlink: #6f7f9c;
+  --mapa-controles-fondo: rgba(15, 15, 17, 0.92);
+  --mapa-controles-borde: #2c2c30;
+  --mapa-linea-conector: #d47a2c;
+  --mapa-linea-animacion-duracion: 0.5s;
+}
