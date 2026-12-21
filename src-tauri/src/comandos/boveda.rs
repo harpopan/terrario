@@ -1,7 +1,13 @@
+use base64::{engine::general_purpose::STANDARD, Engine as _};
 use serde::Serialize;
 use std::fs;
 use std::path::{Component, Path, PathBuf};
 use tauri_plugin_dialog::DialogExt;
+
+/// Límite de tamaño para mostrar archivos de texto (5 MB).
+const TAMANO_MAXIMO_TEXTO: u64 = 5 * 1024 * 1024;
+/// Límite de tamaño para mostrar imágenes (25 MB).
+const TAMANO_MAXIMO_IMAGEN: u64 = 25 * 1024 * 1024;
 
 /// Nodo del árbol de archivos de una bóveda.
 #[derive(Debug, Clone, Serialize)]
@@ -118,6 +124,61 @@ pub fn borrar_elemento(ruta_boveda: String, ruta_relativa: String) -> Result<(),
         fs::remove_file(&ruta)
     };
     resultado.map_err(|error| format!("No se pudo borrar: {error}"))
+}
+
+/// Lee el contenido de un archivo de texto o Markdown de la bóveda.
+#[tauri::command]
+pub fn leer_archivo_de_texto(ruta_boveda: String, ruta_relativa: String) -> Result<String, String> {
+    let extension = extension_de(&ruta_relativa)?;
+    if !matches!(extension.as_str(), "md" | "markdown" | "txt") {
+        return Err("Este archivo no es de texto o Markdown".to_string());
+    }
+    let ruta = resolver_ruta_en_boveda(&ruta_boveda, &ruta_relativa)?;
+    let metadatos = fs::metadata(&ruta).map_err(|_| "El archivo ya no existe".to_string())?;
+    if !metadatos.is_file() {
+        return Err("El elemento indicado no es un archivo".to_string());
+    }
+    if metadatos.len() > TAMANO_MAXIMO_TEXTO {
+        return Err("El archivo es demasiado grande para mostrarlo".to_string());
+    }
+    let bytes = fs::read(&ruta).map_err(|error| format!("No se pudo leer el archivo: {error}"))?;
+    Ok(String::from_utf8_lossy(&bytes).into_owned())
+}
+
+/// Lee una imagen de la bóveda y la devuelve como data URL en base64.
+/// Así el frontend no necesita permisos de acceso al sistema de archivos.
+#[tauri::command]
+pub fn leer_imagen_de_boveda(ruta_boveda: String, ruta_relativa: String) -> Result<String, String> {
+    let extension = extension_de(&ruta_relativa)?;
+    let tipo = match extension.as_str() {
+        "jpg" | "jpeg" => "image/jpeg",
+        "png" => "image/png",
+        "gif" => "image/gif",
+        "webp" => "image/webp",
+        "bmp" => "image/bmp",
+        "svg" => "image/svg+xml",
+        "avif" => "image/avif",
+        _ => return Err("Este archivo no es una imagen compatible".to_string()),
+    };
+    let ruta = resolver_ruta_en_boveda(&ruta_boveda, &ruta_relativa)?;
+    let metadatos = fs::metadata(&ruta).map_err(|_| "El archivo ya no existe".to_string())?;
+    if !metadatos.is_file() {
+        return Err("El elemento indicado no es un archivo".to_string());
+    }
+    if metadatos.len() > TAMANO_MAXIMO_IMAGEN {
+        return Err("La imagen es demasiado grande para mostrarla".to_string());
+    }
+    let bytes = fs::read(&ruta).map_err(|error| format!("No se pudo leer la imagen: {error}"))?;
+    Ok(format!("data:{tipo};base64,{}", STANDARD.encode(bytes)))
+}
+
+/// Devuelve la extensión de una ruta en minúsculas.
+fn extension_de(ruta: &str) -> Result<String, String> {
+    Path::new(ruta)
+        .extension()
+        .and_then(|extension| extension.to_str())
+        .map(|extension| extension.to_lowercase())
+        .ok_or_else(|| "El archivo no tiene extensión".to_string())
 }
 
 fn leer_carpeta(raiz: &Path, carpeta: &Path) -> std::io::Result<Vec<NodoDeArbol>> {

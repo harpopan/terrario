@@ -7,6 +7,7 @@ import {
   leerArbolDeBoveda,
   renombrarElemento,
 } from '../utilidades/comandosDeBoveda'
+import { mensajeDeError } from '../utilidades/mensajesDeError'
 
 interface EstadoBoveda {
   rutaBoveda: string | null
@@ -20,16 +21,6 @@ interface EstadoBoveda {
   crearNotaEnCarpeta: (rutaCarpeta: string | null, nombre: string) => Promise<void>
   renombrarNodo: (rutaRelativa: string, nuevoNombre: string) => Promise<void>
   borrarNodo: (rutaRelativa: string) => Promise<void>
-}
-
-function mensajeDeError(error: unknown): string {
-  if (typeof error === 'string') {
-    return error
-  }
-  if (error instanceof Error) {
-    return error.message
-  }
-  return 'No se pudo completar la operación'
 }
 
 export const usarEstadoBoveda = create<EstadoBoveda>((set, get) => {

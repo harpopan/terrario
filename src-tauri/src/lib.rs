@@ -11,7 +11,9 @@ pub fn run() {
             comandos::boveda::leer_arbol_de_boveda,
             comandos::boveda::crear_nota,
             comandos::boveda::renombrar_elemento,
-            comandos::boveda::borrar_elemento
+            comandos::boveda::borrar_elemento,
+            comandos::boveda::leer_archivo_de_texto,
+            comandos::boveda::leer_imagen_de_boveda
         ])
         .setup(|app| {
             if cfg!(debug_assertions) {

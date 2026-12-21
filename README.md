@@ -31,7 +31,7 @@ _(Se completará en la Fase 4, cuando existan instalables.)_
 
 1. Abre Terrario y elige tu carpeta de campaña o de juego (tu _bóveda_).
 2. Usa la barra lateral para explorar archivos y el filtro para localizarlos.
-3. Arrastra archivos al panel de la derecha para abrirlos en cards o columnas.
+3. Haz clic en un archivo o arrástralo al panel de la derecha para abrirlo en cards o columnas.
 4. Cambia la distribución con los iconos de la esquina superior derecha.
 5. Corrige notas y se guardarán automáticamente.
 

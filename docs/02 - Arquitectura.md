@@ -33,19 +33,25 @@ src/
 │       ├── TarjetaDeContenido.tsx
 │       ├── PestañasDeContenido.tsx
 │       └── visores/
+│           ├── VisorContenido.tsx
 │           ├── VisorMarkdown.tsx
 │           ├── VisorTexto.tsx
 │           ├── VisorImagen.tsx
-│           ├── VisorPdf.tsx
-│           ├── VisorHtml.tsx
-│           └── VisorHojaDeCalculo.tsx
+│           ├── VisorPdf.tsx            # Fase 2
+│           ├── VisorHtml.tsx           # Fase 2
+│           └── VisorHojaDeCalculo.tsx  # Fase 2
 ├── estado/                 # Stores de Zustand
 │   ├── estadoBoveda.ts
 │   ├── estadoVisualizador.ts
 │   ├── estadoTemas.ts
 │   └── estadoSesion.ts
 ├── utilidades/             # Funciones auxiliares (camelCase.ts)
+│   ├── arbolDeArchivos.ts
+│   ├── arrastreDeArchivos.ts
+│   ├── comandosDeBoveda.ts
+│   ├── distribuciones.ts
 │   ├── formatosDeArchivo.ts
+│   ├── mensajesDeError.ts
 │   ├── resolucionDeEnlaces.ts
 │   └── persistencia.ts
 ├── estilos/                # CSS y variables de tema
@@ -65,13 +71,14 @@ src-tauri/
 ## Modelo de estado (nivel alto)
 
 - `estadoBoveda`: ruta de la bóveda abierta, árbol de archivos, filtro activo.
-- `estadoVisualizador`: distribución actual, lista de cards/columnas y sus contenidos, pestañas.
+- `estadoVisualizador`: barra lateral visible, distribución actual, tarjetas con sus pestañas y tarjeta activa.
 - `estadoTemas`: tema activo y temas disponibles.
 - `estadoSesion`: persistencia de bóveda + visualizador para restaurar al abrir.
 
 ## Flujos clave
 
-- **Abrir bóveda**: frontend → comando Rust `abrirDialogoDeCarpeta` → leer árbol de archivos → estado.
+- **Abrir bóveda**: frontend → comando Rust `abrir_dialogo_de_carpeta` → leer árbol de archivos → estado.
+- **Leer contenido**: comandos Rust `leer_archivo_de_texto` (Markdown y `.txt`) y `leer_imagen_de_boveda` (data URL en base64). El frontend elige el visor según la extensión.
 - **Filtro por nombre**: filtrado en el frontend sobre el árbol en memoria (rápido para bóvedas medias).
 - **Abrir contenido**: según la extensión se renderiza con su visor (Markdown, texto, imagen, PDF,
   HTML u hoja de cálculo).

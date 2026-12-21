@@ -41,11 +41,11 @@ Objetivo: un flujo completo y usable para abrir una bóveda y consultar document
   - [x] **Gestión de archivos**: crear nota; renombrar y borrar **siempre con confirmación**
         (comparte bóvedas, así que nada destructivo sin avisar).
 - [ ] **Panel visualizador**:
-  - [ ] Distribución en rejilla (grid) con los **4 layouts**: 3 columnas, 4 cards, 4 columnas, 6 cards.
-  - [ ] Iconos de distribución en la **esquina superior derecha** del visualizador
+  - [x] Distribución en rejilla (grid) con los **4 layouts**: 3 columnas, 4 cards, 4 columnas, 6 cards.
+  - [x] Iconos de distribución en la **esquina superior derecha** del visualizador
         (control segmentado con tooltip y estado activo).
-  - [ ] Abrir contenido en una card/columna: Markdown renderizado, `.txt` plano e imágenes.
-  - [ ] **Arrastrar** un archivo a una card ocupada → aparecen **pestañas** para intercambiar contenidos.
+  - [x] Abrir contenido en una card/columna: Markdown renderizado, `.txt` plano e imágenes.
+  - [x] **Arrastrar** un archivo a una card ocupada → aparecen **pestañas** para intercambiar contenidos.
 - [ ] **Edición puntual de Markdown**: editor simple para corregir sobre la marcha;
       **autoguardado** y atajo `Ctrl/Cmd+S`.
 - [ ] **Restaurar última sesión** al abrir (bóveda, distribución y pestañas).

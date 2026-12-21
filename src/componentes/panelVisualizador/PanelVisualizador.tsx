@@ -1,15 +1,15 @@
 import { usarEstadoBoveda } from '../../estado/estadoBoveda'
-import {
-  contarArchivos,
-  contarCarpetas,
-  obtenerNombreBoveda,
-} from '../../utilidades/arbolDeArchivos'
+import { usarEstadoVisualizador } from '../../estado/estadoVisualizador'
+import { obtenerDistribucion } from '../../utilidades/distribuciones'
+import { BarraDeDistribucion } from './BarraDeDistribucion'
+import { TarjetaDeContenido } from './TarjetaDeContenido'
 
-/** Panel principal. Por ahora muestra el estado de la bóveda abierta. */
+/** Panel principal: rejilla de tarjetas con el contenido abierto de la bóveda. */
 export function PanelVisualizador() {
   const rutaBoveda = usarEstadoBoveda((estado) => estado.rutaBoveda)
-  const arbol = usarEstadoBoveda((estado) => estado.arbol)
   const error = usarEstadoBoveda((estado) => estado.error)
+  const distribucion = usarEstadoVisualizador((estado) => estado.distribucion)
+  const tarjetas = usarEstadoVisualizador((estado) => estado.tarjetas)
 
   if (error) {
     return (
@@ -31,18 +31,24 @@ export function PanelVisualizador() {
     )
   }
 
-  const totalArchivos = contarArchivos(arbol)
-  const totalCarpetas = contarCarpetas(arbol)
+  const configuracion = obtenerDistribucion(distribucion)
 
   return (
-    <section className="panelVisualizador" aria-label="Panel visualizador">
-      <div className="resumenBoveda">
-        <h2 className="tituloResumenBoveda">{obtenerNombreBoveda(rutaBoveda)}</h2>
-        <p className="rutaResumenBoveda">{rutaBoveda}</p>
-        <p className="datosResumenBoveda">
-          {totalArchivos} {totalArchivos === 1 ? 'archivo' : 'archivos'} · {totalCarpetas}{' '}
-          {totalCarpetas === 1 ? 'carpeta' : 'carpetas'}
-        </p>
+    <section
+      className="panelVisualizador panelVisualizadorConRejilla"
+      aria-label="Panel visualizador"
+    >
+      <BarraDeDistribucion />
+      <div
+        className="rejillaVisualizador"
+        style={{
+          gridTemplateColumns: `repeat(${configuracion.columnas}, minmax(0, 1fr))`,
+          gridTemplateRows: `repeat(${configuracion.filas}, minmax(0, 1fr))`,
+        }}
+      >
+        {tarjetas.map((tarjeta) => (
+          <TarjetaDeContenido key={tarjeta.id} tarjeta={tarjeta} />
+        ))}
       </div>
     </section>
   )

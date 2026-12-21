@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { useDraggable } from '@dnd-kit/core'
 import {
   ChevronDown,
   ChevronRight,
@@ -12,9 +13,10 @@ import {
   Trash2,
 } from 'lucide-react'
 import type { NodoDelArbol as DatosNodoDelArbol } from '../../tipos/boveda'
-
-const EXTENSIONES_DE_TEXTO = ['md', 'markdown', 'txt']
-const EXTENSIONES_DE_IMAGEN = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg', 'avif']
+import type { DatosArrastreArchivo } from '../../tipos/visualizador'
+import { usarEstadoVisualizador } from '../../estado/estadoVisualizador'
+import { consumirArrastreDeArchivo } from '../../utilidades/arrastreDeArchivos'
+import { obtenerTipoDeContenido, type TipoDeContenido } from '../../utilidades/formatosDeArchivo'
 
 interface PropiedadesNodoDeArbol {
   nodo: DatosNodoDelArbol
@@ -26,17 +28,11 @@ interface PropiedadesNodoDeArbol {
   onBorrar: (nodo: DatosNodoDelArbol) => void
 }
 
-function obtenerExtension(nombre: string): string {
-  const punto = nombre.lastIndexOf('.')
-  return punto > 0 ? nombre.slice(punto + 1).toLowerCase() : ''
-}
-
-function IconoDeArchivo({ nombre }: { nombre: string }) {
-  const extension = obtenerExtension(nombre)
-  if (EXTENSIONES_DE_TEXTO.includes(extension)) {
+function IconoDeArchivo({ tipo }: { tipo: TipoDeContenido }) {
+  if (tipo === 'markdown' || tipo === 'texto') {
     return <FileText size={15} aria-hidden="true" />
   }
-  if (EXTENSIONES_DE_IMAGEN.includes(extension)) {
+  if (tipo === 'imagen') {
     return <IconoImagen size={15} aria-hidden="true" />
   }
   return <File size={15} aria-hidden="true" />
@@ -88,7 +84,7 @@ function AccionesNodo({
   )
 }
 
-/** Fila del árbol: una carpeta desplegable o un archivo. */
+/** Fila del árbol: una carpeta desplegable o un archivo que se abre y se arrastra. */
 export function NodoDeArbol({
   nodo,
   profundidad,
@@ -98,16 +94,50 @@ export function NodoDeArbol({
   onBorrar,
 }: PropiedadesNodoDeArbol) {
   const [expandidoManualmente, setExpandidoManualmente] = useState(false)
+  const abrirArchivo = usarEstadoVisualizador((estado) => estado.abrirArchivo)
+  const datosArrastre = useMemo<DatosArrastreArchivo>(
+    () => ({
+      tipo: 'archivo',
+      contenido: { ruta: nodo.ruta, nombre: nodo.nombre },
+    }),
+    [nodo.ruta, nodo.nombre],
+  )
+  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
+    id: `archivo:${nodo.ruta}`,
+    data: datosArrastre,
+    disabled: nodo.esCarpeta,
+  })
+
   const expandido = expandidoPorFiltro || expandidoManualmente
   const estiloSangria = { paddingLeft: `${profundidad * 14 + 8}px` }
+
+  const manejarAbrirArchivo = () => {
+    // Tras arrastrar un archivo, el navegador puede disparar un clic sobre la fila.
+    if (consumirArrastreDeArchivo(nodo.ruta)) {
+      return
+    }
+    abrirArchivo(datosArrastre.contenido)
+  }
 
   if (!nodo.esCarpeta) {
     return (
       <li className="nodoArbol">
-        <div className="filaNodoArbol filaArchivo" style={estiloSangria} title={nodo.ruta}>
-          <span className="huecoDesplegable" aria-hidden="true" />
-          <IconoDeArchivo nombre={nodo.nombre} />
-          <span className="nombreNodoArbol">{nodo.nombre}</span>
+        <div
+          ref={setNodeRef}
+          className={`filaNodoArbol filaArchivo${isDragging ? ' filaArchivoArrastrandose' : ''}`}
+          style={estiloSangria}
+          title={nodo.ruta}
+        >
+          <button
+            type="button"
+            className="botonAbrirArchivo"
+            onClick={manejarAbrirArchivo}
+            {...listeners}
+            {...attributes}
+          >
+            <IconoDeArchivo tipo={obtenerTipoDeContenido(nodo.ruta)} />
+            <span className="nombreNodoArbol">{nodo.nombre}</span>
+          </button>
           <AccionesNodo
             nodo={nodo}
             onCrearNota={onCrearNota}

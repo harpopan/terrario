@@ -1,0 +1,50 @@
+import { useDroppable } from '@dnd-kit/core'
+import type { DatosDestinoTarjeta, TarjetaVisualizador } from '../../tipos/visualizador'
+import { usarEstadoVisualizador } from '../../estado/estadoVisualizador'
+import { PestanasDeContenido } from './PestañasDeContenido'
+import { VisorContenido } from './visores/VisorContenido'
+
+interface PropiedadesTarjetaDeContenido {
+  tarjeta: TarjetaVisualizador
+}
+
+/** Tarjeta de la rejilla: pestañas arriba y visor del contenido activo debajo. */
+export function TarjetaDeContenido({ tarjeta }: PropiedadesTarjetaDeContenido) {
+  const tarjetaActivaId = usarEstadoVisualizador((estado) => estado.tarjetaActivaId)
+  const activarTarjeta = usarEstadoVisualizador((estado) => estado.activarTarjeta)
+  const datosDestino: DatosDestinoTarjeta = { tipo: 'tarjeta', idTarjeta: tarjeta.id }
+  const { setNodeRef, isOver } = useDroppable({
+    id: `tarjeta:${tarjeta.id}`,
+    data: datosDestino,
+  })
+
+  const pestanaActiva =
+    tarjeta.pestanas.find((pestana) => pestana.ruta === tarjeta.pestanaActiva) ?? null
+  const clases = [
+    'tarjetaContenido',
+    tarjetaActivaId === tarjeta.id ? 'tarjetaActiva' : '',
+    isOver ? 'tarjetaRecibiendo' : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  return (
+    <section
+      ref={setNodeRef}
+      className={clases}
+      aria-label="Tarjeta de contenido"
+      onPointerDown={() => activarTarjeta(tarjeta.id)}
+    >
+      {tarjeta.pestanas.length > 0 && <PestanasDeContenido tarjeta={tarjeta} />}
+      <div className="cuerpoTarjeta">
+        {pestanaActiva ? (
+          <VisorContenido key={pestanaActiva.ruta} contenido={pestanaActiva} />
+        ) : (
+          <p className="marcadorTarjeta">
+            Arrastra aquí un archivo o haz clic en uno de la barra lateral.
+          </p>
+        )}
+      </div>
+    </section>
+  )
+}

@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import type { NodoDelArbol } from '../../tipos/boveda'
 import { usarEstadoBoveda } from '../../estado/estadoBoveda'
+import { mensajeDeError } from '../../utilidades/mensajesDeError'
 
 /** Acción de gestión de archivos pendiente de confirmar en un diálogo. */
 export type AccionGestionArchivo =
@@ -11,16 +12,6 @@ export type AccionGestionArchivo =
 interface PropiedadesDialogoGestionArchivo {
   accion: AccionGestionArchivo
   onCerrar: () => void
-}
-
-function mensajeDeError(error: unknown): string {
-  if (typeof error === 'string') {
-    return error
-  }
-  if (error instanceof Error) {
-    return error.message
-  }
-  return 'No se pudo completar la operación'
 }
 
 /** Diálogo para crear una nota, renombrar un elemento o confirmar su borrado. */

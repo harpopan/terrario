@@ -33,3 +33,19 @@ export async function renombrarElemento(
 export async function borrarElemento(rutaBoveda: string, rutaRelativa: string): Promise<void> {
   return invoke<void>('borrar_elemento', { rutaBoveda, rutaRelativa })
 }
+
+/** Lee el contenido de un archivo de texto o Markdown de la bóveda. */
+export async function leerArchivoDeTexto(
+  rutaBoveda: string,
+  rutaRelativa: string,
+): Promise<string> {
+  return invoke<string>('leer_archivo_de_texto', { rutaBoveda, rutaRelativa })
+}
+
+/** Lee una imagen de la bóveda y la devuelve como data URL (base64). */
+export async function leerImagenDeBoveda(
+  rutaBoveda: string,
+  rutaRelativa: string,
+): Promise<string> {
+  return invoke<string>('leer_imagen_de_boveda', { rutaBoveda, rutaRelativa })
+}
