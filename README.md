@@ -1,22 +1,35 @@
 # Terrario
 
 **Visualizador de sesión** para juegos de rol y videojuegos. Abre tu _bóveda de conocimiento_ — una
-carpeta con notas en Markdown, texto, imágenes, PDF, HTML y hojas de cálculo — y ten toda la
-documentación visible a la vez, en un entorno con apariencia de Visual Studio Code.
+carpeta con notas en Markdown, texto, imágenes (y más adelante PDF, HTML y hojas de cálculo) — y ten
+toda la documentación visible a la vez, en un entorno con apariencia de Visual Studio Code.
 
-> ⚠️ Proyecto en desarrollo. Esta documentación de usuario se irá completando según avance la app.
+> ⚠️ Proyecto en desarrollo. **Fase 1 (núcleo esencial) completada.** Esta documentación de usuario
+> se irá completando según avance la app.
 
-## Qué hace
+## Qué puedes hacer ahora
 
-- **Abre una bóveda**: selecciona una carpeta y navega por ella desde la barra lateral.
-- **Organiza a tu gusto**: distribuye tus documentos en cards o columnas (3 columnas, 4 cards,
-  4 columnas o 6 cards) y arrastra contenidos para intercambiarlos con pestañas.
-- **Consulta de todo**: guías en PDF, páginas HTML, hojas de cálculo, mapas e imágenes, notas en
-  Markdown y texto.
-- **Corrige sobre la marcha**: ediciones puntuales de tus notas, con autoguardado.
-- **Conecta tu mundo**: los enlaces entre notas (`[[nombre-de-nota]]`) se muestran y navegan.
-- **Retoma donde lo dejaste**: al volver a abrir la app se recuperan la última bóveda, la distribución y las pestañas abiertas.
-- **Elige tu tema**: alterna entre tema oscuro y tema claro.
+- **Abrir una bóveda**: elige una carpeta y navega por su árbol desde la barra lateral. Puedes
+  ocultarla y usar el filtro por nombre.
+- **Gestionar archivos**: crea notas Markdown; renombra y borra siempre con confirmación previa.
+- **Ver contenido**: notas Markdown renderizadas, archivos `.txt` e imágenes
+  (`jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`).
+- **Organizar el visualizador**: elige entre 3 columnas, 4 cards, 4 columnas o 6 cards con los
+  iconos de la esquina superior derecha.
+- **Abrir y combinar**: haz clic en un archivo o arrástralo a una tarjeta. Si sueltas un archivo
+  sobre una tarjeta ocupada, se abre como pestaña. También puedes arrastrar pestañas entre tarjetas.
+- **Corregir notas**: pulsa **Editar** en una nota Markdown. Los cambios se guardan solos (o con
+  `Ctrl/Cmd+S`) y **Vista previa** vuelve al modo lectura.
+- **Retomar la sesión**: al reabrir la app se recuperan la última bóveda, la distribución y las
+  pestañas abiertas. Si un archivo ya no existe, su pestaña se descarta.
+- **Elegir tema**: alterna entre el tema oscuro y el tema claro.
+
+## Próximamente (Fase 2)
+
+- Visores de PDF, HTML y hojas de cálculo (`xlsx`/`csv`).
+- Enlaces wiki `[[nombre-de-nota]]` en modo solo lectura.
+- Ampliación de imágenes (lightbox/zoom).
+- Sistema de temas completo (crear, editar, importar y exportar temas).
 
 ## Sistemas soportados
 
@@ -31,10 +44,13 @@ _(Se completará en la Fase 4, cuando existan instalables.)_
 ## Uso rápido
 
 1. Abre Terrario y elige tu carpeta de campaña o de juego (tu _bóveda_).
-2. Usa la barra lateral para explorar archivos y el filtro para localizarlos.
-3. Haz clic en un archivo o arrástralo al panel de la derecha para abrirlo en cards o columnas.
+2. Explora la barra lateral; usa el filtro para localizar archivos y el botón de la cabecera para
+   ocultarla.
+3. Haz clic en un archivo o arrástralo al panel de la derecha. Suelta archivos o pestañas en otras
+   tarjetas para combinarlos.
 4. Cambia la distribución con los iconos de la esquina superior derecha.
-5. Corrige notas y se guardarán automáticamente.
+5. Pulsa **Editar** en una nota para corregirla; se guarda automáticamente o con `Ctrl/Cmd+S`.
+6. Cierra y vuelve a abrir la app: se restaura tu última sesión.
 
 ## Desarrollo
 
@@ -57,12 +73,17 @@ _(Se completará en la Fase 4, cuando existan instalables.)_
 
 ### Comandos
 
-| Comando               | Descripción                            |
-| --------------------- | -------------------------------------- |
-| `npm install`         | Instala las dependencias del frontend  |
-| `npm run tauri dev`   | Ejecuta la app en modo desarrollo      |
-| `npm run tauri build` | Compila el instalable/ejecutable       |
-| `npm run lint`        | Comprueba el estilo de código (ESLint) |
-| `npm run format`      | Formatea el código (Prettier)          |
+| Comando                | Descripción                            |
+| ---------------------- | -------------------------------------- |
+| `npm install`          | Instala las dependencias del frontend  |
+| `npm run tauri dev`    | Ejecuta la app en modo desarrollo      |
+| `npm run tauri build`  | Compila el instalable/ejecutable       |
+| `npm run build`        | Comprueba tipos y compila el frontend  |
+| `npm run lint`         | Comprueba el estilo de código (ESLint) |
+| `npm run format`       | Formatea el código (Prettier)          |
+| `npm run format:check` | Verifica el formato sin modificar nada |
 
-Consulta `docs/` para la documentación del proyecto y `AGENTS.md` para las convenciones.
+Para el backend Rust: `cargo check` dentro de `src-tauri/`.
+
+Consulta `docs/INDICE - Documentación.md` para toda la documentación del proyecto y `AGENTS.md` para
+las convenciones.

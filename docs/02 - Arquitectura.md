@@ -1,108 +1,181 @@
 # Arquitectura y convenciones técnicas
 
-> Arquitectura de Terrario. El framework de UI (React + TypeScript) ya está confirmado; el resto
-> de decisiones técnicas se listan en `docs/01 - Decisiones.md`. Mantén este documento sincronizado
-> con la realidad del código.
+> Arquitectura real de Terrario al terminar la Fase 1. Las decisiones están en
+> `docs/01 - Decisiones.md` y el detalle de tipos, estado y comandos en
+> `docs/03 - Modelo de datos.md`. Mantén este documento sincronizado con el código.
 
 ## Visión general
 
 Terrario es un **visualizador de sesión** construido con **Tauri 2**:
 
-- **Frontend** (TypeScript + React): toda la interfaz — barra lateral, visualizador, pestañas,
-  editor puntual, temas y los distintos visores de contenido.
-- **Backend** (Rust mínimo): operaciones de sistema de archivos (leer/escribir/renombrar/borrar)
-  y diálogos de carpeta.
+- **Frontend** (TypeScript + React): toda la interfaz — cabecera, barra lateral, panel
+  visualizador con tarjetas y pestañas, visores de contenido, editor puntual y temas.
+- **Backend** (Rust mínimo): operaciones de sistema de archivos (leer árbol, crear, renombrar,
+  borrar, leer y escribir notas, leer imágenes) y diálogos de carpeta.
 
 El frontend se comunica con el backend mediante los **comandos y plugins de Tauri** (no HTTP local).
 Terrario **comparte carpetas** con una app externa tipo Obsidian, por lo que las operaciones de
-escritura son puntuales y las destructivas siempre piden confirmación.
+escritura son puntuales y las destructivas siempre piden confirmación. No se usa el plugin `fs`:
+solo el plugin `dialog` y comandos Rust propios.
 
-## Estructura de carpetas prevista
+## Estructura de carpetas
 
 ```
-src/
-├── componentes/            # Componentes React (PascalCase.tsx)
-│   ├── barraLateral/
-│   │   ├── BarraLateral.tsx
-│   │   ├── CampoFiltro.tsx
-│   │   ├── ArbolDeArchivos.tsx
-│   │   └── NodoDeArbol.tsx
-│   └── panelVisualizador/
-│       ├── PanelVisualizador.tsx
-│       ├── BarraDeDistribucion.tsx
-│       ├── TarjetaDeContenido.tsx
-│       ├── PestañasDeContenido.tsx
-│       └── visores/
-│           ├── VisorContenido.tsx
-│           ├── VisorMarkdown.tsx
-│           ├── VisorTexto.tsx
-│           ├── VisorImagen.tsx
-│           ├── VisorPdf.tsx            # Fase 2
-│           ├── VisorHtml.tsx           # Fase 2
-│           └── VisorHojaDeCalculo.tsx  # Fase 2
-├── estado/                 # Stores de Zustand
-│   ├── estadoBoveda.ts
-│   ├── estadoVisualizador.ts
-│   ├── estadoTemas.ts
-│   └── estadoSesion.ts
-├── utilidades/             # Funciones auxiliares (camelCase.ts)
-│   ├── arbolDeArchivos.ts
-│   ├── arrastreDeArchivos.ts
-│   ├── comandosDeBoveda.ts
-│   ├── distribuciones.ts
-│   ├── formatosDeArchivo.ts
-│   ├── mensajesDeError.ts
-│   ├── resolucionDeEnlaces.ts
-│   └── persistencia.ts
-├── estilos/                # CSS y variables de tema
-│   ├── variablesTema.css
-│   └── ...
-├── tipos/                  # Tipos e interfaces
-│   ├── boveda.ts
-│   ├── sesion.ts
-│   ├── tema.ts
-│   └── visualizador.ts
-└── App.tsx
-src-tauri/
-├── src/                    # Código Rust (mínimo)
-│   ├── main.rs
-│   ├── lib.rs
-│   └── comandos/           # comandos expuestos al frontend
-├── icons/                  # Iconos de la app
-└── tauri.conf.json
+Terrario/
+├── AGENTS.md
+├── README.md
+├── assets/                        # Recursos originales (logo oficial)
+├── docs/
+│   ├── INDICE - Documentación.md
+│   ├── ROADMAP.md
+│   ├── 01 - Decisiones.md
+│   ├── 02 - Arquitectura.md
+│   └── 03 - Modelo de datos.md
+├── src/
+│   ├── main.tsx                   # Inicio: tema, restauración de sesión y render
+│   ├── App.tsx                    # Cabecera, barra lateral, visualizador y DndContext
+│   ├── componentes/
+│   │   ├── boveda/
+│   │   │   └── BotonAbrirBoveda.tsx
+│   │   ├── barraLateral/
+│   │   │   ├── BarraLateral.tsx
+│   │   │   ├── BotonBarraLateral.tsx
+│   │   │   ├── CampoFiltro.tsx
+│   │   │   ├── ArbolDeArchivos.tsx
+│   │   │   ├── NodoDeArbol.tsx
+│   │   │   └── DialogoGestionArchivo.tsx
+│   │   ├── panelVisualizador/
+│   │   │   ├── PanelVisualizador.tsx
+│   │   │   ├── BarraDeDistribucion.tsx
+│   │   │   ├── TarjetaDeContenido.tsx
+│   │   │   ├── PestañasDeContenido.tsx
+│   │   │   └── visores/
+│   │   │       ├── VisorContenido.tsx
+│   │   │       ├── VisorMarkdown.tsx
+│   │   │       ├── VisorTexto.tsx
+│   │   │       └── VisorImagen.tsx
+│   │   └── tema/
+│   │       └── BotonTema.tsx
+│   ├── estado/
+│   │   ├── estadoBoveda.ts
+│   │   ├── estadoVisualizador.ts
+│   │   ├── estadoTemas.ts
+│   │   └── estadoSesion.ts
+│   ├── estilos/
+│   │   ├── variablesTema.css
+│   │   └── estilosGlobales.css
+│   ├── tipos/
+│   │   ├── boveda.ts
+│   │   ├── sesion.ts
+│   │   ├── tema.ts
+│   │   └── visualizador.ts
+│   └── utilidades/
+│       ├── arbolDeArchivos.ts
+│       ├── arrastreDeArchivos.ts
+│       ├── comandosDeBoveda.ts
+│       ├── distribuciones.ts
+│       ├── formatosDeArchivo.ts
+│       ├── mensajesDeError.ts
+│       └── persistencia.ts
+└── src-tauri/
+    ├── src/
+    │   ├── main.rs
+    │   ├── lib.rs                 # Plugins y registro de comandos
+    │   └── comandos/
+    │       ├── mod.rs
+    │       └── boveda.rs          # Comandos de archivos y validaciones
+    ├── capabilities/default.json  # Permisos: core:default y dialog:default
+    ├── Cargo.toml                 # Rust 1.94+, base64, tauri-plugin-dialog
+    ├── tauri.conf.json
+    └── icons/
 ```
 
-## Modelo de estado (nivel alto)
+Los archivos previstos para la Fase 2 (visores de PDF, HTML y hojas de cálculo,
+`resolucionDeEnlaces.ts`) se crearán cuando se implementen esas tareas.
 
-- `estadoBoveda`: ruta de la bóveda abierta, árbol de archivos, filtro activo.
-- `estadoVisualizador`: barra lateral visible, distribución actual, tarjetas con sus pestañas y tarjeta activa.
-- `estadoTemas`: tema activo y temas disponibles.
-- `estadoSesion`: lee, valida y guarda la sesión (bóveda, distribución, tarjetas y pestaña activa) en `localStorage` para restaurarla al abrir.
+## Modelo de estado (resumen)
+
+- `estadoBoveda`: ruta de la bóveda abierta, árbol de archivos, filtro, carga y error.
+- `estadoVisualizador`: barra lateral visible, distribución, tarjetas con sus pestañas y tarjeta
+  activa.
+- `estadoTemas`: tema activo y temas disponibles; persiste en `localStorage`.
+- `estadoSesion`: restaura y guarda bóveda, distribución, tarjetas y pestaña activa en
+  `localStorage`.
+
+Detalle completo de tipos, acciones y persistencia en `docs/03 - Modelo de datos.md`.
+
+## Comandos de Tauri
+
+- **Bóveda y archivos**: `abrir_dialogo_de_carpeta`, `leer_arbol_de_boveda`, `crear_nota`,
+  `renombrar_elemento`, `borrar_elemento`.
+- **Contenido**: `leer_archivo_de_texto`, `escribir_archivo_de_texto`, `leer_imagen_de_boveda`.
+
+Los parámetros y validaciones de cada comando están en `docs/03 - Modelo de datos.md`.
 
 ## Flujos clave
 
-- **Abrir bóveda**: frontend → comando Rust `abrir_dialogo_de_carpeta` → leer árbol de archivos → estado. Al abrir una bóveda nueva se vacían las tarjetas.
-- **Leer contenido**: comandos Rust `leer_archivo_de_texto` (Markdown y `.txt`) y `leer_imagen_de_boveda` (data URL en base64). El frontend elige el visor según la extensión.
-- **Editar Markdown**: `VisorMarkdown` carga la nota, muestra la vista renderizada y permite pasar a un editor CodeMirror 6. Los cambios se guardan con retardo de 800 ms, con `Ctrl/Cmd+S`, con el botón «Guardar ahora» y al desmontar la vista, mediante `escribir_archivo_de_texto`.
-- **Filtro por nombre**: filtrado en el frontend sobre el árbol en memoria (rápido para bóvedas medias).
-- **Abrir contenido**: según la extensión se renderiza con su visor (Markdown, texto, imagen, PDF,
-  HTML u hoja de cálculo).
-- **Enlaces wiki**: se renderizan y permiten navegar, pero no se editan (solo lectura).
-- **Arrastrar a card ocupada**: el destino crea/abre una **pestaña** sin perder el contenido previo.
-- **Guardar Markdown**: autoguardado (800 ms de retardo) + `Ctrl/Cmd+S` → comando Rust `escribir_archivo_de_texto`.
-- **Renombrar/borrar**: siempre con confirmación explícita antes de ejecutar.
-- **Restaurar sesión**: al arrancar, `main.tsx` llama a `restaurarUltimaSesion()`: lee `terrario:sesion` de `localStorage`, valida el formato, vuelve a leer el árbol de la bóveda, descarta pestañas de archivos inexistentes y reconstruye bóveda + visualizador. Después, `iniciarPersistenciaDeSesion()` escucha ambos stores y guarda cada cambio. Si la bóveda falla, se muestra el error y la sesión guardada se conserva.
+- **Abrir bóveda**: `BotonAbrirBoveda` → `estadoBoveda.abrirBoveda()` → comando
+  `abrir_dialogo_de_carpeta` → `leer_arbol_de_boveda` → estado. Al abrir una bóveda se vacían las
+  tarjetas del visualizador.
+- **Barra lateral**: árbol expandible con `ArbolDeArchivos` y `NodoDeArbol`; filtro en el frontend
+  sobre el árbol en memoria (`filtrarArbol`, sin distinguir mayúsculas ni acentos); botón
+  `BotonBarraLateral` para mostrarla u ocultarla.
+- **Gestión de archivos**: `DialogoGestionArchivo` pide el nombre o confirma el borrado antes de
+  ejecutar `crear_nota`, `renombrar_elemento` o `borrar_elemento`. Después se vuelve a leer el árbol.
+- **Leer contenido**: `VisorContenido` elige el visor según la extensión (`formatosDeArchivo.ts`):
+  `VisorMarkdown`, `VisorTexto` o `VisorImagen`. Los tres usan los comandos Rust de lectura.
+- **Editar Markdown**: `VisorMarkdown` carga la nota con `leer_archivo_de_texto`, muestra la vista
+  renderizada por defecto y permite pasar a un editor CodeMirror 6. Los cambios se guardan con
+  retardo de 800 ms, con `Ctrl/Cmd+S`, con el botón «Guardar ahora» y al desmontar la vista,
+  mediante `escribir_archivo_de_texto`.
+- **Distribución**: `BarraDeDistribucion` cambia entre 3 columnas (3×1), 4 cards (2×2), 4 columnas
+  (4×1) y 6 cards (3×2). Al reducir la distribución, las pestañas de las tarjetas sobrantes pasan a
+  la última tarjeta.
+- **Abrir contenido y pestañas**: hacer clic en un archivo del árbol lo abre en la primera tarjeta
+  vacía o en la tarjeta activa. Arrastrar con dnd-kit desde el árbol (`DndContext` en `App.tsx`) lo
+  suelta como pestaña en la tarjeta de destino; arrastrar una pestaña la mueve a otra tarjeta.
+  Cada pestaña se activa con clic y se cierra con la ×.
+- **Restaurar sesión**: al arrancar, `main.tsx` llama a `restaurarUltimaSesion()`: lee
+  `terrario:sesion` de `localStorage`, valida el formato, vuelve a leer el árbol de la bóveda,
+  descarta pestañas de archivos inexistentes y reconstruye bóveda y visualizador. Después,
+  `iniciarPersistenciaDeSesion()` escucha ambos stores y guarda cada cambio. Si la bóveda falla, se
+  muestra el error y la sesión guardada se conserva.
+- **Temas**: `BotonTema` alterna oscuro/claro; `estadoTemas` aplica `data-tema` en `<html>` y guarda
+  la elección en `terrario:tema`.
 
-## Visores de contenido (dependencias)
+Pendiente en Fase 2: renderizado de PDF, HTML y hojas de cálculo; enlaces wiki `[[...]]`; lightbox
+de imágenes; temas personalizados.
 
-| Contenido        | Librería                        | Notas                                        |
-| ---------------- | ------------------------------- | -------------------------------------------- |
-| Markdown         | `react-markdown` + `remark-gfm` | Tablas, checkboxes, callouts (plugin propio) |
-| Texto plano      | nativo                          | —                                            |
-| Imágenes         | nativo + lightbox               | Zoom en Fase 2                               |
-| PDF              | `react-pdf` (PDF.js)            | Páginas, zoom, búsqueda, miniaturas          |
-| HTML             | iframe/sandbox                  | —                                            |
-| Hojas de cálculo | por decidir                     | Ordenar y filtrar tablas                     |
+## Visores de contenido
+
+| Contenido        | Librería                                       | Estado       | Notas                                                                                                |
+| ---------------- | ---------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------- |
+| Markdown         | `react-markdown` + `remark-gfm` + CodeMirror 6 | Implementado | Render con tablas y checkboxes GFM; edición puntual con autoguardado. Callouts y wikilinks en Fase 2 |
+| Texto plano      | nativo                                         | Implementado | Se muestra en un `<pre>` con scroll                                                                  |
+| Imágenes         | nativo (data URL desde Rust)                   | Implementado | `jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`; lightbox/zoom en Fase 2                      |
+| PDF              | `react-pdf` (PDF.js)                           | Fase 2       | Páginas, zoom, búsqueda y miniaturas                                                                 |
+| HTML             | iframe/sandbox                                 | Fase 2       | Páginas guardadas                                                                                    |
+| Hojas de cálculo | por decidir                                    | Fase 2       | Ordenar y filtrar tablas                                                                             |
+
+## Estilos y temas
+
+- `variablesTema.css`: tokens en castellano (`--color-fondo-principal`, `--color-acento`,
+  `--espaciado-base`…) para el tema oscuro (por defecto) y el claro, aplicados con `data-tema`.
+- `estilosGlobales.css`: estilos de componentes y visores con clases descriptivas en castellano.
+  No se usan CSS Modules ni librerías de estilos.
+
+## Comprobaciones
+
+No hay pruebas automatizadas. Antes de cerrar un bloque de código se ejecuta:
+
+| Comprobación        | Comando                         |
+| ------------------- | ------------------------------- |
+| Tipos y compilación | `npm run build`                 |
+| Estilo de código    | `npm run lint`                  |
+| Formato             | `npm run format:check`          |
+| Backend Rust        | `cargo check` (en `src-tauri/`) |
+
+La comprobación visual se hace ejecutando `npm run tauri dev`.
 
 ## Convenciones (resumen)
 

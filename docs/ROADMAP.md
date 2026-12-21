@@ -12,6 +12,8 @@ hasta cerrar la N.
 
 ## Fase 0 — Fundamentos (preparación del proyecto)
 
+**Estado:** completada.
+
 Objetivo: dejar el proyecto montado y listo para desarrollar.
 
 - [x] Inicializar repositorio Git (`.gitignore` para Node y Rust).
@@ -29,18 +31,20 @@ Objetivo: dejar el proyecto montado y listo para desarrollar.
 
 ## Fase 1 — Núcleo esencial (visualizador)
 
+**Estado:** completada.
+
 Objetivo: un flujo completo y usable para abrir una bóveda y consultar documentos a la vez.
 
 - [x] **Sistema de temas base**: tokens/variables CSS en castellano, tema oscuro y claro,
       infraestructura para ampliar a sistema de temas completo (Fase 2).
 - [x] **Abrir bóveda**: diálogo de selección de carpeta (plugin `dialog` + comandos Rust propios).
-- [ ] **Barra lateral**:
+- [x] **Barra lateral**:
   - [x] Árbol de carpetas expandible (respeta subcarpetas).
   - [x] Campo de **filtro por nombre** (filtra el árbol en vivo).
   - [x] Botón para **mostrar/ocultar** la barra lateral.
   - [x] **Gestión de archivos**: crear nota; renombrar y borrar **siempre con confirmación**
         (comparte bóvedas, así que nada destructivo sin avisar).
-- [ ] **Panel visualizador**:
+- [x] **Panel visualizador**:
   - [x] Distribución en rejilla (grid) con los **4 layouts**: 3 columnas, 4 cards, 4 columnas, 6 cards.
   - [x] Iconos de distribución en la **esquina superior derecha** del visualizador
         (control segmentado con tooltip y estado activo).
@@ -56,6 +60,8 @@ abiertas a la vez en el visualizador, corregirlas puntualmente y retomar su trab
 ---
 
 ## Fase 2 — Más formatos y pulido
+
+**Estado:** pendiente (siguiente fase).
 
 Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 
@@ -75,6 +81,8 @@ renderizan y navegan, y la apariencia es personalizable.
 
 ## Fase 3 — Extras
 
+**Estado:** pendiente.
+
 Objetivo: funcionalidades opcionales, en orden de prioridad acordado.
 
 1. [ ] **Tiradas de dados** (primer extra; rápido y de uso constante).
@@ -86,6 +94,8 @@ Objetivo: funcionalidades opcionales, en orden de prioridad acordado.
 ---
 
 ## Fase 4 — Empaquetado y distribución
+
+**Estado:** en curso (icono definitivo hecho; resto pendiente).
 
 Objetivo: entregar la app a usuarios en los tres sistemas.
 

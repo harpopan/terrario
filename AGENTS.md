@@ -22,14 +22,18 @@ PDF, HTML y hojas de cálculo) y tener todo el contenido abierto a la vez en un 
 2. Para decisiones de producto o diseño ya tomadas, mira `docs/01 - Decisiones.md`.
 3. Para saber en qué fase estamos y qué toca ahora, mira `docs/ROADMAP.md`.
 4. Para entender la arquitectura y las convenciones técnicas, mira `docs/02 - Arquitectura.md`.
+5. Para tipos, stores, comandos de Tauri y persistencia, mira `docs/03 - Modelo de datos.md`.
 
 ## Tecnología
 
 - **Tauri 2** (backend mínimo en Rust) + frontend en **TypeScript**.
-- Framework de UI: **React + TypeScript + Vite** (confirmado).
-- Estado: **Zustand**. Editor markdown: **CodeMirror 6**. Renderizado: **react-markdown + remark-gfm**.
-- Visores: **PDF.js** (PDF), HTML embebido, visor de hojas de cálculo (por decidir).
-- Ver detalle de dependencias y alternativas en `docs/02 - Arquitectura.md`.
+- Framework de UI: **React + TypeScript + Vite**.
+- Estado: **Zustand**. Editor Markdown: **CodeMirror 6** (`@uiw/react-codemirror`). Renderizado
+  Markdown: **react-markdown + remark-gfm**. Arrastre: **dnd-kit**. Iconos: **Lucide React**.
+- Visores implementados (Fase 1): Markdown, texto plano e imágenes. Pendientes (Fase 2): PDF
+  (`react-pdf`), HTML y hojas de cálculo (por decidir).
+- Ver detalle de dependencias, estructura y flujos en `docs/02 - Arquitectura.md` y
+  `docs/03 - Modelo de datos.md`.
 
 ## Convenciones de código (OBLIGATORIAS)
 
@@ -58,22 +62,27 @@ Terrario/
 ├── docs/                         # Documentación del proyecto
 │   ├── INDICE - Documentación.md # Índice de toda la documentación (buscar aquí primero)
 │   ├── ROADMAP.md                # Hoja de ruta por fases
-│   ├── 01 - Decisiones.md        # Decisiones de producto tomadas
-│   └── 02 - Arquitectura.md      # Arquitectura y convenciones técnicas
+│   ├── 01 - Decisiones.md        # Decisiones de producto y técnicas
+│   ├── 02 - Arquitectura.md      # Arquitectura y convenciones técnicas
+│   └── 03 - Modelo de datos.md   # Tipos, estado, comandos y persistencia
 ├── src/                          # Frontend (TypeScript + React)
 ├── src-tauri/                    # Backend Tauri (Rust mínimo) + iconos
 └── package.json
 ```
 
-## Comandos (una vez montado el proyecto)
+## Comandos
 
-| Comando               | Descripción                           |
-| --------------------- | ------------------------------------- |
-| `npm install`         | Instala las dependencias del frontend |
-| `npm run tauri dev`   | Ejecuta la app en modo desarrollo     |
-| `npm run tauri build` | Compila el instalable/ejecutable      |
-| `npm run lint`        | Comprueba el estilo de código         |
-| `npm run format`      | Formatea el código                    |
+| Comando                | Descripción                            |
+| ---------------------- | -------------------------------------- |
+| `npm install`          | Instala las dependencias del frontend  |
+| `npm run tauri dev`    | Ejecuta la app en modo desarrollo      |
+| `npm run tauri build`  | Compila el instalable/ejecutable       |
+| `npm run build`        | Comprueba tipos y compila el frontend  |
+| `npm run lint`         | Comprueba el estilo de código          |
+| `npm run format`       | Formatea el código                     |
+| `npm run format:check` | Verifica el formato sin modificar nada |
+
+Backend Rust: `cargo check` dentro de `src-tauri/`.
 
 ## Flujo de trabajo
 
