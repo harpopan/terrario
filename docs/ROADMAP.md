@@ -31,7 +31,7 @@ Objetivo: dejar el proyecto montado y listo para desarrollar.
 
 Objetivo: un flujo completo y usable para abrir una bóveda y consultar documentos a la vez.
 
-- [ ] **Sistema de temas base**: tokens/variables CSS en castellano, tema oscuro y claro,
+- [x] **Sistema de temas base**: tokens/variables CSS en castellano, tema oscuro y claro,
       infraestructura para ampliar a sistema de temas completo (Fase 2).
 - [ ] **Abrir bóveda**: diálogo de selección de carpeta (plugins Tauri `dialog` + `fs`).
 - [ ] **Barra lateral**:

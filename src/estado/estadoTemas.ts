@@ -1,0 +1,71 @@
+import { create } from 'zustand'
+import type { DefinicionTema, NombreTema } from '../tipos/tema'
+
+/** Temas base disponibles en la Fase 1. */
+export const TEMAS_DISPONIBLES: DefinicionTema[] = [
+  { id: 'oscuro', nombre: 'Oscuro' },
+  { id: 'claro', nombre: 'Claro' },
+]
+
+const CLAVE_TEMA_GUARDADO = 'terrario:tema'
+const TEMA_POR_DEFECTO: NombreTema = 'oscuro'
+
+function esTemaDisponible(valor: unknown): valor is NombreTema {
+  return TEMAS_DISPONIBLES.some((tema) => tema.id === valor)
+}
+
+function leerTemaGuardado(): NombreTema {
+  try {
+    const valorGuardado = window.localStorage.getItem(CLAVE_TEMA_GUARDADO)
+    if (esTemaDisponible(valorGuardado)) {
+      return valorGuardado
+    }
+  } catch {
+    // Si el almacenamiento local no está disponible, se usa el tema por defecto.
+  }
+  return TEMA_POR_DEFECTO
+}
+
+function guardarTema(tema: NombreTema): void {
+  try {
+    window.localStorage.setItem(CLAVE_TEMA_GUARDADO, tema)
+  } catch {
+    // Sin almacenamiento local el tema no se recuerda entre sesiones.
+  }
+}
+
+/** Aplica el tema al documento mediante el atributo `data-tema` de `<html>`. */
+export function aplicarTemaAlDocumento(tema: NombreTema): void {
+  document.documentElement.dataset.tema = tema
+}
+
+interface EstadoTemas {
+  temaActivo: NombreTema
+  temasDisponibles: DefinicionTema[]
+  cambiarTema: (tema: NombreTema) => void
+  alternarTema: () => void
+}
+
+export const usarEstadoTemas = create<EstadoTemas>((set, get) => ({
+  temaActivo: TEMA_POR_DEFECTO,
+  temasDisponibles: TEMAS_DISPONIBLES,
+  cambiarTema: (tema) => {
+    if (!esTemaDisponible(tema)) {
+      return
+    }
+    aplicarTemaAlDocumento(tema)
+    guardarTema(tema)
+    set({ temaActivo: tema })
+  },
+  alternarTema: () => {
+    const temaSiguiente: NombreTema = get().temaActivo === 'oscuro' ? 'claro' : 'oscuro'
+    get().cambiarTema(temaSiguiente)
+  },
+}))
+
+/** Lee el tema guardado y lo aplica antes de renderizar la aplicación. */
+export function inicializarTema(): void {
+  const temaGuardado = leerTemaGuardado()
+  aplicarTemaAlDocumento(temaGuardado)
+  usarEstadoTemas.setState({ temaActivo: temaGuardado })
+}

@@ -19,6 +19,54 @@ body {
 }
 
 .aplicacion {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   height: 100%;
+}
+
+.cabeceraAplicacion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--espaciado-base) / 2) var(--espaciado-base);
+  background-color: var(--color-fondo-secundario);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tituloAplicacion {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-texto-secundario);
+}
+
+.contenidoAplicacion {
+  flex: 1;
+  min-height: 0;
+}
+
+.botonTema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--color-texto-principal);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.botonTema:hover {
+  background-color: var(--color-fondo-elevado);
+  border-color: var(--color-borde);
+}
+
+.botonTema:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
 }

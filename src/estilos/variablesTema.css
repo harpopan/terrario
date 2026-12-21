@@ -1,5 +1,12 @@
-/* Variables de tema base (tema oscuro). Se ampliará en la Fase 1 y 2. */
-:root {
+/*
+ * Variables de tema de Terrario.
+ * Cada tema se aplica con el atributo `data-tema` en <html>.
+ * El tema oscuro es el valor por defecto.
+ */
+:root,
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+
   --color-fondo-principal: #1e1e1e;
   --color-fondo-secundario: #252526;
   --color-fondo-elevado: #333333;
@@ -7,6 +14,22 @@
   --color-texto-secundario: #9d9d9d;
   --color-borde: #3c3c3c;
   --color-acento: #4e9a6b;
+
+  --espaciado-base: 8px;
+  --tipografia-base: 'Segoe UI', system-ui, sans-serif;
+  --tamano-texto-base: 14px;
+}
+
+:root[data-tema='claro'] {
+  color-scheme: light;
+
+  --color-fondo-principal: #ffffff;
+  --color-fondo-secundario: #f3f3f3;
+  --color-fondo-elevado: #e5e5e5;
+  --color-texto-principal: #2e2e2e;
+  --color-texto-secundario: #6b6b6b;
+  --color-borde: #d4d4d4;
+  --color-acento: #2f7d4f;
 
   --espaciado-base: 8px;
   --tipografia-base: 'Segoe UI', system-ui, sans-serif;
