@@ -1,7 +1,7 @@
 # Formatos y visores
 
-> Detalle de los visores de contenido de Terrario. Refleja el estado real del código al terminar
-> el primer bloque de la Fase 2. Mantenlo sincronizado con el código.
+> Detalle de los visores de contenido de Terrario. Refleja el estado real del código al cerrar el
+> primer bloque de la Fase 2 (lightbox de imágenes). Mantenlo sincronizado con el código.
 
 ## Selección del visor
 
@@ -48,6 +48,16 @@ formato todavía no se puede mostrar.
   guardado de lo pendiente al cerrar la pestaña o cambiar de contenido, mediante
   `escribir_archivo_de_texto` (solo notas `.md`/`.markdown` existentes dentro de la bóveda).
 - Pendiente en Fase 2: callouts y enlaces wiki `[[...]]` en modo solo lectura.
+
+## Estado de la Fase 2
+
+- [x] Lightbox/zoom de imágenes.
+- [ ] Visor de PDF.
+- [ ] Visor de HTML.
+- [ ] Visor de hojas de cálculo.
+- [ ] Enlaces wiki de solo lectura (detalle en `docs/05 - Enlaces wiki.md`, por crear).
+- [ ] Sistema de temas completo (detalle en `docs/04 - Sistema de temas.md`, por crear).
+- [ ] Atajos de teclado y accesibilidad básica.
 
 ## Pendiente en Fase 2
 

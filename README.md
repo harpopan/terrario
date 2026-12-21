@@ -7,6 +7,19 @@ toda la documentación visible a la vez, en un entorno con apariencia de Visual 
 > ⚠️ Proyecto en desarrollo. **Fase 1 (núcleo esencial) completada; Fase 2 en curso.** Esta
 > documentación de usuario se irá completando según avance la app.
 
+## Estado del proyecto
+
+- **Fase 0 — Fundamentos:** completada.
+- **Fase 1 — Núcleo esencial:** completada (abrir bóveda, barra lateral, visualizador con 4
+  distribuciones, edición de Markdown con autoguardado y restauración de sesión).
+- **Fase 2 — Más formatos y pulido:** en curso. Hecho el lightbox de imágenes; siguiente, el visor
+  de PDF.
+- **Fase 3 — Extras:** pendiente (tiradas de dados, mapas con pines y línea temporal opcional).
+- **Fase 4 — Empaquetado y distribución:** en curso (icono definitivo hecho; instalables y firma
+  pendientes).
+
+Consulta `docs/ROADMAP.md` para el detalle de tareas y criterios de salida.
+
 ## Qué puedes hacer ahora
 
 - **Abrir una bóveda**: elige una carpeta y navega por su árbol desde la barra lateral. Puedes

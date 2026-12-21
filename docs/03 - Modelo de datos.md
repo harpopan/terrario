@@ -1,8 +1,9 @@
 # Modelo de datos, estado y persistencia
 
 > Documenta los tipos del dominio, los stores de Zustand, los comandos del backend y lo que se
-> guarda en el almacenamiento local. Refleja el estado real del código al terminar la Fase 1.
-> Mantenlo sincronizado con el código.
+> guarda en el almacenamiento local. Refleja el estado real del código al cerrar la Fase 1 y
+> mientras avanza la Fase 2 (el lightbox de imágenes no cambia el modelo de datos). Mantenlo
+> sincronizado con el código.
 
 ## Tipos del dominio (`src/tipos/`)
 
@@ -121,5 +122,7 @@ ocultas (las que empiezan por `.`) y no sigue enlaces simbólicos.
 
 - Renombrar o borrar un archivo abierto no actualiza las rutas de las pestañas; al restaurar la
   sesión, las pestañas de archivos inexistentes se descartan.
+- El visor de imágenes mantiene la imagen completa en memoria como data URL (límite de 25 MB); el
+  lightbox reutiliza esa misma data URL.
 - No hay pruebas automatizadas; las comprobaciones son `npm run build`, `npm run lint`,
   `npm run format:check` y `cargo check`.

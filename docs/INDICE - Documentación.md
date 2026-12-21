@@ -17,13 +17,13 @@
 
 | Archivo                           | Qué contiene                                                                   | Estado                          |
 | --------------------------------- | ------------------------------------------------------------------------------ | ------------------------------- |
-| `docs/03 - Modelo de datos.md`    | Tipos del dominio, stores de Zustand, comandos de Tauri y persistencia local   | Actualizado (Fase 1 completada) |
+| `docs/03 - Modelo de datos.md`    | Tipos del dominio, stores de Zustand, comandos de Tauri y persistencia local   | Actualizado (Fase 1 y lightbox) |
 | `docs/04 - Sistema de temas.md`   | Cómo funciona el sistema de temas completo (crear, editar, importar, exportar) | Pendiente (Fase 2)              |
 | `docs/05 - Enlaces wiki.md`       | Render y navegación de enlaces `[[...]]` en modo solo lectura                  | Pendiente (Fase 2)              |
 | `docs/06 - Formatos y visores.md` | Visores de contenido: texto, Markdown, imágenes con lightbox y pendientes      | En curso (lightbox hecho)       |
 
 ## Documentación orientada al usuario
 
-| Archivo            | Qué contiene                                                         | Estado                                               |
-| ------------------ | -------------------------------------------------------------------- | ---------------------------------------------------- |
-| `README.md` (raíz) | Presentación, funciones disponibles, uso rápido y guía de desarrollo | Actualizado a Fase 1; instalación pendiente (Fase 4) |
+| Archivo            | Qué contiene                                                         | Estado                                                        |
+| ------------------ | -------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `README.md` (raíz) | Presentación, funciones disponibles, uso rápido y guía de desarrollo | Actualizado (Fase 2 en curso); instalación pendiente (Fase 4) |
