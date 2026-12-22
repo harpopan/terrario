@@ -1,6 +1,6 @@
 ---
-version: '1.1'
-fecha: 2026-12-21
+version: '1.2'
+fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Hoja de ruta por fases de Terrario: tareas, prioridades y criterios de salida.'
 area: proyecto
@@ -70,7 +70,7 @@ abiertas a la vez en el visualizador, corregirlas puntualmente y retomar su trab
 
 ## Fase 2 — Más formatos y pulido
 
-**Estado:** en curso (lightbox de imágenes, visores de HTML, CSV, PDF y hojas de cálculo y enlaces wiki hechos; sistema de temas con plan detallado abajo).
+**Estado:** en curso (lightbox de imágenes, visores de HTML, CSV, PDF y hojas de cálculo y enlaces wiki hechos; sistema de temas con plan detallado abajo; sistema de secciones y guía de uso hechos; animación de contenidos por definir).
 
 Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 
@@ -83,6 +83,12 @@ Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 - [x] **Sistema de temas**: temas integrados, temas propios y crear/editar/importar/exportar.
       Plan por etapas en la sección «Bloque de Temas» (`docs/SPEC - SISTEMA-DE-TEMAS.md`). Queda T5.
 - [ ] Atajos de teclado y accesibilidad básica.
+- [x] **Sistema de secciones**: navegación por pestañas en la cabecera central para cambiar
+      entre Visualizador, Guía de uso y Animación de contenidos, recordando la sección activa
+      en `localStorage` (`terrario:seccion`).
+- [x] **Guía de uso**: sección con ayuda básica y referencia de atajos de teclado.
+- [ ] **Animación de contenidos** (por definir): sección con una representación visual/anímica
+      de los contenidos de la bóveda.
 
 **Criterio de salida:** la bóveda admite PDF, HTML y hojas de cálculo, los enlaces wiki se
 renderizan y navegan, y la apariencia es personalizable.

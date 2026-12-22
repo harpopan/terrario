@@ -1,6 +1,6 @@
 ---
-version: '1.0'
-fecha: 2026-12-21
+version: '1.1'
+fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Decisiones de producto y técnicas tomadas, formatos soportados y extras.'
 area: producto
@@ -40,6 +40,7 @@ conocimiento: la organización y el enlazado se hacen en una app externa tipo Ob
 | Alcance de Markdown            | **Básico + tablas, checkboxes y callouts**                      | Mermaid/embeds descartados por ahora                                                                                                                                                                                                                                          |
 | Imágenes                       | **Clic para ampliar (lightbox/zoom)**                           | Útil para mapas y arte                                                                                                                                                                                                                                                        |
 | Icono de la app                | **Icono definitivo**                                            | Original en `assets/Terrario - Logo Final.png`                                                                                                                                                                                                                                |
+| Secciones de la aplicación     | **Tres secciones con navegación en la cabecera central**        | Visualizador (área de trabajo), Guía de uso (ayuda y atajos) y Animación de contenidos (representación visual, por definir). La sección activa se recuerda al reabrir                                                                                                         |
 
 ## Formatos soportados
 
@@ -92,3 +93,4 @@ conocimiento: la organización y el enlazado se hacen en una app externa tipo Ob
 | Guardado de notas               | **Comando Rust `escribir_archivo_de_texto`, solo para `.md`/`.markdown` existentes dentro de la bóveda**                                                       | No crea archivos nuevos ni sobrescribe fuera de la bóveda; el resto de formatos son de solo lectura                                                                                                                                                                                                       |
 | Persistencia de sesión          | **`localStorage` con clave versionada `terrario:sesion`**                                                                                                      | Guarda bóveda, distribución, tarjetas, pestañas y tarjeta activa. Al restaurar se descartan las pestañas de archivos que ya no existen. Si la bóveda no está disponible, se avisa y no se borra la sesión guardada. Al abrir otra bóveda se vacían las tarjetas                                           |
 | Documentación                   | **Taxonomía con prefijos, frontmatter, estados y glosario de iconos** (`AGENTS.md`)                                                                            | Prefijos `INDICE`, `PROY`, `REF`, `SPEC`, `GUIA`, `IDEA`, `NOTA`, `LOG` y `ANEXO`; frontmatter obligatorio con `version`, `fecha`, `estado` y `descripcion`; un solo dueño por dato. Se descartan carpetas numeradas, histórico espejo, sidecars y validador automático por el tamaño actual del proyecto |
+| Navegación de secciones         | **Store `estadoNavegacion` + clave `terrario:seccion` en `localStorage`**                                                                                      | El `DndContext` queda dentro de la sección Visualizador para que arrastrar solo actúe en el área de trabajo. La guía y la animación son vistas de pantalla completa                                                                                                                                       |

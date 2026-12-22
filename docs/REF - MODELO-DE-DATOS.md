@@ -1,6 +1,6 @@
 ---
-version: '1.0'
-fecha: 2026-12-21
+version: '1.1'
+fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Tipos del dominio, stores de Zustand, comandos de Tauri y persistencia local.'
 area: arquitectura
@@ -102,13 +102,20 @@ audiencia: desarrollador
 - `iniciarPersistenciaDeSesion()`: se suscribe a ambos stores después de restaurar y guarda la
   sesión cuando cambia algún dato relevante. Si no hay bóveda abierta, borra la sesión guardada.
 
+### `usarEstadoNavegacion` (`estadoNavegacion.ts`)
+
+- Estado: `seccionActiva` (`SeccionAplicacion`) y `cambiarSeccion`.
+- Persiste la sección activa en `terrario:seccion`; al leerla, si no es válida, vuelve a
+  `visualizador`. `inicializarNavegacion()` se ejecuta en `main.tsx` antes de renderizar.
+
 ## Persistencia local (`src/utilidades/persistencia.ts`)
 
-| Clave                          | Contenido                                                   | Quién la escribe  |
-| ------------------------------ | ----------------------------------------------------------- | ----------------- |
-| `terrario:tema`                | id del tema activo (`oscuro`, `vivero`, `personalizado-…`…) | `estadoTemas.ts`  |
-| `terrario:temasPersonalizados` | `{ version: 1, temas: TemaPersonalizado[] }`                | `estadoTemas.ts`  |
-| `terrario:sesion`              | JSON de `SesionGuardada` (versión 1)                        | `estadoSesion.ts` |
+| Clave                          | Contenido                                                   | Quién la escribe      |
+| ------------------------------ | ----------------------------------------------------------- | --------------------- |
+| `terrario:tema`                | id del tema activo (`oscuro`, `vivero`, `personalizado-…`…) | `estadoTemas.ts`      |
+| `terrario:temasPersonalizados` | `{ version: 1, temas: TemaPersonalizado[] }`                | `estadoTemas.ts`      |
+| `terrario:sesion`              | JSON de `SesionGuardada` (versión 1)                        | `estadoSesion.ts`     |
+| `terrario:seccion`             | id de la sección activa (`visualizador`, `guiaDeUso`…)      | `estadoNavegacion.ts` |
 
 - Las utilidades capturan los errores de `localStorage` (modo privado, cuota, JSON corrupto) y no
   rompen la app.

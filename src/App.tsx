@@ -14,15 +14,19 @@ import { BotonBarraLateral } from './componentes/barraLateral/BotonBarraLateral'
 import { BotonAbrirBoveda } from './componentes/boveda/BotonAbrirBoveda'
 import { PanelVisualizador } from './componentes/panelVisualizador/PanelVisualizador'
 import { BotonTema } from './componentes/tema/BotonTema'
+import { BarraDeSecciones } from './componentes/navegacion/BarraDeSecciones'
+import { SeccionAnimacionContenidos } from './componentes/secciones/SeccionAnimacionContenidos'
+import { SeccionGuiaDeUso } from './componentes/secciones/SeccionGuiaDeUso'
 import { usarEstadoVisualizador } from './estado/estadoVisualizador'
+import { usarEstadoNavegacion } from './estado/estadoNavegacion'
 import { marcarArrastreDeArchivo } from './utilidades/arrastreDeArchivos'
 import type { ContenidoAbierto, DatosArrastre, DatosDestinoTarjeta } from './tipos/visualizador'
 
 /// Componente principal de Terrario.
-/// La cabecera contiene el botón de barra lateral, el título y las acciones;
-/// el contenido agrupa la barra lateral y el panel visualizador dentro del
-/// contexto de arrastrar y soltar.
+/// La cabecera contiene el botón de barra lateral, el título, la navegación entre
+/// secciones y las acciones; el área de contenido muestra la sección activa.
 function App() {
+  const seccionActiva = usarEstadoNavegacion((estado) => estado.seccionActiva)
   const barraLateralVisible = usarEstadoVisualizador((estado) => estado.barraLateralVisible)
   const abrirArchivoEnTarjeta = usarEstadoVisualizador((estado) => estado.abrirArchivoEnTarjeta)
   const moverPestana = usarEstadoVisualizador((estado) => estado.moverPestana)
@@ -58,29 +62,36 @@ function App() {
     <main className="aplicacion" aria-label="Terrario">
       <header className="cabeceraAplicacion">
         <div className="cabeceraIzquierda">
-          <BotonBarraLateral />
+          {seccionActiva === 'visualizador' && <BotonBarraLateral />}
           <span className="tituloAplicacion">Terrario</span>
         </div>
+        <BarraDeSecciones />
         <div className="cabeceraAcciones">
           <BotonAbrirBoveda />
           <BotonTema />
         </div>
       </header>
-      <DndContext
-        sensors={sensores}
-        collisionDetection={pointerWithin}
-        onDragStart={manejarInicioArrastre}
-        onDragEnd={manejarFinArrastre}
-        onDragCancel={() => setContenidoArrastrado(null)}
-      >
-        <section className="contenidoAplicacion" aria-label="Panel de trabajo">
-          {barraLateralVisible && <BarraLateral />}
-          <PanelVisualizador />
-        </section>
-        <DragOverlay dropAnimation={null}>
-          {contenidoArrastrado && <div className="vistaArrastre">{contenidoArrastrado.nombre}</div>}
-        </DragOverlay>
-      </DndContext>
+      {seccionActiva === 'visualizador' && (
+        <DndContext
+          sensors={sensores}
+          collisionDetection={pointerWithin}
+          onDragStart={manejarInicioArrastre}
+          onDragEnd={manejarFinArrastre}
+          onDragCancel={() => setContenidoArrastrado(null)}
+        >
+          <section className="contenidoAplicacion" aria-label="Panel de trabajo">
+            {barraLateralVisible && <BarraLateral />}
+            <PanelVisualizador />
+          </section>
+          <DragOverlay dropAnimation={null}>
+            {contenidoArrastrado && (
+              <div className="vistaArrastre">{contenidoArrastrado.nombre}</div>
+            )}
+          </DragOverlay>
+        </DndContext>
+      )}
+      {seccionActiva === 'guiaDeUso' && <SeccionGuiaDeUso />}
+      {seccionActiva === 'animacionContenidos' && <SeccionAnimacionContenidos />}
     </main>
   )
 }

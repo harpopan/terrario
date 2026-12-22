@@ -1,6 +1,6 @@
 ---
-version: '1.1'
-fecha: 2026-12-21
+version: '1.2'
+fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Arquitectura, estructura real de carpetas, flujos clave y convenciones técnicas.'
 area: arquitectura
@@ -46,7 +46,7 @@ Terrario/
 │   └── SPEC - FORMATOS-Y-VISORES.md
 ├── src/
 │   ├── main.tsx                   # Inicio: tema, restauración de sesión y render
-│   ├── App.tsx                    # Cabecera, barra lateral, visualizador y DndContext
+│   ├── App.tsx                    # Cabecera con navegación de secciones, barra lateral y DndContext
 │   ├── componentes/
 │   │   ├── boveda/
 │   │   │   └── BotonAbrirBoveda.tsx
@@ -73,14 +73,20 @@ Terrario/
 │   │   │       ├── VisorHojaCalculo.tsx
 │   │   │       ├── TablaInteractiva.tsx
 │   │   │       └── VisorPdf.tsx
-│   │   └── tema/
-│   │       ├── BotonTema.tsx      # Selector de temas, acciones y menú
-│   │       ├── DialogoTemaPersonalizado.tsx
-│   │       ├── DialogoImportarTema.tsx
-│   │       └── DialogoExportarTema.tsx
+│   │   ├── tema/
+│   │   │   ├── BotonTema.tsx      # Selector de temas, acciones y menú
+│   │   │   ├── DialogoTemaPersonalizado.tsx
+│   │   │   ├── DialogoImportarTema.tsx
+│   │   │   └── DialogoExportarTema.tsx
+│   │   ├── navegacion/
+│   │   │   └── BarraDeSecciones.tsx
+│   │   └── secciones/
+│   │       ├── SeccionGuiaDeUso.tsx
+│   │       └── SeccionAnimacionContenidos.tsx
 │   ├── estado/
 │   │   ├── estadoBoveda.ts
 │   │   ├── estadoVisualizador.ts
+│   │   ├── estadoNavegacion.ts
 │   │   ├── estadoTemas.ts
 │   │   └── estadoSesion.ts
 │   ├── estilos/
@@ -88,6 +94,7 @@ Terrario/
 │   │   └── estilosGlobales.css
 │   ├── tipos/
 │   │   ├── boveda.ts
+│   │   ├── navegacion.ts
 │   │   ├── sesion.ts
 │   │   ├── tema.ts
 │   │   └── visualizador.ts
@@ -124,6 +131,7 @@ implementen esas tareas.
 - `estadoBoveda`: ruta de la bóveda abierta, árbol de archivos, filtro, carga y error.
 - `estadoVisualizador`: barra lateral visible, distribución, tarjetas con sus pestañas y tarjeta
   activa.
+- `estadoNavegacion`: sección activa de la aplicación; persiste en `localStorage`.
 - `estadoTemas`: tema activo y temas disponibles; persiste en `localStorage`.
 - `estadoSesion`: restaura y guarda bóveda, distribución, tarjetas y pestaña activa en
   `localStorage`.
@@ -141,6 +149,10 @@ Los parámetros y validaciones de cada comando están en `docs/REF - MODELO-DE-D
 
 ## Flujos clave
 
+- **Secciones**: la cabecera muestra `BarraDeSecciones` con tres secciones (Visualizador, Guía de
+  uso y Animación de contenidos). `estadoNavegacion` guarda la sección activa en `terrario:seccion`;
+  el `DndContext` y el área de trabajo solo se montan en la sección Visualizador, y las otras dos son
+  vistas de pantalla completa.
 - **Abrir bóveda**: `BotonAbrirBoveda` → `estadoBoveda.abrirBoveda()` → comando
   `abrir_dialogo_de_carpeta` → `leer_arbol_de_boveda` → estado. Al abrir una bóveda se vacían las
   tarjetas del visualizador.
@@ -198,7 +210,8 @@ Los parámetros y validaciones de cada comando están en `docs/REF - MODELO-DE-D
   propio tiene editar, `DialogoExportarTema` y eliminar con confirmación.
 
 Pendiente en Fase 2: tema nuevo propio (T5, a la espera de la paleta); atajos de teclado y
-accesibilidad. El detalle de los visores está en `docs/SPEC - FORMATOS-Y-VISORES.md`.
+accesibilidad; animación de contenidos (por definir). El detalle de los visores está en
+`docs/SPEC - FORMATOS-Y-VISORES.md`.
 
 ## Visores de contenido
 

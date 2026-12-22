@@ -13,8 +13,9 @@ toda la documentación visible a la vez, en un entorno con apariencia de Visual 
 - **Fase 1 — Núcleo esencial:** completada (abrir bóveda, barra lateral, visualizador con 4
   distribuciones, edición de Markdown con autoguardado y restauración de sesión).
 - **Fase 2 — Más formatos y pulido:** en curso. Hechos el lightbox de imágenes, los visores de
-  HTML, CSV, PDF y hojas de cálculo, los enlaces wiki y el sistema de temas (6 integrados, selector
-  y temas propios); faltan un tema nuevo propio (T5), atajos de teclado y accesibilidad.
+  HTML, CSV, PDF y hojas de cálculo, los enlaces wiki, el sistema de temas (6 integrados, selector
+  y temas propios) y el sistema de secciones con la guía de uso; faltan un tema nuevo propio (T5),
+  atajos de teclado, accesibilidad y la animación de contenidos.
 - **Fase 3 — Extras:** pendiente (tiradas de dados, mapas con pines y línea temporal opcional).
 - **Fase 4 — Empaquetado y distribución:** en curso (icono definitivo hecho; instalables y firma
   pendientes).
@@ -43,11 +44,14 @@ Consulta `docs/PROY - ROADMAP.md` para el detalle de tareas y criterios de salid
   Vivero, Nautilus, Akkoro y Samjoko. La elección se recuerda al reabrir la app.
 - **Temas propios**: en el mismo selector, **Nuevo** crea un tema (nombre, modo y colores),
   **Importar** añade uno desde JSON y cada tema propio se puede editar, exportar o eliminar.
+- **Cambiar de sección**: usa la navegación de la cabecera para moverte entre el **Visualizador**, la
+  **Guía de uso** (con la referencia de atajos de teclado) y la **Animación de contenidos** (en preparación).
 
 ## Próximamente (Fase 2)
 
 - Tema nuevo propio (T5), a la espera de la paleta definitiva.
 - Atajos de teclado y accesibilidad básica.
+- Animación de contenidos: representación visual de la bóveda (alcance por definir).
 
 ## Sistemas soportados
 
