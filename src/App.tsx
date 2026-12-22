@@ -15,6 +15,7 @@ import { BotonAbrirBoveda } from './componentes/boveda/BotonAbrirBoveda'
 import { PanelVisualizador } from './componentes/panelVisualizador/PanelVisualizador'
 import { BotonTema } from './componentes/tema/BotonTema'
 import { BarraDeSecciones } from './componentes/navegacion/BarraDeSecciones'
+import { GestorDeAtajos } from './componentes/atajos/GestorDeAtajos'
 import { SeccionAnimacionContenidos } from './componentes/secciones/SeccionAnimacionContenidos'
 import { SeccionGuiaDeUso } from './componentes/secciones/SeccionGuiaDeUso'
 import { usarEstadoVisualizador } from './estado/estadoVisualizador'
@@ -60,6 +61,10 @@ function App() {
 
   return (
     <main className="aplicacion" aria-label="Terrario">
+      <a className="enlaceSaltarContenido" href="#contenidoPrincipal">
+        Saltar al contenido
+      </a>
+      <GestorDeAtajos />
       <header className="cabeceraAplicacion">
         <div className="cabeceraIzquierda">
           {seccionActiva === 'visualizador' && <BotonBarraLateral />}
@@ -79,7 +84,12 @@ function App() {
           onDragEnd={manejarFinArrastre}
           onDragCancel={() => setContenidoArrastrado(null)}
         >
-          <section className="contenidoAplicacion" aria-label="Panel de trabajo">
+          <section
+            id="contenidoPrincipal"
+            className="contenidoAplicacion"
+            aria-label="Panel de trabajo"
+            tabIndex={-1}
+          >
             {barraLateralVisible && <BarraLateral />}
             <PanelVisualizador />
           </section>

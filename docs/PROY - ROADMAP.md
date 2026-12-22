@@ -1,5 +1,5 @@
 ---
-version: '1.3'
+version: '1.4'
 fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Hoja de ruta por fases de Terrario: tareas, prioridades y criterios de salida.'
@@ -70,7 +70,7 @@ abiertas a la vez en el visualizador, corregirlas puntualmente y retomar su trab
 
 ## Fase 2 — Más formatos y pulido
 
-**Estado:** en curso (lightbox de imágenes, visores de HTML, CSV, PDF y hojas de cálculo y enlaces wiki hechos; bloque de temas completo (T1–T7); sistema de secciones y guía de uso hechos; animación de contenidos por definir).
+**Estado:** en curso (lightbox de imágenes, visores de HTML, CSV, PDF y hojas de cálculo y enlaces wiki hechos; bloque de temas completo (T1–T7); sistema de secciones y guía de uso hechos; atajos de teclado y accesibilidad básica hechos; animación de contenidos por definir).
 
 Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 
@@ -82,7 +82,9 @@ Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 - [x] **Lightbox/zoom** de imágenes (clic para ampliar, útil para mapas).
 - [x] **Sistema de temas**: temas integrados, temas propios y crear/editar/importar/exportar.
       Plan por etapas en la sección «Bloque de Temas» (`docs/SPEC - SISTEMA-DE-TEMAS.md`). Bloque completo.
-- [ ] Atajos de teclado y accesibilidad básica.
+- [x] **Atajos de teclado y accesibilidad básica**: atajos globales (`Ctrl/Cmd+O`, `Ctrl/Cmd+B`,
+      `Ctrl/Cmd+F` y `Alt+1/2/3`), enlace para saltar al contenido, foco visible en campos y
+      pestañas navegables con flechas, Inicio y Fin. Referencia en la Guía de uso.
 - [x] **Sistema de secciones**: navegación por pestañas en la cabecera central para cambiar
       entre Visualizador, Guía de uso y Animación de contenidos, recordando la sección activa
       en `localStorage` (`terrario:seccion`).

@@ -14,8 +14,8 @@ toda la documentación visible a la vez, en un entorno con apariencia de Visual 
   distribuciones, edición de Markdown con autoguardado y restauración de sesión).
 - **Fase 2 — Más formatos y pulido:** en curso. Hechos el lightbox de imágenes, los visores de
   HTML, CSV, PDF y hojas de cálculo, los enlaces wiki, el sistema de temas (7 integrados, selector
-  y temas propios) y el sistema de secciones con la guía de uso; faltan atajos de teclado,
-  accesibilidad y la animación de contenidos.
+  y temas propios), el sistema de secciones con la guía de uso y los atajos de teclado y la
+  accesibilidad básica; falta la animación de contenidos.
 - **Fase 3 — Extras:** pendiente (tiradas de dados, mapas con pines y línea temporal opcional).
 - **Fase 4 — Empaquetado y distribución:** en curso (icono definitivo hecho; instalables y firma
   pendientes).
@@ -46,10 +46,12 @@ Consulta `docs/PROY - ROADMAP.md` para el detalle de tareas y criterios de salid
   **Importar** añade uno desde JSON y cada tema propio se puede editar, exportar o eliminar.
 - **Cambiar de sección**: usa la navegación de la cabecera para moverte entre el **Visualizador**, la
   **Guía de uso** (con la referencia de atajos de teclado) y la **Animación de contenidos** (en preparación).
+- **Usar el teclado**: `Ctrl/Cmd+O` abre la bóveda, `Ctrl/Cmd+B` muestra u oculta la barra lateral,
+  `Ctrl/Cmd+F` va al filtro de archivos y `Alt+1`, `Alt+2` y `Alt+3` cambian de sección. La
+  referencia completa está en la **Guía de uso**.
 
 ## Próximamente (Fase 2)
 
-- Atajos de teclado y accesibilidad básica.
 - Animación de contenidos: representación visual de la bóveda (alcance por definir).
 
 ## Sistemas soportados

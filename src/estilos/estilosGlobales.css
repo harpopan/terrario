@@ -40,6 +40,31 @@ body {
   font-size: var(--tamano-texto-base);
 }
 
+.enlaceSaltarContenido {
+  position: absolute;
+  top: -48px;
+  left: var(--espaciado-base);
+  z-index: 100;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--color-texto-sobre-acento);
+  background-color: var(--color-acento);
+  border-radius: 0 0 4px 4px;
+  text-decoration: none;
+}
+
+.enlaceSaltarContenido:focus {
+  top: 0;
+  outline: 2px solid var(--color-texto-principal);
+  outline-offset: 1px;
+}
+
+.contenidoAplicacion:focus,
+.seccionGuia:focus,
+.seccionAnimacion:focus {
+  outline: none;
+}
+
 .aplicacion {
   display: flex;
   flex-direction: column;
@@ -388,6 +413,14 @@ body {
   border-color: var(--color-acento);
 }
 
+.entradaTokenTema:focus-visible,
+.areaTextoJson:focus-visible,
+.entradaDialogo:focus-visible,
+.entradaPaginaPdf:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
 .areaTextoJson {
   width: 100%;
   min-height: 220px;
@@ -510,6 +543,7 @@ body {
 
 .campoFiltro:focus-within {
   border-color: var(--color-acento);
+  box-shadow: 0 0 0 1px var(--color-acento);
 }
 
 .iconoCampoFiltro {
@@ -1402,6 +1436,7 @@ body {
 
 .campoFiltroTabla:focus-within {
   border-color: var(--color-acento);
+  box-shadow: 0 0 0 1px var(--color-acento);
 }
 
 .iconoCampoFiltroTabla {
@@ -1670,6 +1705,7 @@ body {
 
 .busquedaPdf:focus-within {
   border-color: var(--color-acento);
+  box-shadow: 0 0 0 1px var(--color-acento);
 }
 
 .iconoBusquedaPdf {

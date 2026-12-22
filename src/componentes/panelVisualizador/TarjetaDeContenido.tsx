@@ -32,7 +32,11 @@ export function TarjetaDeContenido({ tarjeta }: PropiedadesTarjetaDeContenido) {
     <section
       ref={setNodeRef}
       className={clases}
-      aria-label="Tarjeta de contenido"
+      aria-label={
+        pestanaActiva
+          ? `Tarjeta de contenido: ${pestanaActiva.nombre}`
+          : 'Tarjeta de contenido vacía'
+      }
       onPointerDown={() => activarTarjeta(tarjeta.id)}
     >
       {tarjeta.pestanas.length > 0 && <PestanasDeContenido tarjeta={tarjeta} />}

@@ -1,5 +1,5 @@
 ---
-version: '1.2'
+version: '1.3'
 fecha: 2026-12-21
 estado: ACTIVO
 descripcion: 'Visores de contenido: texto, Markdown con enlaces wiki, imágenes, HTML, CSV, PDF y Excel.'
@@ -119,8 +119,8 @@ Los archivos desconocidos muestran un aviso de que el formato todavía no se pue
 - [x] Enlaces wiki de solo lectura (detalle en `docs/SPEC - ENLACES-WIKI.md`).
 - [x] Sistema de temas: 4 temas integrados y temas personalizados (detalle en
       `docs/SPEC - SISTEMA-DE-TEMAS.md`). Bloque de temas completo.
-- [ ] Atajos de teclado y accesibilidad básica.
+- [x] Atajos de teclado y accesibilidad básica (detalle en `docs/REF - ARQUITECTURA.md`).
 
 ## Pendiente en Fase 2
 
-_(Atajos de teclado y accesibilidad.)_
+_(Animación de contenidos, por definir.)_

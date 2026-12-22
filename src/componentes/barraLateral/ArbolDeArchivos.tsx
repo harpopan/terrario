@@ -26,7 +26,7 @@ export function ArbolDeArchivos({
   }
 
   return (
-    <ul className="arbolDeArchivos">
+    <ul className="arbolDeArchivos" aria-label="Archivos de la bóveda">
       {nodos.map((nodo) => (
         <NodoDeArbol
           key={nodo.ruta}

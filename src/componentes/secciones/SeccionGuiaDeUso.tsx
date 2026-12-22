@@ -1,7 +1,7 @@
 /** Sección «Guía de uso»: ayuda básica y referencia de los atajos de teclado disponibles. */
 export function SeccionGuiaDeUso() {
   return (
-    <section className="seccionGuia" aria-label="Guía de uso">
+    <section id="contenidoPrincipal" className="seccionGuia" aria-label="Guía de uso" tabIndex={-1}>
       <div className="contenedorGuia">
         <h1>Guía de uso</h1>
 
@@ -61,10 +61,45 @@ export function SeccionGuiaDeUso() {
           <tbody>
             <tr>
               <td>
+                <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>O</kbd>
+              </td>
+              <td>Aplicación</td>
+              <td>Abrir bóveda</td>
+            </tr>
+            <tr>
+              <td>
+                <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>B</kbd>
+              </td>
+              <td>Visualizador</td>
+              <td>Mostrar u ocultar la barra lateral</td>
+            </tr>
+            <tr>
+              <td>
+                <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>F</kbd>
+              </td>
+              <td>Visualizador</td>
+              <td>Ir al filtro de archivos</td>
+            </tr>
+            <tr>
+              <td>
+                <kbd>Alt</kbd> + <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd>
+              </td>
+              <td>Aplicación</td>
+              <td>Visualizador / Guía de uso / Animación</td>
+            </tr>
+            <tr>
+              <td>
                 <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>S</kbd>
               </td>
               <td>Nota Markdown en edición</td>
               <td>Guardar ahora</td>
+            </tr>
+            <tr>
+              <td>
+                <kbd>←</kbd> / <kbd>→</kbd> / <kbd>Inicio</kbd> / <kbd>Fin</kbd>
+              </td>
+              <td>Pestañas de una tarjeta</td>
+              <td>Cambiar de pestaña</td>
             </tr>
             <tr>
               <td>

@@ -1,5 +1,5 @@
 ---
-version: '1.3'
+version: '1.4'
 fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Arquitectura, estructura real de carpetas, flujos clave y convenciones técnicas.'
@@ -81,6 +81,8 @@ Terrario/
 │   │   │   └── DialogoExportarTema.tsx
 │   │   ├── navegacion/
 │   │   │   └── BarraDeSecciones.tsx
+│   │   ├── atajos/
+│   │   │   └── GestorDeAtajos.tsx
 │   │   └── secciones/
 │   │       ├── SeccionGuiaDeUso.tsx
 │   │       └── SeccionAnimacionContenidos.tsx
@@ -124,8 +126,8 @@ Terrario/
     └── icons/
 ```
 
-Los archivos previstos para el resto de la Fase 2 (atajos de teclado) se crearán cuando se
-implementen esas tareas.
+El gestor de atajos globales vive en `componentes/atajos/GestorDeAtajos.tsx` y escucha el teclado
+a nivel de ventana.
 
 ## Modelo de estado (resumen)
 
@@ -210,8 +212,16 @@ Los parámetros y validaciones de cada comando están en `docs/REF - MODELO-DE-D
   modo y 36 tokens validados); **Importar** abre `DialogoImportarTema` (JSON validado); cada tema
   propio tiene editar, `DialogoExportarTema` y eliminar con confirmación.
 
-Pendiente en Fase 2: atajos de teclado y accesibilidad; animación de contenidos (por definir).
-El detalle de los visores está en
+- **Atajos de teclado y accesibilidad**: `GestorDeAtajos` (montado en `App.tsx`) escucha
+  `keydown` en la ventana: `Ctrl/Cmd+O` abre la bóveda, `Ctrl/Cmd+B` muestra u oculta la barra
+  lateral, `Ctrl/Cmd+F` enfoca el filtro de archivos (muestra la barra si estaba oculta) y
+  `Alt+1/2/3` cambia entre Visualizador, Guía de uso y Animación. Los atajos no actúan con un
+  diálogo modal abierto ni dentro de campos de texto (salvo `Ctrl/Cmd+O`). `App.tsx` añade un
+  enlace «Saltar al contenido»; los campos directos y los contenedores de filtro tienen foco
+  visible; las pestañas de tarjeta se navegan con flechas, Inicio y Fin; y los diálogos usan el
+  elemento nativo `<dialog>` modal (foco atrapado y cierre con `Esc`).
+
+Pendiente en Fase 2: animación de contenidos (por definir). El detalle de los visores está en
 `docs/SPEC - FORMATOS-Y-VISORES.md`.
 
 ## Visores de contenido

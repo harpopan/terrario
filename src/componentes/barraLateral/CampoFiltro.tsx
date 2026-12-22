@@ -10,6 +10,7 @@ export function CampoFiltro() {
     <div className="campoFiltro">
       <Search size={14} aria-hidden="true" className="iconoCampoFiltro" />
       <input
+        id="filtroDeArchivos"
         type="text"
         className="entradaCampoFiltro"
         placeholder="Filtrar por nombre…"
