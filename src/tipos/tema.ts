@@ -2,7 +2,7 @@
 export type ModoTema = 'claro' | 'oscuro'
 
 /** Identificadores de los temas integrados en Terrario. */
-export type NombreTema = 'oscuro' | 'claro' | 'vivero' | 'nautilus' | 'akkoro' | 'samjoko'
+export type NombreTema = 'oscuro' | 'claro' | 'vivero' | 'nautilus' | 'akkoro' | 'samjoko' | 'marea'
 
 /** Identificador de cualquier tema: integrado o personalizado. */
 export type IdentificadorTema = NombreTema | `personalizado-${string}`

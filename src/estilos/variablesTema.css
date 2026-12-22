@@ -6,7 +6,7 @@
  * Este archivo es el único lugar con colores literales: el resto de estilos usa estos tokens.
  * El tema oscuro es el valor por defecto.
  *
- * Temas incluidos: oscuro, claro, vivero, nautilus, akkoro y samjoko.
+ * Temas incluidos: oscuro, claro, vivero, nautilus, akkoro, samjoko y marea.
  * Los tokens del lightbox y de documento/backdrop son iguales en todos los temas y viven en :root.
  */
 :root {
@@ -380,4 +380,63 @@
   --sombra-flotante: 0 4px 12px rgba(0, 0, 0, 0.35);
   --sombra-documento: 0 2px 10px rgba(0, 0, 0, 0.35);
   --sombra-miniatura: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================
+   Tema Marea (oscuro oceánico)
+========================= */
+[data-tema='marea'] {
+  color-scheme: dark;
+
+  /* --- Fondos --- */
+  --color-fondo-principal: #0d1720;
+  --color-fondo-secundario: #12202c;
+  --color-fondo-elevado: #1a2c3b;
+  --color-fondo-editor: #101b25;
+  --color-fondo-panel: #142330;
+  --color-fondo-activo: #21374a;
+  --color-fondo-destacado: #1d3b4a;
+
+  /* --- Texto --- */
+  --color-texto-principal: #dbe9f2;
+  --color-texto-secundario: #9fb8c8;
+  --color-texto-inactivo: #7f99ab;
+  --color-texto-sobre-acento: #0d1720;
+  --color-texto-sobre-error: #ffffff;
+
+  /* --- Bordes --- */
+  --color-borde: #263d4f;
+  --color-borde-suave: #1c2f3e;
+  --color-borde-fuerte: #36536a;
+
+  /* --- Acento y estados --- */
+  --color-acento: #3aa899;
+  --color-error: #cf5f5f;
+  --color-aviso: #d8b45a;
+  --color-info: #6aa7d8;
+  --color-exito: #4fbf9f;
+  --color-resaltado-busqueda: rgba(255, 213, 0, 0.5);
+
+  /* --- Pestañas --- */
+  --color-pestana-activa-fondo: #101b25;
+  --color-pestana-activa-borde: #3aa899;
+  --color-pestana-inactiva-fondo: #182a38;
+  --color-pestana-inactiva-texto: #9fb8c8;
+
+  /* --- Cabecera e iconos --- */
+  --color-cabecera-fondo: #162838;
+  --color-icono: #cfe0ea;
+  --color-icono-activo: #e8f3f9;
+  --color-icono-inactivo: #8ba5b6;
+
+  /* --- Barra lateral y desplazamiento --- */
+  --color-item-hover: #1a2c3b;
+  --color-item-activo: #21374a;
+  --color-scrollbar: #2e4a5f;
+  --color-scrollbar-hover: #3b5d76;
+
+  /* --- Sombras --- */
+  --sombra-flotante: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --sombra-documento: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --sombra-miniatura: 0 1px 4px rgba(0, 0, 0, 0.4);
 }

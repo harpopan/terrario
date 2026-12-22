@@ -1,5 +1,5 @@
 ---
-version: '1.2'
+version: '1.3'
 fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Arquitectura, estructura real de carpetas, flujos clave y convenciones técnicas.'
@@ -205,13 +205,13 @@ Los parámetros y validaciones de cada comando están en `docs/REF - MODELO-DE-D
   flechas y acciones para temas personalizados). `estadoTemas` aplica `data-tema` en `<html>` y
   guarda la elección en `terrario:tema`; los temas personalizados se guardan en
   `terrario:temasPersonalizados` y se aplican como variables en línea. Integrados: oscuro, claro,
-  vivero, nautilus, akkoro y samjoko. Detalle en `docs/SPEC - SISTEMA-DE-TEMAS.md`.
+  vivero, nautilus, akkoro, samjoko y marea. Detalle en `docs/SPEC - SISTEMA-DE-TEMAS.md`.
 - **Temas personalizados**: desde el selector, **Nuevo** abre `DialogoTemaPersonalizado` (nombre,
   modo y 36 tokens validados); **Importar** abre `DialogoImportarTema` (JSON validado); cada tema
   propio tiene editar, `DialogoExportarTema` y eliminar con confirmación.
 
-Pendiente en Fase 2: tema nuevo propio (T5, a la espera de la paleta); atajos de teclado y
-accesibilidad; animación de contenidos (por definir). El detalle de los visores está en
+Pendiente en Fase 2: atajos de teclado y accesibilidad; animación de contenidos (por definir).
+El detalle de los visores está en
 `docs/SPEC - FORMATOS-Y-VISORES.md`.
 
 ## Visores de contenido

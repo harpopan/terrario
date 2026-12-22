@@ -1,6 +1,6 @@
 ---
-version: '1.0'
-fecha: 2026-12-21
+version: '1.1'
+fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Temas de origen, contrato de tokens, temas personalizados e importación/exportación.'
 area: interfaz
@@ -9,11 +9,9 @@ audiencia: desarrollador
 
 # Sistema de temas
 
-> Estado: análisis de los temas de origen (T1), contrato de tokens (T2), integración de los 4 temas
-> existentes (T3), selector de temas (T4), temas personalizados (T6) y pulido (T7) hechos. Recoge
-> los temas de `tmp/themes.css` (app externa), su equivalencia con los tokens de Terrario y el plan
-> por etapas para integrarlos y crear temas propios. Queda pendiente **T5** (tema nuevo propio con
-> la paleta definitiva).
+> Estado: bloque de temas completo (T1 a T7). Recoge los temas de `tmp/themes.css` (app externa),
+> su equivalencia con los tokens de Terrario, el tema propio Marea (T5), los temas personalizados
+> (T6) y el plan por etapas.
 
 ## Temas de origen (`tmp/themes.css`)
 
@@ -64,9 +62,9 @@ Terrario hoy tiene 8 tokens de color. Esta es la equivalencia directa con el arc
 
 ## Temas integrados (T3, hecho)
 
-`variablesTema.css` define los 6 temas con `data-tema`: `oscuro`, `claro`, `vivero`, `nautilus`,
-`akkoro` y `samjoko`. Todos están registrados en `TEMAS_DISPONIBLES` (`estadoTemas.ts`) con su
-`modo` (claro u oscuro).
+`variablesTema.css` define los 7 temas con `data-tema`: `oscuro`, `claro`, `vivero`, `nautilus`,
+`akkoro`, `samjoko` y `marea`. Todos están registrados en `TEMAS_DISPONIBLES` (`estadoTemas.ts`) con
+su `modo` (claro u oscuro).
 
 Mapeo aplicado desde el archivo de origen:
 
@@ -93,6 +91,43 @@ Mapeo aplicado desde el archivo de origen:
   Vivero (`#1f2a1f`), Akkoro (`#1b1524`) y Samjoko (`#0f0f11`) usan texto oscuro porque sus
   acentos claros no dan contraste suficiente con blanco.
 - Los tokens comunes a todos los temas (documento, backdrop y lightbox) viven en `:root`.
+
+## Tema propio Marea (T5, hecho)
+
+Tema propio nuevo, distinto de los 4 temas de origen. Es oscuro (`color-scheme: dark`) y usa una
+paleta oceánica: fondos azul profundo, acento turquesa y texto azul claro.
+
+| Token                  | Valor     |
+| ---------------------- | --------- |
+| Fondo principal        | `#0d1720` |
+| Fondo secundario       | `#12202c` |
+| Fondo elevado          | `#1a2c3b` |
+| Fondo activo           | `#21374a` |
+| Fondo destacado        | `#1d3b4a` |
+| Texto principal        | `#dbe9f2` |
+| Texto secundario       | `#9fb8c8` |
+| Texto inactivo         | `#7f99ab` |
+| Texto sobre acento     | `#0d1720` |
+| Borde                  | `#263d4f` |
+| Borde suave            | `#1c2f3e` |
+| Borde fuerte           | `#36536a` |
+| Acento                 | `#3aa899` |
+| Error                  | `#cf5f5f` |
+| Aviso                  | `#d8b45a` |
+| Información            | `#6aa7d8` |
+| Éxito                  | `#4fbf9f` |
+| Pestaña activa (borde) | `#3aa899` |
+| Cabecera               | `#162838` |
+| Icono                  | `#cfe0ea` |
+| Elemento activo        | `#21374a` |
+| Scrollbar              | `#2e4a5f` |
+
+- Sigue el mismo contrato de 36 tokens que el resto de temas (`TOKENS_TEMA`).
+- Contraste revisado a ojo: el texto oscuro sobre el acento turquesa da buena lectura (el acento
+  claro no contrasta bien con blanco); el texto principal sobre los fondos supera de largo el
+  contraste mínimo; el error `#cf5f5f` se lee con blanco (`--color-texto-sobre-error`).
+- El tema está disponible en el selector como «Marea» y se guarda en `terrario:tema` con el id
+  `marea`.
 
 ## Selector de temas (T4, hecho)
 
@@ -202,7 +237,7 @@ El detalle con criterios de salida está en `docs/PROY - ROADMAP.md`, sección �
    `data-tema`.
 4. **T4 — Selector de temas** (hecho): lista con nombre y muestra, persistencia y modo
    claro/oscuro.
-5. **T5 — Tema nuevo propio** (pendiente): paleta nueva con el mismo contrato; espera la paleta
-   definitiva.
+5. **T5 — Tema nuevo propio** (hecho): tema Marea con paleta oceánica y el mismo contrato de
+   tokens.
 6. **T6 — Temas personalizados** (hecho): crear, editar, importar y exportar temas propios.
 7. **T7 — Pulido y accesibilidad** (hecho): scrollbars, iconos, placeholders, foco y teclado.

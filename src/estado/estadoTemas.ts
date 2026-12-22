@@ -25,6 +25,7 @@ export const TEMAS_DISPONIBLES: DefinicionTema[] = [
   { id: 'nautilus', nombre: 'Nautilus', modo: 'claro' },
   { id: 'akkoro', nombre: 'Akkoro', modo: 'oscuro' },
   { id: 'samjoko', nombre: 'Samjoko', modo: 'oscuro' },
+  { id: 'marea', nombre: 'Marea', modo: 'oscuro' },
 ]
 
 const CLAVE_TEMA_GUARDADO = 'terrario:tema'

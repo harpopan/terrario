@@ -1,5 +1,5 @@
 ---
-version: '1.2'
+version: '1.3'
 fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Hoja de ruta por fases de Terrario: tareas, prioridades y criterios de salida.'
@@ -70,7 +70,7 @@ abiertas a la vez en el visualizador, corregirlas puntualmente y retomar su trab
 
 ## Fase 2 — Más formatos y pulido
 
-**Estado:** en curso (lightbox de imágenes, visores de HTML, CSV, PDF y hojas de cálculo y enlaces wiki hechos; sistema de temas con plan detallado abajo; sistema de secciones y guía de uso hechos; animación de contenidos por definir).
+**Estado:** en curso (lightbox de imágenes, visores de HTML, CSV, PDF y hojas de cálculo y enlaces wiki hechos; bloque de temas completo (T1–T7); sistema de secciones y guía de uso hechos; animación de contenidos por definir).
 
 Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 
@@ -81,7 +81,7 @@ Objetivo: ampliar los tipos de contenido y pulir la experiencia.
       (el enlazado se hace en la app externa).
 - [x] **Lightbox/zoom** de imágenes (clic para ampliar, útil para mapas).
 - [x] **Sistema de temas**: temas integrados, temas propios y crear/editar/importar/exportar.
-      Plan por etapas en la sección «Bloque de Temas» (`docs/SPEC - SISTEMA-DE-TEMAS.md`). Queda T5.
+      Plan por etapas en la sección «Bloque de Temas» (`docs/SPEC - SISTEMA-DE-TEMAS.md`). Bloque completo.
 - [ ] Atajos de teclado y accesibilidad básica.
 - [x] **Sistema de secciones**: navegación por pestañas en la cabecera central para cambiar
       entre Visualizador, Guía de uso y Animación de contenidos, recordando la sección activa
@@ -117,9 +117,9 @@ personalizados. Análisis e inventario en `docs/SPEC - SISTEMA-DE-TEMAS.md`.
       lista de temas (nombre y muestra de color). Mantener `terrario:tema` y los ids `oscuro` y
       `claro`; usar el `modo` de cada tema para el tema de CodeMirror.
       **Criterio de salida:** elegir tema en la cabecera, reiniciar la app y conservar la elección.
-- [ ] **T5 — Tema nuevo propio.** Crear un tema adicional con la paleta nueva (por definir),
-      siguiendo el mismo contrato de tokens y revisando el contraste.
-      **Criterio de salida:** el tema nuevo está disponible en el selector y documentado en
+- [x] **T5 — Tema nuevo propio.** Tema **Marea** (oscuro oceánico: azul profundo y turquesa),
+      con el mismo contrato de 36 tokens y contraste revisado.
+      **Criterio de salida:** el tema está disponible en el selector y documentado en
       `docs/SPEC - SISTEMA-DE-TEMAS.md`.
 - [x] **T6 — Temas personalizados.** Editor para crear y editar temas propios, e importar/exportar
       en JSON validado; se guardan en `localStorage` y conviven con los temas incluidos.
@@ -128,7 +128,7 @@ personalizados. Análisis e inventario en `docs/SPEC - SISTEMA-DE-TEMAS.md`.
       los temas en todos los visores.
       **Criterio de salida:** ningún texto ilegible ni control sin foco visible en ningún tema.
 
-> Pendiente del bloque: **T5 — Tema nuevo propio**, a la espera de la paleta definitiva.
+> Bloque de Temas completo (T1–T7).
 
 ---
 

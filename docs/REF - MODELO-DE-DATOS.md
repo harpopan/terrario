@@ -1,5 +1,5 @@
 ---
-version: '1.1'
+version: '1.2'
 fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Tipos del dominio, stores de Zustand, comandos de Tauri y persistencia local.'
@@ -39,7 +39,7 @@ audiencia: desarrollador
 ### Tema — `tema.ts`
 
 - `ModoTema`: `'claro' | 'oscuro'` (modo de color para controles nativos y CodeMirror).
-- `NombreTema`: `'oscuro' | 'claro' | 'vivero' | 'nautilus' | 'akkoro' | 'samjoko'`.
+- `NombreTema`: `'oscuro' | 'claro' | 'vivero' | 'nautilus' | 'akkoro' | 'samjoko' | 'marea'`.
 - `IdentificadorTema`: `NombreTema | 'personalizado-${string}'`.
 - `DefinicionTema`: `id`, `nombre` legible y `modo`. Los temas integrados están en
   `src/estado/estadoTemas.ts`; `obtenerModoTema(nombre, temas)` devuelve el modo de un tema.
