@@ -13,9 +13,9 @@ toda la documentación visible a la vez, en un entorno con apariencia de Visual 
 - **Fase 1 — Núcleo esencial:** completada (abrir bóveda, barra lateral, visualizador con 4
   distribuciones, edición de Markdown con autoguardado y restauración de sesión).
 - **Fase 2 — Más formatos y pulido:** en curso. Hechos el lightbox de imágenes, los visores de
-  HTML, CSV, PDF y hojas de cálculo, los enlaces wiki, el sistema de temas (7 integrados, selector
-  y temas propios), el sistema de secciones con la guía de uso y los atajos de teclado y la
-  accesibilidad básica; falta la animación de contenidos.
+  HTML, CSV, PDF y hojas de cálculo, los enlaces wiki, los callouts de Obsidian, el sistema de
+  temas (7 integrados, selector y temas propios), el sistema de secciones con la guía de uso y los
+  atajos de teclado y la accesibilidad básica; falta la animación de contenidos.
 - **Fase 3 — Extras:** pendiente (tiradas de dados, mapas con pines y línea temporal opcional).
 - **Fase 4 — Empaquetado y distribución:** en curso (icono definitivo hecho; instalables y firma
   pendientes).
@@ -30,7 +30,9 @@ Consulta `docs/PROY - ROADMAP.md` para el detalle de tareas y criterios de salid
 - **Ver contenido**: notas Markdown renderizadas, archivos `.txt`, imágenes
   (`jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`), páginas HTML (aisladas, sin scripts) y
   tablas CSV y libros de Excel (`.xlsx`/`.xls`) con filtro, orden por columna y pestañas por hoja, y
-  PDF con cambio de página, zoom, búsqueda y miniaturas. Los enlaces wiki `[[nota]]` de las notas se pueden pulsar para abrir la nota destino. Las notas admiten callouts de Obsidian (`> [!note]`, `> [!warning]`, etc.) con título opcional.
+  PDF con cambio de página, zoom, búsqueda y miniaturas. Los enlaces wiki `[[nota]]` de las notas
+  se pueden pulsar para abrir la nota destino. Las notas admiten callouts de Obsidian
+  (`> [!note]`, `> [!warning]`, etc.) con título opcional.
   Haz clic en una imagen para ampliarla en pantalla completa con zoom y arrastre.
 - **Organizar el visualizador**: elige entre 3 columnas, 4 cards, 4 columnas o 6 cards con los
   iconos de la esquina superior derecha.

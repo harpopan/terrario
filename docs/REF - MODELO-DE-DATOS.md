@@ -1,5 +1,5 @@
 ---
-version: '1.2'
+version: '1.3'
 fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Tipos del dominio, stores de Zustand, comandos de Tauri y persistencia local.'
@@ -11,7 +11,8 @@ audiencia: desarrollador
 
 > Documenta los tipos del dominio, los stores de Zustand, los comandos del backend y lo que se
 > guarda en el almacenamiento local. Refleja el estado real del código en la Fase 2 (visores,
-> sistema de temas y sistema de secciones hechos). Mantenlo sincronizado con el código.
+> callouts, sistema de temas, atajos y sistema de secciones hechos). Mantenlo sincronizado con el
+> código.
 
 ## Tipos del dominio (`src/tipos/`)
 

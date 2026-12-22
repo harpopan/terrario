@@ -1,5 +1,5 @@
 ---
-version: '1.4'
+version: '1.5'
 fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Visores de contenido: texto, Markdown con enlaces wiki, imágenes, HTML, CSV, PDF y Excel.'
@@ -127,7 +127,7 @@ Los archivos desconocidos muestran un aviso de que el formato todavía no se pue
 - [x] Visor de hojas de cálculo (`xlsx`/`xls` y `csv`).
 - [x] Enlaces wiki de solo lectura (detalle en `docs/SPEC - ENLACES-WIKI.md`).
 - [x] Callouts de Markdown estilo Obsidian (detalle en la sección Markdown).
-- [x] Sistema de temas: 4 temas integrados y temas personalizados (detalle en
+- [x] Sistema de temas: 7 temas integrados y temas personalizados (detalle en
       `docs/SPEC - SISTEMA-DE-TEMAS.md`). Bloque de temas completo.
 - [x] Atajos de teclado y accesibilidad básica (detalle en `docs/REF - ARQUITECTURA.md`).
 

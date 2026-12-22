@@ -1,5 +1,5 @@
 ---
-version: '1.1'
+version: '1.2'
 fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Temas de origen, contrato de tokens, temas personalizados e importación/exportación.'
@@ -206,25 +206,20 @@ paleta oceánica: fondos azul profundo, acento turquesa y texto azul claro.
 Los tokens comunes a todos los temas (documento, backdrop y lightbox) están en `:root` y no se
 repiten por tema; las sombras se definen por tema (más claras en los temas claros).
 
-Cada `DefinicionTema` incluye ahora `modo` (`claro` u `oscuro`) para elegir el tema de CodeMirror
-(`obtenerModoTema` en `estadoTemas.ts`). Los tokens aún sin uso en componentes
-(`--color-fondo-editor`, `--color-fondo-panel`, `--color-fondo-activo`,
-`--color-fondo-destacado`, `--color-texto-inactivo`, `--color-borde-suave`,
-`--color-borde-fuerte`, `--color-item-activo`, `--color-scrollbar*`, `--color-icono*`,
-`--color-aviso`, `--color-info`, `--color-exito`) quedan preparados para T3/T4.
+Cada `DefinicionTema` incluye `modo` (`claro` u `oscuro`) para elegir el tema de CodeMirror
+(`obtenerModoTema` en `estadoTemas.ts`). Los 36 tokens del contrato están definidos en los 7 temas
+integrados y en los temas personalizados; los estados (`--color-aviso`, `--color-info`,
+`--color-exito`, `--color-error`) se usan, entre otros, en los callouts de Markdown.
 
-## Puntos a revisar al integrar
+## Decisiones de la integración (cerradas)
 
-- **Contraste**: los botones primarios usan texto blanco sobre `--color-acento` (por ejemplo, el
-  acento de Vivero `#7a9b5f` con blanco queda bajo). En T2/T3 se decide si el texto del botón usa
-  un token propio o si se oscurece el acento para botones.
-- **Colores fijos**: `estilosGlobales.css` tiene valores fuera de `variablesTema.css` (botones de
-  diálogo, fondo del visor HTML y del PDF, lightbox de imágenes). En T2 se pasan a tokens o se
-  documenta por qué no.
-- **CodeMirror**: hoy elige `vscodeDark`/`vscodeLight` según `temaActivo === 'claro'`. En T4 cada
-  tema debe indicar si es claro u oscuro (campo `modo`) para elegir la variante de CodeMirror.
-- **Persistencia**: `terrario:tema` guarda hoy `'oscuro'` o `'claro'`. Al añadir los temas nuevos
-  se mantienen esos dos ids y se añaden `vivero`, `nautilus`, `akkoro` y `samjoko`.
+- **Contraste**: cada tema define `--color-texto-sobre-acento` y `--color-texto-sobre-error` para
+  que los botones y avisos se lean sobre su color; se revisaron los contrastes en T3 y T5.
+- **Colores fijos**: `estilosGlobales.css` usa tokens de tema; solo viven en `variablesTema.css`
+  los colores literales (incluidos los tokens comunes de documento, backdrop y lightbox).
+- **CodeMirror**: elige `vscodeDark` o `vscodeLight` con `obtenerModoTema` (campo `modo` del tema).
+- **Persistencia**: `terrario:tema` guarda cualquier id de los 7 temas integrados o de los temas
+  personalizados (`personalizado-…`); se conservan los ids `oscuro` y `claro`.
 
 ## Plan por etapas
 

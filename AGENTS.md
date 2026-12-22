@@ -31,9 +31,11 @@ PDF, HTML y hojas de cálculo) y tener todo el contenido abierto a la vez en un 
 - Framework de UI: **React + TypeScript + Vite**.
 - Estado: **Zustand**. Editor Markdown: **CodeMirror 6** (`@uiw/react-codemirror`). Renderizado
   Markdown: **react-markdown + remark-gfm**. Arrastre: **dnd-kit**. Iconos: **Lucide React**.
-- Visores implementados: Markdown (con enlaces wiki), texto plano, imágenes (con lightbox, zoom y
+- Visores implementados: Markdown (con enlaces wiki y callouts), texto plano, imágenes (con lightbox, zoom y)
   arrastre), HTML, CSV, PDF (`react-pdf`) y hojas de cálculo (`xlsx`).
-- Temas: sistema de temas con 4 temas integrados, temas personalizados e importación/exportación.
+- Temas: sistema de temas con 7 temas integrados, temas personalizados e importación/exportación.
+- Atajos de teclado globales y accesibilidad básica (foco visible, navegación con teclado y enlace
+  para saltar al contenido).
 - Ver detalle de dependencias, estructura y flujos en `docs/REF - ARQUITECTURA.md` y
   `docs/REF - MODELO-DE-DATOS.md`.
 
