@@ -1,6 +1,6 @@
 ---
-version: '1.3'
-fecha: 2026-12-21
+version: '1.4'
+fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Visores de contenido: texto, Markdown con enlaces wiki, imágenes, HTML, CSV, PDF y Excel.'
 area: visores
@@ -63,7 +63,16 @@ Los archivos desconocidos muestran un aviso de que el formato todavía no se pue
 - Enlaces wiki `[[...]]`: se convierten y navegan en modo solo lectura (detalle en
   `docs/SPEC - ENLACES-WIKI.md`). Al hacer clic se abre la nota destino como nueva pestaña de la
   tarjeta activa o en la primera tarjeta vacía.
-- Pendiente en Fase 2: callouts.
+- Callouts estilo Obsidian: los blockquotes que empiezan por `[!tipo]` se renderizan como callouts
+  con color según el tipo (tokens de estado del tema) y un título opcional:
+  `> [!note] Título`. Sin título se usa el nombre del tipo en castellano. Tipos admitidos (con
+  alias en castellano): nota (`note`), información (`info`), resumen (`abstract`, `summary`,
+  `tldr`), consejo (`tip`, `hint`, `important`), éxito (`success`, `check`, `done`), pregunta
+  (`question`, `help`, `faq`), aviso (`warning`, `caution`, `attention`), peligro (`danger`,
+  `error`, `failure`, `fail`, `missing`, `bug`), ejemplo (`example`), tarea (`todo`) y cita
+  (`quote`, `cite`). Un tipo desconocido deja el blockquote normal. Los marcadores de plegado
+  (`[!note]-` / `[!note]+`) se aceptan, pero el callout siempre se muestra desplegado. Se
+  implementa con `pluginDeCallouts` (`src/utilidades/callouts.ts`), sin librerías nuevas.
 
 ## HTML
 
@@ -117,6 +126,7 @@ Los archivos desconocidos muestran un aviso de que el formato todavía no se pue
 - [x] Visor de HTML.
 - [x] Visor de hojas de cálculo (`xlsx`/`xls` y `csv`).
 - [x] Enlaces wiki de solo lectura (detalle en `docs/SPEC - ENLACES-WIKI.md`).
+- [x] Callouts de Markdown estilo Obsidian (detalle en la sección Markdown).
 - [x] Sistema de temas: 4 temas integrados y temas personalizados (detalle en
       `docs/SPEC - SISTEMA-DE-TEMAS.md`). Bloque de temas completo.
 - [x] Atajos de teclado y accesibilidad básica (detalle en `docs/REF - ARQUITECTURA.md`).

@@ -1,5 +1,5 @@
 ---
-version: '1.4'
+version: '1.5'
 fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Arquitectura, estructura real de carpetas, flujos clave y convenciones técnicas.'
@@ -104,6 +104,7 @@ Terrario/
 │   └── utilidades/
 │       ├── arbolDeArchivos.ts
 │       ├── arrastreDeArchivos.ts
+│       ├── callouts.ts
 │       ├── comandosDeBoveda.ts
 │       ├── csv.ts
 │       ├── datosBase64.ts
@@ -183,6 +184,11 @@ Los parámetros y validaciones de cada comando están en `docs/REF - MODELO-DE-D
 - **Lightbox de imágenes**: al hacer clic en una imagen, `VisorImagen` abre `LightboxImagen` (un
   `<dialog>` modal a pantalla completa) con zoom del 50% al 500% mediante botones, rueda, doble clic
   y teclas `+`/`-`/`0`; con zoom mayor que 100% se puede arrastrar para desplazarse.
+- **Callouts de Markdown**: `VisorMarkdown` añade `pluginDeCallouts` (`utilidades/callouts.ts`) a
+  `remarkPlugins`. Los blockquotes que empiezan por `[!tipo]` se convierten en callouts con clase
+  `callout-<tipo>` y título con clase `calloutTitulo`, usando los tokens de estado del tema.
+  Acepta tipos de Obsidian (`note`, `info`, `tip`, `warning`, `danger`, `example`, `quote`…) y
+  alias en castellano (`nota`, `consejo`, `aviso`, `peligro`…).
 - **Enlaces wiki**: `VisorMarkdown` convierte `[[...]]` a enlaces internos con
   `convertirEnlacesWikiAMarkdown` (`utilidades/enlacesWiki.ts`) antes de renderizar; al hacer clic,
   `resolverEnlaceWiki` busca el archivo en el árbol y lo abre con `abrirArchivo`. Si no existe,
@@ -226,15 +232,15 @@ Pendiente en Fase 2: animación de contenidos (por definir). El detalle de los v
 
 ## Visores de contenido
 
-| Contenido        | Librería                                       | Estado       | Notas                                                                                                                   |
-| ---------------- | ---------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| Markdown         | `react-markdown` + `remark-gfm` + CodeMirror 6 | Implementado | Render con tablas y checkboxes GFM; edición puntual con autoguardado; enlaces wiki en solo lectura. Callouts pendientes |
-| Texto plano      | nativo                                         | Implementado | Se muestra en un `<pre>` con scroll                                                                                     |
-| Imágenes         | nativo (data URL desde Rust)                   | Implementado | `jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`; lightbox con zoom y arrastre                                    |
-| PDF              | `react-pdf` (PDF.js) + `pdfjs-dist`            | Implementado | Páginas, zoom, búsqueda y miniaturas                                                                                    |
-| HTML             | nativo (`<iframe sandbox="">` con `srcDoc`)    | Implementado | Páginas guardadas, aisladas y sin scripts                                                                               |
-| CSV              | analizador propio (`utilidades/csv.ts`)        | Implementado | Tabla con filtro y orden por columna                                                                                    |
-| Hojas de cálculo | SheetJS (`xlsx`) para `xlsx`/`xls`             | Implementado | Pestañas por hoja; tabla con filtro y orden por columna                                                                 |
+| Contenido        | Librería                                       | Estado       | Notas                                                                                                                                      |
+| ---------------- | ---------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Markdown         | `react-markdown` + `remark-gfm` + CodeMirror 6 | Implementado | Render con tablas, checkboxes GFM, enlaces wiki en solo lectura y callouts de Obsidian con plugin propio; edición puntual con autoguardado |
+| Texto plano      | nativo                                         | Implementado | Se muestra en un `<pre>` con scroll                                                                                                        |
+| Imágenes         | nativo (data URL desde Rust)                   | Implementado | `jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`; lightbox con zoom y arrastre                                                       |
+| PDF              | `react-pdf` (PDF.js) + `pdfjs-dist`            | Implementado | Páginas, zoom, búsqueda y miniaturas                                                                                                       |
+| HTML             | nativo (`<iframe sandbox="">` con `srcDoc`)    | Implementado | Páginas guardadas, aisladas y sin scripts                                                                                                  |
+| CSV              | analizador propio (`utilidades/csv.ts`)        | Implementado | Tabla con filtro y orden por columna                                                                                                       |
+| Hojas de cálculo | SheetJS (`xlsx`) para `xlsx`/`xls`             | Implementado | Pestañas por hoja; tabla con filtro y orden por columna                                                                                    |
 
 ## Estilos y temas
 

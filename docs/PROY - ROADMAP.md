@@ -1,5 +1,5 @@
 ---
-version: '1.4'
+version: '1.5'
 fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Hoja de ruta por fases de Terrario: tareas, prioridades y criterios de salida.'
@@ -70,7 +70,7 @@ abiertas a la vez en el visualizador, corregirlas puntualmente y retomar su trab
 
 ## Fase 2 — Más formatos y pulido
 
-**Estado:** en curso (lightbox de imágenes, visores de HTML, CSV, PDF y hojas de cálculo y enlaces wiki hechos; bloque de temas completo (T1–T7); sistema de secciones y guía de uso hechos; atajos de teclado y accesibilidad básica hechos; animación de contenidos por definir).
+**Estado:** en curso (lightbox de imágenes, visores de HTML, CSV, PDF y hojas de cálculo y enlaces wiki hechos; bloque de temas completo (T1–T7); sistema de secciones y guía de uso hechos; atajos de teclado y accesibilidad básica hechos; callouts de Markdown hechos; animación de contenidos por definir).
 
 Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 
@@ -79,6 +79,8 @@ Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 - [x] **Visor de hojas de cálculo** (`xlsx`/`csv`): tablas interactivas (ordenar y filtrar).
 - [x] **Enlaces wiki `[[...]]` en modo solo lectura**: se renderizan y navegan, sin edición
       (el enlazado se hace en la app externa).
+- [x] **Callouts de Markdown** (estilo Obsidian): blockquotes con `[!tipo]` y título opcional,
+      con colores de estado del tema.
 - [x] **Lightbox/zoom** de imágenes (clic para ampliar, útil para mapas).
 - [x] **Sistema de temas**: temas integrados, temas propios y crear/editar/importar/exportar.
       Plan por etapas en la sección «Bloque de Temas» (`docs/SPEC - SISTEMA-DE-TEMAS.md`). Bloque completo.

@@ -1206,6 +1206,55 @@ body {
   border-left: 3px solid var(--color-borde);
 }
 
+.contenidoMarkdown .callout {
+  --color-callout: var(--color-info);
+  padding: 8px 12px;
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-secundario);
+  border: 1px solid var(--color-borde);
+  border-left: 3px solid var(--color-callout);
+  border-radius: 0 4px 4px 0;
+}
+
+.contenidoMarkdown .callout > :last-child {
+  margin-bottom: 0;
+}
+
+.contenidoMarkdown .calloutTitulo {
+  margin: 0 0 4px;
+  font-weight: 600;
+  color: var(--color-callout);
+}
+
+.contenidoMarkdown .callout-nota,
+.contenidoMarkdown .callout-informacion,
+.contenidoMarkdown .callout-resumen {
+  --color-callout: var(--color-info);
+}
+
+.contenidoMarkdown .callout-consejo,
+.contenidoMarkdown .callout-exito {
+  --color-callout: var(--color-exito);
+}
+
+.contenidoMarkdown .callout-aviso {
+  --color-callout: var(--color-aviso);
+}
+
+.contenidoMarkdown .callout-peligro {
+  --color-callout: var(--color-error);
+}
+
+.contenidoMarkdown .callout-pregunta,
+.contenidoMarkdown .callout-ejemplo,
+.contenidoMarkdown .callout-tarea {
+  --color-callout: var(--color-acento);
+}
+
+.contenidoMarkdown .callout-cita {
+  --color-callout: var(--color-texto-secundario);
+}
+
 .contenidoMarkdown table {
   width: 100%;
   border-collapse: collapse;

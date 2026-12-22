@@ -16,6 +16,7 @@ import {
   resolverEnlaceWiki,
 } from '../../../utilidades/enlacesWiki'
 import { mensajeDeError } from '../../../utilidades/mensajesDeError'
+import { pluginDeCallouts } from '../../../utilidades/callouts'
 
 const RETARDO_AUTOGUARDADO_MS = 800
 const EXTENSIONES_EDITOR = [markdown()]
@@ -234,7 +235,7 @@ export function VisorMarkdown({ contenido }: { contenido: ContenidoAbierto }) {
         ) : (
           <div className="contenidoMarkdown">
             <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
+              remarkPlugins={[remarkGfm, pluginDeCallouts]}
               components={{
                 a: ({ href, children }) => {
                   if (href?.startsWith(PREFIJO_ENLACE_WIKI)) {

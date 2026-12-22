@@ -33,6 +33,10 @@ export function SeccionGuiaDeUso() {
             Los enlaces wiki <code>[[nota]]</code> de las notas se pueden pulsar para abrir la nota
             destino.
           </li>
+          <li>
+            Las notas admiten callouts de Obsidian como <code>&gt; [!note]</code> o
+            <code>&gt; [!warning]</code>, con título opcional después del tipo.
+          </li>
         </ul>
 
         <h2>Organizar el visualizador</h2>

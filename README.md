@@ -30,7 +30,7 @@ Consulta `docs/PROY - ROADMAP.md` para el detalle de tareas y criterios de salid
 - **Ver contenido**: notas Markdown renderizadas, archivos `.txt`, imágenes
   (`jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`), páginas HTML (aisladas, sin scripts) y
   tablas CSV y libros de Excel (`.xlsx`/`.xls`) con filtro, orden por columna y pestañas por hoja, y
-  PDF con cambio de página, zoom, búsqueda y miniaturas. Los enlaces wiki `[[nota]]` de las notas se pueden pulsar para abrir la nota destino.
+  PDF con cambio de página, zoom, búsqueda y miniaturas. Los enlaces wiki `[[nota]]` de las notas se pueden pulsar para abrir la nota destino. Las notas admiten callouts de Obsidian (`> [!note]`, `> [!warning]`, etc.) con título opcional.
   Haz clic en una imagen para ampliarla en pantalla completa con zoom y arrastre.
 - **Organizar el visualizador**: elige entre 3 columnas, 4 cards, 4 columnas o 6 cards con los
   iconos de la esquina superior derecha.
