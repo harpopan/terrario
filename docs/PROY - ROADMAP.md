@@ -1,5 +1,5 @@
 ---
-version: '1.5'
+version: '1.6'
 fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Hoja de ruta por fases de Terrario: tareas, prioridades y criterios de salida.'
@@ -92,7 +92,8 @@ Objetivo: ampliar los tipos de contenido y pulir la experiencia.
       en `localStorage` (`terrario:seccion`).
 - [x] **Guía de uso**: sección con ayuda básica y referencia de atajos de teclado.
 - [ ] **Animación de contenidos** (por definir): sección con una representación visual/anímica
-      de los contenidos de la bóveda.
+      de los contenidos de la bóveda. Alternativas en
+      `docs/IDEA - Alternativas-de-Animacion-de-Contenidos.md`.
 
 **Criterio de salida:** la bóveda admite PDF, HTML y hojas de cálculo, los enlaces wiki se
 renderizan y navegan, y la apariencia es personalizable.

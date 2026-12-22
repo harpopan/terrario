@@ -1,5 +1,5 @@
 ---
-version: '1.5'
+version: '1.6'
 fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Visores de contenido: texto, Markdown con enlaces wiki, imágenes, HTML, CSV, PDF y Excel.'
@@ -133,4 +133,5 @@ Los archivos desconocidos muestran un aviso de que el formato todavía no se pue
 
 ## Pendiente en Fase 2
 
-_(Animación de contenidos, por definir.)_
+_(Animación de contenidos, por definir; alternativas en
+`docs/IDEA - Alternativas-de-Animacion-de-Contenidos.md`.)_

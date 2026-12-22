@@ -1,5 +1,5 @@
 ---
-version: '1.1'
+version: '1.2'
 fecha: 2026-12-22
 estado: ACTIVO
 descripcion: 'Índice de toda la documentación de Terrario y punto de entrada para buscar.'
@@ -34,6 +34,12 @@ taxonomía». El estado de cada documento se consulta en su frontmatter, no se r
 | `docs/SPEC - SISTEMA-DE-TEMAS.md`   | Temas de origen, contrato de tokens, temas personalizados e importación/exportación                 | Al tocar temas, tokens o estilos          |
 | `docs/SPEC - ENLACES-WIKI.md`       | Render y navegación de enlaces wiki en modo solo lectura                                            | Al tocar enlaces wiki o el visor Markdown |
 | `docs/SPEC - FORMATOS-Y-VISORES.md` | Visores de contenido: texto, Markdown con enlaces wiki y callouts, imágenes, HTML, CSV, PDF y Excel | Al tocar formatos o visores de contenido  |
+
+## Propuestas y exploración
+
+| Archivo                                                  | Qué contiene                                                                    | Cuándo consultarlo                                      |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `docs/IDEA - Alternativas-de-Animacion-de-Contenidos.md` | Ideas para la sección Animación de contenidos, sin grafo de nodos (sin decidir) | Al retomar o diseñar la sección Animación de contenidos |
 
 ## Documentación orientada al usuario
 
