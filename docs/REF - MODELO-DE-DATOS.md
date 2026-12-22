@@ -10,9 +10,8 @@ audiencia: desarrollador
 # Modelo de datos, estado y persistencia
 
 > Documenta los tipos del dominio, los stores de Zustand, los comandos del backend y lo que se
-> guarda en el almacenamiento local. Refleja el estado real del código al cerrar la Fase 1 y
-> mientras avanza la Fase 2 (el lightbox de imágenes no cambia el modelo de datos). Mantenlo
-> sincronizado con el código.
+> guarda en el almacenamiento local. Refleja el estado real del código en la Fase 2 (visores,
+> sistema de temas y sistema de secciones hechos). Mantenlo sincronizado con el código.
 
 ## Tipos del dominio (`src/tipos/`)
 

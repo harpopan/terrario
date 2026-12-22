@@ -18,8 +18,9 @@ audiencia: desarrollador
 
 Terrario es un **visualizador de sesión** construido con **Tauri 2**:
 
-- **Frontend** (TypeScript + React): toda la interfaz — cabecera, barra lateral, panel
-  visualizador con tarjetas y pestañas, visores de contenido, editor puntual y temas.
+- **Frontend** (TypeScript + React): toda la interfaz — cabecera con navegación de secciones, barra
+  lateral, panel visualizador con tarjetas y pestañas, visores de contenido, editor puntual, temas,
+  y las secciones Guía de uso y Animación de contenidos.
 - **Backend** (Rust mínimo): operaciones de sistema de archivos (leer árbol, crear, renombrar,
   borrar, leer y escribir notas, leer imágenes) y diálogos de carpeta.
 
