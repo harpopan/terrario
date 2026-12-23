@@ -28,12 +28,26 @@ export const TEMAS_DISPONIBLES: DefinicionTema[] = [
   { id: 'marea', nombre: 'Marea', modo: 'oscuro' },
 ]
 
+// Temas integrados deshabilitados de momento: no se muestran en el selector ni se pueden elegir.
+// Sus definiciones y estilos se conservan para poder reactivarlos en el futuro quitándolos de aquí.
+const IDS_TEMAS_DESHABILITADOS: ReadonlySet<IdentificadorTema> = new Set<IdentificadorTema>([
+  'oscuro',
+  'claro',
+  'marea',
+])
+
+/** Temas integrados que la interfaz muestra y permite elegir. */
+export const TEMAS_HABILITADOS: DefinicionTema[] = TEMAS_DISPONIBLES.filter(
+  (tema) => !IDS_TEMAS_DESHABILITADOS.has(tema.id),
+)
+
 const CLAVE_TEMA_GUARDADO = 'terrario:tema'
-const TEMA_POR_DEFECTO: NombreTema = 'oscuro'
+// Tema por defecto entre los habilitados (Samjoko mantiene la apariencia oscura de antes).
+const TEMA_POR_DEFECTO: NombreTema = 'samjoko'
 
 function temasConPersonalizados(personalizados: TemaPersonalizado[]): DefinicionTema[] {
   return [
-    ...TEMAS_DISPONIBLES,
+    ...TEMAS_HABILITADOS,
     ...personalizados.map((tema) => ({ id: tema.id, nombre: tema.nombre, modo: tema.modo })),
   ]
 }
@@ -43,7 +57,7 @@ function esTemaDisponible(
   personalizados: TemaPersonalizado[],
 ): valor is IdentificadorTema {
   return (
-    TEMAS_DISPONIBLES.some((tema) => tema.id === valor) ||
+    TEMAS_HABILITADOS.some((tema) => tema.id === valor) ||
     personalizados.some((tema) => tema.id === valor)
   )
 }
@@ -51,7 +65,7 @@ function esTemaDisponible(
 /** Devuelve el modo claro u oscuro de un tema (oscuro si no se encuentra). */
 export function obtenerModoTema(
   tema: IdentificadorTema,
-  temas: DefinicionTema[] = TEMAS_DISPONIBLES,
+  temas: DefinicionTema[] = TEMAS_HABILITADOS,
 ): ModoTema {
   return temas.find((definicion) => definicion.id === tema)?.modo ?? 'oscuro'
 }
@@ -102,7 +116,7 @@ interface EstadoTemas {
 
 export const usarEstadoTemas = create<EstadoTemas>((set, get) => ({
   temaActivo: TEMA_POR_DEFECTO,
-  temasDisponibles: TEMAS_DISPONIBLES,
+  temasDisponibles: TEMAS_HABILITADOS,
   temasPersonalizados: [],
   cambiarTema: (tema) => {
     if (!esTemaDisponible(tema, get().temasPersonalizados)) {

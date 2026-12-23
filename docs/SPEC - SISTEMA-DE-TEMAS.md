@@ -1,5 +1,5 @@
 ---
-version: '1.3'
+version: '1.4'
 fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Temas de origen, contrato de tokens, temas personalizados e importación/exportación.'
@@ -65,6 +65,12 @@ Terrario hoy tiene 8 tokens de color. Esta es la equivalencia directa con el arc
 `variablesTema.css` define los 7 temas con `data-tema`: `oscuro`, `claro`, `vivero`, `nautilus`,
 `akkoro`, `samjoko` y `marea`. Todos están registrados en `TEMAS_DISPONIBLES` (`estadoTemas.ts`) con
 su `modo` (claro u oscuro).
+
+- **Temas deshabilitados**: `oscuro`, `claro` y `marea` no se muestran en el selector ni se pueden
+  elegir. Sus definiciones y estilos se conservan; para reactivarlos basta con quitarlos de
+  `IDS_TEMAS_DESHABILITADOS` en `estadoTemas.ts`. El selector usa `TEMAS_HABILITADOS`.
+- **Tema por defecto**: `samjoko`, para mantener la apariencia oscura cuando el tema guardado no
+  está habilitado o no existe.
 
 Mapeo aplicado desde el archivo de origen:
 
