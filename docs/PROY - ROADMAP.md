@@ -1,5 +1,5 @@
 ---
-version: '1.8'
+version: '1.9'
 fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Hoja de ruta por fases de Terrario: tareas, prioridades y criterios de salida.'
@@ -149,7 +149,7 @@ personalizados. Análisis e inventario en `docs/SPEC - SISTEMA-DE-TEMAS.md`.
 Objetivo: funcionalidades opcionales, en orden de prioridad acordado.
 
 1. [ ] **Tiradas de dados** (primer extra; rápido y de uso constante).
-2. [ ] **Mapas con pines** (notas sobre imagen).
+2. [ ] **Mapas con pines** (notas sobre imagen). Plan en `docs/SPEC - MAPAS-Y-PINES.md`.
 3. _(opcional)_ **Línea temporal** de eventos de la campaña/juego.
 
 **Criterio de salida:** los extras se integran sin romper el núcleo y cada uno es usable por separado.

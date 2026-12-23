@@ -1,5 +1,5 @@
 ---
-version: '1.3'
+version: '1.4'
 fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Índice de toda la documentación de Terrario y punto de entrada para buscar.'
@@ -35,6 +35,7 @@ taxonomía». El estado de cada documento se consulta en su frontmatter, no se r
 | `docs/SPEC - ENLACES-WIKI.md`            | Render y navegación de enlaces wiki en modo solo lectura                                            | Al tocar enlaces wiki o el visor Markdown         |
 | `docs/SPEC - FORMATOS-Y-VISORES.md`      | Visores de contenido: texto, Markdown con enlaces wiki y callouts, imágenes, HTML, CSV, PDF y Excel | Al tocar formatos o visores de contenido          |
 | `docs/SPEC - ANIMACION-DE-CONTENIDOS.md` | Plan de la isla low-poly: zonas por carpeta, archivos como árboles e interacción                    | Al implementar la sección Animación de contenidos |
+| `docs/SPEC - MAPAS-Y-PINES.md`           | Pines sobre imágenes: archivo por imagen, colores, título y nota                                    | Al implementar el extra «Mapas con pines»         |
 
 ## Documentación orientada al usuario
 

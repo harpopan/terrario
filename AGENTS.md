@@ -72,7 +72,8 @@ Terrario/
 │   ├── SPEC - SISTEMA-DE-TEMAS.md       # Temas, tokens y temas personalizados
 │   ├── SPEC - ENLACES-WIKI.md           # Enlaces wiki en solo lectura
 │   ├── SPEC - FORMATOS-Y-VISORES.md     # Detalle de los visores de contenido
-│   └── SPEC - ANIMACION-DE-CONTENIDOS.md # Plan de la isla de contenidos
+│   ├── SPEC - ANIMACION-DE-CONTENIDOS.md # Plan de la isla de contenidos
+│   └── SPEC - MAPAS-Y-PINES.md          # Pines sobre imágenes (extra Fase 3)
 ├── src/                          # Frontend (TypeScript + React)
 ├── src-tauri/                    # Backend Tauri (Rust mínimo) + iconos
 └── package.json
