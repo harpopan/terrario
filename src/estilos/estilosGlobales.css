@@ -245,6 +245,17 @@ body {
   );
 }
 
+.iconoTema {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--color-texto-secundario);
+}
+
+.opcionTemaActiva .iconoTema {
+  color: var(--color-acento);
+}
+
 .nombreOpcionTema {
   flex: 1;
   min-width: 0;

@@ -1,5 +1,5 @@
 ---
-version: '1.4'
+version: '1.5'
 fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Temas de origen, contrato de tokens, temas personalizados e importación/exportación.'
@@ -138,11 +138,17 @@ paleta oceánica: fondos azul profundo, acento turquesa y texto azul claro.
 ## Selector de temas (T4, hecho)
 
 - `BotonTema` (cabecera) ya no alterna oscuro/claro: abre un menú desplegable con la lista de
-  temas. Cada opción muestra una muestra circular (fondo principal y color de acento) y una marca
-  de verificación en el tema activo.
-- La muestra usa `data-tema` en el propio elemento. Por eso los selectores de tema de
-  `variablesTema.css` son `[data-tema='...']` (sin `:root`) y los tokens se resuelven también
-  dentro de la muestra.
+  temas. Cada tema integrado muestra un icono de línea (`IconoTema`) y una marca de verificación
+  en el tema activo. Los temas personalizados conservan la muestra circular de colores.
+- **Iconos de tema** (`componentes/tema/IconoTema.tsx`): iconos de línea de IconOven (MIT), con
+  rejilla de 24 px y trazo de 1,5 como Heroicons (Heroicons no incluye estos motivos). Vivero =
+  planta, Nautilus = concha, Akkoro = pulpo, Samjoko = cuervo; Oscuro = luna, Claro = sol y
+  Marea = ola (temas deshabilitados, listos por si se reactivan). El icono toma el color del texto
+  (acento en el tema activo).
+- Los iconos usan `stroke="currentColor"`, así que se adaptan al tema sin tokens nuevos. Las
+  muestras personalizadas siguen usando `data-tema` en el propio elemento; por eso los selectores
+  de tema de `variablesTema.css` son `[data-tema='...']` (sin `:root`) y los tokens se resuelven
+  también dentro de la muestra.
 - El menú se cierra al elegir un tema, al pulsar fuera o con `Esc`. Usa `role="listbox"` y
   `aria-expanded`/`aria-selected`; la navegación con flechas queda para T7.
 - Se mantienen `terrario:tema` y los ids `oscuro` y `claro`; al reiniciar se conserva la elección.

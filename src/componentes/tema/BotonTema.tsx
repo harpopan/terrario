@@ -12,6 +12,7 @@ import { obtenerTokensActualesDelDocumento } from '../../utilidades/temasPersona
 import { DialogoExportarTema } from './DialogoExportarTema'
 import { DialogoImportarTema } from './DialogoImportarTema'
 import { DialogoTemaPersonalizado } from './DialogoTemaPersonalizado'
+import { IconoTema } from './IconoTema'
 
 // Las acciones «Nuevo» e «Importar» están deshabilitadas de momento; el código se conserva
 // para poder reactivarlas en el futuro cambiando esta constante a true.
@@ -182,7 +183,7 @@ export function BotonTema() {
                     aria-hidden="true"
                   />
                 ) : (
-                  <span className="muestraTema" data-tema={tema.id} aria-hidden="true" />
+                  <IconoTema tema={tema.id} />
                 )}
                 <span className="nombreOpcionTema">{tema.nombre}</span>
                 {activo && <Check size={14} aria-hidden="true" />}
