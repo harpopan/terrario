@@ -1,5 +1,5 @@
 ---
-version: '1.8'
+version: '1.9'
 fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Arquitectura, estructura real de carpetas, flujos clave y convenciones técnicas.'
@@ -18,7 +18,7 @@ audiencia: desarrollador
 
 Terrario es un **visualizador de sesión** construido con **Tauri 2**:
 
-- **Frontend** (TypeScript + React): toda la interfaz — cabecera con navegación de secciones, barra
+- **Frontend** (TypeScript + React): toda la interfaz — cabecera con icono de la app y navegación de secciones, barra
   lateral, panel visualizador con tarjetas y pestañas, visores de contenido, editor puntual, temas,
   y las secciones Guía de uso y Animación de contenidos.
 - **Backend** (Rust mínimo): operaciones de sistema de archivos (leer árbol, crear, renombrar,
@@ -44,7 +44,8 @@ Terrario/
 │   ├── REF - MODELO-DE-DATOS.md
 │   ├── SPEC - SISTEMA-DE-TEMAS.md
 │   ├── SPEC - ENLACES-WIKI.md
-│   └── SPEC - FORMATOS-Y-VISORES.md
+│   ├── SPEC - FORMATOS-Y-VISORES.md
+│   └── SPEC - ANIMACION-DE-CONTENIDOS.md
 ├── src/
 │   ├── main.tsx                   # Inicio: tema, restauración de sesión y render
 │   ├── App.tsx                    # Cabecera con navegación de secciones, barra lateral y DndContext
@@ -155,6 +156,10 @@ Los parámetros y validaciones de cada comando están en `docs/REF - MODELO-DE-D
 
 ## Flujos clave
 
+- **Cabecera y ventana**: la cabecera muestra el botón de barra lateral, el título «Terrario» y, a
+  su derecha, el icono de la app (`public/favicon.png`). En el `setup` de `src-tauri/src/lib.rs` se
+  aplica el icono por defecto de la app a la ventana con `set_icon` para la barra de título (donde
+  el sistema lo permite).
 - **Secciones**: la cabecera muestra `BarraDeSecciones` con tres secciones (Visualizador, Guía de
   uso y Animación de contenidos). `estadoNavegacion` guarda la sección activa en `terrario:seccion`;
   el `DndContext` y el área de trabajo solo se montan en la sección Visualizador, y las otras dos son
