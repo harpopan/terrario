@@ -952,7 +952,7 @@ body {
   overflow-x: auto;
   overflow-y: hidden;
   /* Hueco para que la barra de desplazamiento horizontal no tape las pestañas. */
-  padding-bottom: 4px;
+  padding-bottom: 8px;
   background-color: var(--color-pestana-inactiva-fondo);
   border-bottom: 1px solid var(--color-borde);
   scrollbar-width: thin;
