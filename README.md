@@ -112,6 +112,10 @@ _(Se completará en la Fase 4, cuando existan instalables.)_
 | `npm run lint`         | Comprueba el estilo de código (ESLint) |
 | `npm run format`       | Formatea el código (Prettier)          |
 | `npm run format:check` | Verifica el formato sin modificar nada |
+| `npm run empaquetar`   | Comprueba el código y compila los instalables del sistema actual |
+| `npm run empaquetar:rapido` | Compila en depuración sin generar instalables |
+| `npm run empaquetar:windows` / `:linux` / `:macos` | Como `empaquetar`, con los paquetes propios de ese sistema |
+| `npm run version -- X.Y.Z` | Cambia la versión en `package.json`, `Cargo.toml` y `tauri.conf.json` |
 
 Para el backend Rust: `cargo check` dentro de `src-tauri/`.
 

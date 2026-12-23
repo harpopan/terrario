@@ -10,7 +10,13 @@
     "tauri": "tauri",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "empaquetar": "node scripts/empaquetar.mjs",
+    "empaquetar:rapido": "node scripts/empaquetar.mjs --rapido",
+    "empaquetar:windows": "node scripts/empaquetar.mjs --paquetes msi,nsis",
+    "empaquetar:linux": "node scripts/empaquetar.mjs --paquetes deb,appimage",
+    "empaquetar:macos": "node scripts/empaquetar.mjs --paquetes dmg,app",
+    "version": "node scripts/version.mjs"
   },
   "dependencies": {
     "@codemirror/lang-markdown": "^6.5.3",

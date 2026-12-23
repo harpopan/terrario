@@ -1,5 +1,5 @@
 ---
-version: '1.10'
+version: '1.11'
 fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Hoja de ruta por fases de Terrario: tareas, prioridades y criterios de salida.'
@@ -160,11 +160,16 @@ Objetivo: funcionalidades opcionales, en orden de prioridad acordado.
 
 ## Fase 4 — Empaquetado y distribución
 
-**Estado:** en curso (icono definitivo hecho; resto pendiente).
+**Estado:** en curso (icono definitivo y scripts de empaquetado hechos; resto pendiente).
 
 Objetivo: entregar la app a usuarios en los tres sistemas.
 
 - [ ] Compilar instalables: Windows (`.msi`/`.exe`), Linux (`.deb`/`.AppImage`) y macOS (`.dmg`).
+- [x] **Scripts de empaquetado y versión**: `scripts/empaquetar.mjs` (atajos `npm run empaquetar`,
+      `empaquetar:rapido`, `empaquetar:windows`, `empaquetar:linux` y `empaquetar:macos`) y
+      `scripts/version.mjs` (`npm run version -- X.Y.Z`, actualiza `package.json`, `Cargo.toml` y
+      `tauri.conf.json`). Windows probado con `.msi` y `.exe`; Linux y macOS pendientes de probar
+      en su sistema.
 - [x] Sustituir el icono placeholder por el **icono definitivo** (original en `assets/`).
 - [ ] Completar el **README** orientado a usuarios (instalación y uso).
 - [ ] Firma de binarios (opcional) y publicación.
