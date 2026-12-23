@@ -1,5 +1,5 @@
 ---
-version: '1.1'
+version: '1.2'
 fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Pines sobre imágenes: archivo por imagen, colores, título y nota.'
@@ -27,16 +27,14 @@ audiencia: desarrollador
 Los pines de cada imagen viven en **un archivo JSON junto a la imagen**, en la misma carpeta:
 
 ```
-<nombre de la imagen sin extensión>_pines.json
+<nombre de la imagen con extensión>_pines.json
 ```
 
-- `mapas/ciudad.png` → `mapas/ciudad_pines.json`
-- `mapas/region/mapa.webp` → `mapas/region/mapa_pines.json`
-- `mapas/version.final.jpg` → `mapas/version.final_pines.json` (solo se quita la última extensión)
+- `mapas/ciudad.png` → `mapas/ciudad.png_pines.json`
+- `mapas/region/mapa.webp` → `mapas/region/mapa.webp_pines.json`
 
-Como el nombre es legible, el archivo se reconoce de un vistazo en el explorador de archivos.
-Si en la misma carpeta hay dos imágenes con el mismo nombre base y distinta extensión
-(`mapa.png` y `mapa.jpg`), comparten el mismo archivo de pines. Ver «Límites conocidos».
+Se usa el nombre completo de la imagen (con extensión) para que dos imágenes con el mismo nombre
+y distinta extensión en la misma carpeta (`mapa.png` y `mapa.jpg`) no compartan pines.
 
 ### Visibilidad
 
@@ -192,8 +190,7 @@ export interface EstadoPinesDeImagen {
 
 - Constantes: `COLORES_DE_PIN` (id, nombre y hex), `COLOR_PIN_POR_DEFECTO`, `MAXIMO_PINES_POR_IMAGEN`,
   `LARGO_MAXIMO_TITULO`, `LARGO_MAXIMO_NOTA`.
-- `rutaDeArchivoDePines(rutaImagen)`: misma carpeta + nombre de la imagen sin la última extensión
-  + `_pines.json`.
+- `rutaDeArchivoDePines(rutaImagen)`: misma carpeta + nombre completo de la imagen + `_pines.json`.
 - `analizarArchivoDePines(texto, rutaImagen)`: valida y normaliza; devuelve
   `{ ok: true, pines }` o `{ ok: false, error }` si el archivo está dañado.
 - `serializarArchivoDePines(rutaImagen, pines)`: JSON con la forma del formato.
@@ -257,9 +254,6 @@ botón Pines, ficha y diálogo) usa los tokens del tema activo.
 ## Límites conocidos
 
 - Solo imágenes: los PDF y el resto de visores no admiten pines.
-- Dos imágenes con el mismo nombre base y distinta extensión en la misma carpeta (`mapa.png` y
-  `mapa.jpg`) comparten archivo de pines. No se resuelve con sufijos: el campo `imagen` del archivo
-  indica a qué imagen pertenecían y, si no coincide, el visor muestra un aviso al crear un pin.
 - Un archivo de pines huérfano (imagen renombrada o borrada fuera de Terrario) no se borra solo;
   queda oculto en el árbol.
 - El lightbox no permite crear ni mover pines.
