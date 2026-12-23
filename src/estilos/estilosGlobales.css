@@ -90,6 +90,13 @@ body {
   color: var(--color-texto-secundario);
 }
 
+.iconoAplicacionCabecera {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .contenidoAplicacion {
   display: flex;
   flex: 1;

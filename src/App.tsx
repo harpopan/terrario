@@ -69,6 +69,7 @@ function App() {
         <div className="cabeceraIzquierda">
           {seccionActiva === 'visualizador' && <BotonBarraLateral />}
           <span className="tituloAplicacion">Terrario</span>
+          <img className="iconoAplicacionCabecera" src="/favicon.png" alt="" aria-hidden="true" />
         </div>
         <BarraDeSecciones />
         <div className="cabeceraAcciones">

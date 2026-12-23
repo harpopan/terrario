@@ -226,4 +226,4 @@ import { GUI as i } from "three/addons/libs/lil-gui.module.min.js";
     })();
   const D = document.createElement("a");
   (D.style.display = "none"), document.body.appendChild(D);
-})();
+}();

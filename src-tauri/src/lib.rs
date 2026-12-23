@@ -1,5 +1,7 @@
 mod comandos;
 
+use tauri::Manager;
+
 /// Punto de entrada del backend de Terrario.
 /// Registra los plugins de Tauri y los comandos de sistema de archivos.
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -19,6 +21,12 @@ pub fn run() {
             comandos::boveda::leer_hoja_de_calculo_de_boveda
         ])
         .setup(|app| {
+            // Asegura que la ventana use el icono de la app en la barra de título.
+            if let Some(icono) = app.default_window_icon().cloned() {
+                if let Some(ventana) = app.get_webview_window("main") {
+                    let _ = ventana.set_icon(icono);
+                }
+            }
             if cfg!(debug_assertions) {
                 app.handle().plugin(
                     tauri_plugin_log::Builder::default()
