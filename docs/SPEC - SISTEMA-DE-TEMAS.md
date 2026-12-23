@@ -1,5 +1,5 @@
 ---
-version: '1.5'
+version: '1.6'
 fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Temas de origen, contrato de tokens, temas personalizados e importación/exportación.'
@@ -27,7 +27,8 @@ audiencia: desarrollador
   3D (5), paleta de grafo por carpeta (8), semillero por tipo (26) y mapas (13).
 - El archivo de origen usa el atributo `data-theme`; Terrario usa `data-tema`. El primer bloque
   combina `:root` con `vivero` (es el tema por defecto de la app externa); en Terrario el tema por
-  defecto es `oscuro`, así que al integrar **no** se heredará a `:root`.
+  defecto es `samjoko` (lo aplica `inicializarTema`; el CSS conserva `oscuro` como respaldo en
+  `:root`), así que el bloque de Vivero **no** se hereda a `:root`.
 - Comentarios: el archivo tiene finales de línea CRLF y comillas mezcladas (`"vivero"` y
   `'nautilus'`). Al copiarlo se normaliza el formato.
 
@@ -45,21 +46,6 @@ audiencia: desarrollador
 | Semillero             | No                  | Terrario no tiene tipos de nota ni semillero                                                     |
 | Mapas                 | Después             | Reservado para el extra «Mapas con pines» (Fase 3); el fondo, borde y badge encajan con tarjetas |
 
-## Equivalencia de tokens propuesta
-
-Terrario hoy tiene 8 tokens de color. Esta es la equivalencia directa con el archivo de origen:
-
-| Token según el uso        | Variable de origen      | Token de Terrario actual   |
-| ------------------------- | ----------------------- | -------------------------- |
-| Fondo base                | `--fondo-principal`     | `--color-fondo-principal`  |
-| Fondo de barra y tarjetas | `--fondo-barra-lateral` | `--color-fondo-secundario` |
-| Fondo elevado (hover)     | `--fondo-hover`         | `--color-fondo-elevado`    |
-| Texto principal           | `--texto-primario`      | `--color-texto-principal`  |
-| Texto secundario          | `--texto-secundario`    | `--color-texto-secundario` |
-| Borde normal              | `--borde-interfaz`      | `--color-borde`            |
-| Acento                    | `--color-acento`        | `--color-acento`           |
-| Error                     | `--estado-error`        | `--color-error`            |
-
 ## Temas integrados (T3, hecho)
 
 `variablesTema.css` define los 7 temas con `data-tema`: `oscuro`, `claro`, `vivero`, `nautilus`,
@@ -72,7 +58,7 @@ su `modo` (claro u oscuro).
 - **Tema por defecto**: `samjoko`, para mantener la apariencia oscura cuando el tema guardado no
   está habilitado o no existe.
 
-Mapeo aplicado desde el archivo de origen:
+Equivalencia de tokens aplicada desde el archivo de origen:
 
 | Origen                                | Terrario                                                  |
 | ------------------------------------- | --------------------------------------------------------- |
@@ -93,9 +79,9 @@ Mapeo aplicado desde el archivo de origen:
 
 - `grafo-*` (salvo la arista) y `semillero-*` no se integran. `mapa-*` queda reservado para la
   Fase 3.
-- **Contraste**: `--color-texto-sobre-acento` se ajusta por tema: oscuro y nautilus usan blanco;
-  Vivero (`#1f2a1f`), Akkoro (`#1b1524`) y Samjoko (`#0f0f11`) usan texto oscuro porque sus
-  acentos claros no dan contraste suficiente con blanco.
+- **Contraste**: `--color-texto-sobre-acento` se ajusta por tema: Oscuro, Claro y Nautilus usan
+  blanco; Vivero (`#1f2a1f`), Akkoro (`#1b1524`), Samjoko (`#0f0f11`) y Marea (`#0d1720`) usan
+  texto oscuro porque sus acentos no dan contraste suficiente con blanco.
 - Los tokens comunes a todos los temas (documento, backdrop y lightbox) viven en `:root`.
 
 ## Tema propio Marea (T5, hecho)
@@ -132,8 +118,8 @@ paleta oceánica: fondos azul profundo, acento turquesa y texto azul claro.
 - Contraste revisado a ojo: el texto oscuro sobre el acento turquesa da buena lectura (el acento
   claro no contrasta bien con blanco); el texto principal sobre los fondos supera de largo el
   contraste mínimo; el error `#cf5f5f` se lee con blanco (`--color-texto-sobre-error`).
-- El tema está disponible en el selector como «Marea» y se guarda en `terrario:tema` con el id
-  `marea`.
+- El tema está definido con el id `marea` y se guarda en `terrario:tema` si se selecciona, pero
+  está **deshabilitado** de momento en el selector (ver «Temas integrados»).
 
 ## Selector de temas (T4, hecho)
 
@@ -150,7 +136,7 @@ paleta oceánica: fondos azul profundo, acento turquesa y texto azul claro.
   de tema de `variablesTema.css` son `[data-tema='...']` (sin `:root`) y los tokens se resuelven
   también dentro de la muestra.
 - El menú se cierra al elegir un tema, al pulsar fuera o con `Esc`. Usa `role="listbox"` y
-  `aria-expanded`/`aria-selected`; la navegación con flechas queda para T7.
+  `aria-expanded`/`aria-selected`; la navegación con flechas, `Inicio` y `Fin` se detalla en T7.
 - Se mantienen `terrario:tema` y los ids `oscuro` y `claro`; al reiniciar se conserva la elección.
   CodeMirror elige su variante con `obtenerModoTema` (campo `modo` del tema).
 
@@ -185,7 +171,8 @@ paleta oceánica: fondos azul profundo, acento turquesa y texto azul claro.
 - Navegación por teclado en el menú de temas: flechas arriba/abajo, `Inicio`, `Fin`, `Esc` (cierra y
   devuelve el foco al botón) y foco inicial en la opción activa.
 - Barra de desplazamiento con los tokens `--color-scrollbar` y `--color-scrollbar-hover` (Firefox y
-  motores WebKit).
+  motores WebKit). La barra horizontal de las pestañas es más fina (6 px) y tiene un hueco inferior
+  para no tapar los nombres; el editor Markdown y el texto plano tienen su propia barra vertical.
 - Placeholders con `--color-texto-inactivo`; iconos de cabecera y barra lateral con
   `--color-icono`, `--color-icono-activo` e `--color-icono-inactivo`; distribución activa con
   `--color-item-activo`; rejillas de tabla con `--color-borde-suave`.
@@ -235,18 +222,8 @@ integrados y en los temas personalizados; los estados (`--color-aviso`, `--color
 - **Persistencia**: `terrario:tema` guarda cualquier id de los 7 temas integrados o de los temas
   personalizados (`personalizado-…`); se conservan los ids `oscuro` y `claro`.
 
-## Plan por etapas
+## Etapas del bloque de temas
 
-El detalle con criterios de salida está en `docs/PROY - ROADMAP.md`, sección «Bloque de Temas». Resumen:
-
-1. **T1 — Análisis** (hecho): inventario y mapa de equivalencias (este documento).
-2. **T2 — Contrato de tokens** (hecho): `variablesTema.css` ampliado, `oscuro` y `claro` migrados
-   sin cambiar su aspecto y sin colores fijos en `estilosGlobales.css`.
-3. **T3 — Integrar los 4 temas existentes** (hecho): Vivero, Nautilus, Akkoro y Samjoko con
-   `data-tema`.
-4. **T4 — Selector de temas** (hecho): lista con nombre y muestra, persistencia y modo
-   claro/oscuro.
-5. **T5 — Tema nuevo propio** (hecho): tema Marea con paleta oceánica y el mismo contrato de
-   tokens.
-6. **T6 — Temas personalizados** (hecho): crear, editar, importar y exportar temas propios.
-7. **T7 — Pulido y accesibilidad** (hecho): scrollbars, iconos, placeholders, foco y teclado.
+El estado y los criterios de salida de las etapas T1–T7 viven en `docs/PROY - ROADMAP.md`, sección
+«Bloque de Temas». Este documento es el contrato técnico: temas de origen, tokens, selector,
+temas personalizados y decisiones de integración.

@@ -1,6 +1,6 @@
 ---
-version: '1.5'
-fecha: 2026-12-22
+version: '1.6'
+fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Arquitectura, estructura real de carpetas, flujos clave y convenciones técnicas.'
 area: arquitectura
@@ -76,6 +76,7 @@ Terrario/
 │   │   │       └── VisorPdf.tsx
 │   │   ├── tema/
 │   │   │   ├── BotonTema.tsx      # Selector de temas, acciones y menú
+│   │   │   ├── IconoTema.tsx      # Iconos SVG de los temas integrados
 │   │   │   ├── DialogoTemaPersonalizado.tsx
 │   │   │   ├── DialogoImportarTema.tsx
 │   │   │   └── DialogoExportarTema.tsx
@@ -194,29 +195,36 @@ Los parámetros y validaciones de cada comando están en `docs/REF - MODELO-DE-D
   `resolverEnlaceWiki` busca el archivo en el árbol y lo abre con `abrirArchivo`. Si no existe,
   muestra un aviso en la barra del visor. Detalle en `docs/SPEC - ENLACES-WIKI.md`.
 - **Editar Markdown**: `VisorMarkdown` carga la nota con `leer_archivo_de_texto`, muestra la vista
-  renderizada por defecto y permite pasar a un editor CodeMirror 6. Los cambios se guardan con
-  retardo de 800 ms, con `Ctrl/Cmd+S`, con el botón «Guardar ahora» y al desmontar la vista,
-  mediante `escribir_archivo_de_texto`.
+  renderizada por defecto y permite pasar a un editor CodeMirror 6. El contenedor del editor
+  (`.contenedorEditorMarkdown`) da altura al wrapper `.cm-theme` y el `.cm-scroller` tiene
+  desplazamiento propio, para que aparezca la barra vertical cuando el texto no cabe. Los cambios
+  se guardan con retardo de 800 ms, con `Ctrl/Cmd+S`, con el botón «Guardar ahora» y al desmontar
+  la vista, mediante `escribir_archivo_de_texto`.
 - **Distribución**: `BarraDeDistribucion` cambia entre 3 columnas (3×1), 4 cards (2×2), 4 columnas
   (4×1) y 6 cards (3×2). Al reducir la distribución, las pestañas de las tarjetas sobrantes pasan a
   la última tarjeta.
 - **Abrir contenido y pestañas**: hacer clic en un archivo del árbol lo abre en la primera tarjeta
   vacía o en la tarjeta activa. Arrastrar con dnd-kit desde el árbol (`DndContext` en `App.tsx`) lo
   suelta como pestaña en la tarjeta de destino; arrastrar una pestaña la mueve a otra tarjeta.
-  Cada pestaña se activa con clic y se cierra con la ×.
+  Cada pestaña se activa con clic y se cierra con la ×. Cuando hay muchas pestañas, la barra
+  `.pestanasContenido` desplaza en horizontal con una barra fina y un hueco inferior para no tapar
+  los nombres.
 - **Restaurar sesión**: al arrancar, `main.tsx` llama a `restaurarUltimaSesion()`: lee
   `terrario:sesion` de `localStorage`, valida el formato, vuelve a leer el árbol de la bóveda,
   descarta pestañas de archivos inexistentes y reconstruye bóveda y visualizador. Después,
   `iniciarPersistenciaDeSesion()` escucha ambos stores y guarda cada cambio. Si la bóveda falla, se
   muestra el error y la sesión guardada se conserva.
-- **Temas**: `BotonTema` abre el selector de temas (lista con muestra de color, navegación con
-  flechas y acciones para temas personalizados). `estadoTemas` aplica `data-tema` en `<html>` y
-  guarda la elección en `terrario:tema`; los temas personalizados se guardan en
-  `terrario:temasPersonalizados` y se aplican como variables en línea. Integrados: oscuro, claro,
-  vivero, nautilus, akkoro, samjoko y marea. Detalle en `docs/SPEC - SISTEMA-DE-TEMAS.md`.
-- **Temas personalizados**: desde el selector, **Nuevo** abre `DialogoTemaPersonalizado` (nombre,
-  modo y 36 tokens validados); **Importar** abre `DialogoImportarTema` (JSON validado); cada tema
-  propio tiene editar, `DialogoExportarTema` y eliminar con confirmación.
+- **Temas**: `BotonTema` abre el selector de temas (lista con icono `IconoTema` para los integrados,
+  muestra de color para los personalizados, navegación con flechas y acciones para temas
+  personalizados). `estadoTemas` aplica `data-tema` en `<html>` y guarda la elección en
+  `terrario:tema`; los temas personalizados se guardan en `terrario:temasPersonalizados` y se
+  aplican como variables en línea. Los 7 temas integrados están definidos, pero Oscuro, Claro y
+  Marea están deshabilitados en el selector (`IDS_TEMAS_DESHABILITADOS`); el tema por defecto es
+  Samjoko. Detalle en `docs/SPEC - SISTEMA-DE-TEMAS.md`.
+- **Temas personalizados**: **Nuevo** (`DialogoTemaPersonalizado`: nombre, modo y 36 tokens
+  validados) e **Importar** (`DialogoImportarTema`: JSON validado) están ocultos de momento
+  (`PERMITIR_CREAR_E_IMPORTAR_TEMAS = false` en `BotonTema.tsx`), con el código conservado. Los
+  temas propios existentes mantienen editar, `DialogoExportarTema` y eliminar con confirmación.
 
 - **Atajos de teclado y accesibilidad**: `GestorDeAtajos` (montado en `App.tsx`) escucha
   `keydown` en la ventana: `Ctrl/Cmd+O` abre la bóveda, `Ctrl/Cmd+B` muestra u oculta la barra
@@ -246,8 +254,10 @@ Pendiente en Fase 2: animación de contenidos (por definir). El detalle de los v
 
 - `variablesTema.css`: **único archivo con colores literales**. Tokens en castellano
   (`--color-fondo-principal`, `--color-acento`, `--color-pestana-activa-fondo`,
-  `--color-texto-sobre-acento`, `--sombra-flotante`…, `--espaciado-base`) para el tema oscuro (por
-  defecto) y el claro, aplicados con `data-tema`. Contrato completo en `docs/SPEC - SISTEMA-DE-TEMAS.md`.
+  `--color-texto-sobre-acento`, `--sombra-flotante`…, `--espaciado-base`) para los 7 temas
+  integrados, aplicados con `data-tema`. El CSS usa `oscuro` como respaldo en `:root`; la app
+  aplica `samjoko` por defecto desde `estadoTemas.ts`. Contrato completo en
+  `docs/SPEC - SISTEMA-DE-TEMAS.md`.
 - `estilosGlobales.css`: estilos de componentes y visores con clases descriptivas en castellano.
   No se usan CSS Modules ni librerías de estilos.
 

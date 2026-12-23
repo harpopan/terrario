@@ -1,6 +1,6 @@
 ---
-version: '1.6'
-fecha: 2026-12-22
+version: '1.7'
+fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Visores de contenido: texto, Markdown con enlaces wiki, imágenes, HTML, CSV, PDF y Excel.'
 area: visores
@@ -56,7 +56,8 @@ Los archivos desconocidos muestran un aviso de que el formato todavía no se pue
 - `VisorMarkdown` carga la nota con `leer_archivo_de_texto` y la muestra renderizada por defecto con
   `react-markdown` + `remark-gfm` (tablas y checkboxes GFM).
 - El botón **Editar** abre un editor CodeMirror 6 con resaltado de Markdown; el botón **Vista
-  previa** vuelve al modo lectura.
+  previa** vuelve al modo lectura. El editor ocupa el alto disponible de la tarjeta y tiene su
+  propia barra de desplazamiento vertical cuando el texto no cabe.
 - Guardado: autoguardado con retardo de 800 ms, botón **Guardar ahora**, atajo `Ctrl/Cmd+S` y
   guardado de lo pendiente al cerrar la pestaña o cambiar de contenido, mediante
   `escribir_archivo_de_texto` (solo notas `.md`/`.markdown` existentes dentro de la bóveda).
@@ -119,19 +120,10 @@ Los archivos desconocidos muestran un aviso de que el formato todavía no se pue
 - Límite conocido: las fórmulas se muestran con su resultado calculado por SheetJS (no se recalcula
   en los formatos que no guardan caché).
 
-## Estado de la Fase 2
+## Estado de los visores
 
-- [x] Lightbox/zoom de imágenes.
-- [x] Visor de PDF.
-- [x] Visor de HTML.
-- [x] Visor de hojas de cálculo (`xlsx`/`xls` y `csv`).
-- [x] Enlaces wiki de solo lectura (detalle en `docs/SPEC - ENLACES-WIKI.md`).
-- [x] Callouts de Markdown estilo Obsidian (detalle en la sección Markdown).
-- [x] Sistema de temas: 7 temas integrados y temas personalizados (detalle en
-      `docs/SPEC - SISTEMA-DE-TEMAS.md`). Bloque de temas completo.
-- [x] Atajos de teclado y accesibilidad básica (detalle en `docs/REF - ARQUITECTURA.md`).
-
-## Pendiente en Fase 2
-
-_(Animación de contenidos, por definir; alternativas en
-`docs/IDEA - Alternativas-de-Animacion-de-Contenidos.md`.)_
+Todos los visores de la tabla están implementados. El estado de las tareas de la Fase 2 y lo que
+queda pendiente (Animación de contenidos) vive en `docs/PROY - ROADMAP.md`; las ideas para esa
+sección están en `docs/IDEA - Alternativas-de-Animacion-de-Contenidos.md`. El detalle de temas está
+en `docs/SPEC - SISTEMA-DE-TEMAS.md`, y el de atajos y accesibilidad en
+`docs/REF - ARQUITECTURA.md`.

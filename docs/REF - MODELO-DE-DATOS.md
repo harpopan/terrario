@@ -1,6 +1,6 @@
 ---
-version: '1.3'
-fecha: 2026-12-22
+version: '1.4'
+fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Tipos del dominio, stores de Zustand, comandos de Tauri y persistencia local.'
 area: arquitectura
@@ -79,16 +79,20 @@ audiencia: desarrollador
 
 ### `usarEstadoTemas` (`estadoTemas.ts`)
 
-- Estado: `temaActivo` (`IdentificadorTema`), `temasDisponibles` (integrados y personalizados) y
-  `temasPersonalizados` (`TemaPersonalizado[]`).
-- Acciones: `cambiarTema`, `alternarTema`, `guardarTemaPersonalizado` (crea o edita y devuelve el
-  id), `eliminarTemaPersonalizado` (si era el activo, vuelve a `oscuro`) e
-  `importarTemaPersonalizado(textoJson)` (valida y crea el tema).
+- Constantes: `TEMAS_DISPONIBLES` (los 7 integrados), `TEMAS_HABILITADOS` (los que muestra el
+  selector: filtra los deshabilitados) e `IDS_TEMAS_DESHABILITADOS` (`oscuro`, `claro` y `marea`).
+  `TEMA_POR_DEFECTO` es `samjoko`.
+- Estado: `temaActivo` (`IdentificadorTema`), `temasDisponibles` (integrados habilitados y
+  personalizados) y `temasPersonalizados` (`TemaPersonalizado[]`).
+- Acciones: `cambiarTema`, `alternarTema` (legado: alterna `oscuro`/`claro`, ambos deshabilitados),
+  `guardarTemaPersonalizado` (crea o edita y devuelve el id), `eliminarTemaPersonalizado` (si era
+  el activo, vuelve a `TEMA_POR_DEFECTO`) e `importarTemaPersonalizado(textoJson)` (valida y crea
+  el tema).
 - Efectos: los temas integrados aplican `data-tema` en `<html>`; los personalizados aplican
   `data-tema="personalizado"` y sus 36 tokens como variables en línea. Guarda el tema activo en
   `terrario:tema` y los personalizados en `terrario:temasPersonalizados`.
   `inicializarTema()` se ejecuta en `main.tsx` antes de renderizar: lee y valida los temas
-  personalizados y el tema guardado (si no es válido, usa `oscuro`).
+  personalizados y el tema guardado (si no está habilitado o no es válido, usa `samjoko`).
 - `utilidades/temasPersonalizados.ts`: metadatos de los 36 tokens (`TOKENS_TEMA`), validación
   (`validarTokens`, `validarDatosTema`, `analizarTemaImportado`), serialización (`serializarTema`),
   lectura/escritura en `localStorage`, creación de ids y aplicación/limpieza de tokens en línea.
@@ -110,12 +114,12 @@ audiencia: desarrollador
 
 ## Persistencia local (`src/utilidades/persistencia.ts`)
 
-| Clave                          | Contenido                                                   | Quién la escribe      |
-| ------------------------------ | ----------------------------------------------------------- | --------------------- |
-| `terrario:tema`                | id del tema activo (`oscuro`, `vivero`, `personalizado-…`…) | `estadoTemas.ts`      |
-| `terrario:temasPersonalizados` | `{ version: 1, temas: TemaPersonalizado[] }`                | `estadoTemas.ts`      |
-| `terrario:sesion`              | JSON de `SesionGuardada` (versión 1)                        | `estadoSesion.ts`     |
-| `terrario:seccion`             | id de la sección activa (`visualizador`, `guiaDeUso`…)      | `estadoNavegacion.ts` |
+| Clave                          | Contenido                                                    | Quién la escribe      |
+| ------------------------------ | ------------------------------------------------------------ | --------------------- |
+| `terrario:tema`                | id del tema activo (`samjoko`, `vivero`, `personalizado-…`…) | `estadoTemas.ts`      |
+| `terrario:temasPersonalizados` | `{ version: 1, temas: TemaPersonalizado[] }`                 | `estadoTemas.ts`      |
+| `terrario:sesion`              | JSON de `SesionGuardada` (versión 1)                         | `estadoSesion.ts`     |
+| `terrario:seccion`             | id de la sección activa (`visualizador`, `guiaDeUso`…)       | `estadoNavegacion.ts` |
 
 - Las utilidades capturan los errores de `localStorage` (modo privado, cuota, JSON corrupto) y no
   rompen la app.

@@ -1,6 +1,6 @@
 ---
-version: '1.6'
-fecha: 2026-12-22
+version: '1.7'
+fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Hoja de ruta por fases de Terrario: tareas, prioridades y criterios de salida.'
 area: proyecto
@@ -70,7 +70,7 @@ abiertas a la vez en el visualizador, corregirlas puntualmente y retomar su trab
 
 ## Fase 2 — Más formatos y pulido
 
-**Estado:** en curso (lightbox de imágenes, visores de HTML, CSV, PDF y hojas de cálculo y enlaces wiki hechos; bloque de temas completo (T1–T7); sistema de secciones y guía de uso hechos; atajos de teclado y accesibilidad básica hechos; callouts de Markdown hechos; animación de contenidos por definir).
+**Estado:** en curso (lightbox de imágenes, visores de HTML, CSV, PDF y hojas de cálculo y enlaces wiki hechos; bloque de temas completo (T1–T7), con Oscuro, Claro, Marea y Nuevo/Importar deshabilitados de momento; sistema de secciones y guía de uso hechos; atajos de teclado y accesibilidad básica hechos; callouts de Markdown hechos; animación de contenidos por definir).
 
 Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 
@@ -84,6 +84,8 @@ Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 - [x] **Lightbox/zoom** de imágenes (clic para ampliar, útil para mapas).
 - [x] **Sistema de temas**: temas integrados, temas propios y crear/editar/importar/exportar.
       Plan por etapas en la sección «Bloque de Temas» (`docs/SPEC - SISTEMA-DE-TEMAS.md`). Bloque completo.
+      De momento quedan deshabilitados Oscuro, Claro y Marea en el selector, y Nuevo e Importar en el
+      menú; el código se conserva para reactivarlos (ver `docs/REF - DECISIONES.md`).
 - [x] **Atajos de teclado y accesibilidad básica**: atajos globales (`Ctrl/Cmd+O`, `Ctrl/Cmd+B`,
       `Ctrl/Cmd+F` y `Alt+1/2/3`), enlace para saltar al contenido, foco visible en campos y
       pestañas navegables con flechas, Inicio y Fin. Referencia en la Guía de uso.
@@ -119,8 +121,9 @@ personalizados. Análisis e inventario en `docs/SPEC - SISTEMA-DE-TEMAS.md`.
       acento) y añadir el campo `modo` (claro/oscuro) a cada tema.
       **Criterio de salida:** los 6 temas se aplican y se leen bien en todos los visores.
 - [x] **T4 — Selector de temas.** Sustituir el botón que alterna oscuro/claro por un selector con
-      lista de temas (nombre y muestra de color). Mantener `terrario:tema` y los ids `oscuro` y
-      `claro`; usar el `modo` de cada tema para el tema de CodeMirror.
+      lista de temas (nombre e icono; muestra de color para los personalizados). Mantener
+      `terrario:tema` y los ids `oscuro` y `claro`; usar el `modo` de cada tema para el tema de
+      CodeMirror.
       **Criterio de salida:** elegir tema en la cabecera, reiniciar la app y conservar la elección.
 - [x] **T5 — Tema nuevo propio.** Tema **Marea** (oscuro oceánico: azul profundo y turquesa),
       con el mismo contrato de 36 tokens y contraste revisado.
@@ -133,7 +136,9 @@ personalizados. Análisis e inventario en `docs/SPEC - SISTEMA-DE-TEMAS.md`.
       los temas en todos los visores.
       **Criterio de salida:** ningún texto ilegible ni control sin foco visible en ningún tema.
 
-> Bloque de Temas completo (T1–T7).
+> Bloque de Temas completo (T1–T7). Después se deshabilitaron Oscuro, Claro, Marea y las acciones
+> Nuevo e Importar del menú; las definiciones y el código se conservan. Detalle en
+> `docs/REF - DECISIONES.md` y `docs/SPEC - SISTEMA-DE-TEMAS.md`.
 
 ---
 
