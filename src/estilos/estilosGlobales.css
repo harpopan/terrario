@@ -1126,11 +1126,19 @@ body {
   overflow: hidden;
 }
 
+/* El wrapper de @uiw/react-codemirror debe tener altura para que el editor
+   no crezca con el texto y su barra de desplazamiento aparezca. */
+.contenedorEditorMarkdown .cm-theme {
+  height: 100%;
+  min-height: 0;
+}
+
 .contenedorEditorMarkdown .cm-editor {
   height: 100%;
 }
 
 .contenedorEditorMarkdown .cm-scroller {
+  overflow: auto;
   font-family: 'Consolas', 'Menlo', monospace;
   font-size: 13px;
 }
