@@ -74,7 +74,7 @@ Terrario/
 │   ├── SPEC - FORMATOS-Y-VISORES.md     # Detalle de los visores de contenido
 │   ├── SPEC - ANIMACION-DE-CONTENIDOS.md # Plan de la isla de contenidos
 │   └── SPEC - MAPAS-Y-PINES.md          # Pines sobre imágenes (extra Fase 3)
-├── scripts/                      # Scripts de empaquetado y versión (Node)
+├── scripts/                      # Scripts de empaquetado y versión (Node) y lanzadores (.ps1)
 ├── src/                          # Frontend (TypeScript + React)
 ├── src-tauri/                    # Backend Tauri (Rust mínimo) + iconos
 └── package.json

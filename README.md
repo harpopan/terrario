@@ -119,6 +119,18 @@ _(Se completará en la Fase 4, cuando existan instalables.)_
 
 Para el backend Rust: `cargo check` dentro de `src-tauri/`.
 
+En Windows también hay lanzadores de PowerShell en `scripts/` que arrancan los mismos scripts:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\empaquetar.ps1
+powershell -ExecutionPolicy Bypass -File scripts\empaquetar.ps1 -Rapido -Pausa
+powershell -ExecutionPolicy Bypass -File scripts\empaquetarRapido.ps1
+powershell -ExecutionPolicy Bypass -File scripts\version.ps1 0.2.0
+```
+
+Opciones de `empaquetar.ps1`: `-Rapido`, `-Paquetes msi,nsis`, `-SinComprobaciones`, `-Pausa`
+(espera a pulsar Enter al terminar) y `-Ayuda`.
+
 Si al arrancar la app aparece un error de Vite del tipo «Failed to resolve import» (por ejemplo, de
 `zustand` o `lucide-react`), `node_modules` está incompleto: ejecuta `npm install` y vuelve a lanzar
 `npm run tauri dev`.
