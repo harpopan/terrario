@@ -13,6 +13,10 @@ import { DialogoExportarTema } from './DialogoExportarTema'
 import { DialogoImportarTema } from './DialogoImportarTema'
 import { DialogoTemaPersonalizado } from './DialogoTemaPersonalizado'
 
+// Las acciones «Nuevo» e «Importar» están deshabilitadas de momento; el código se conserva
+// para poder reactivarlas en el futuro cambiando esta constante a true.
+const PERMITIR_CREAR_E_IMPORTAR_TEMAS = false
+
 type DialogoTemaAbierto =
   | { tipo: 'crear' | 'editar'; datos: DatosTemaPersonalizado }
   | { tipo: 'importar' }
@@ -226,20 +230,24 @@ export function BotonTema() {
               </li>
             )
           })}
-          <li role="separator" className="separadorTemas" aria-hidden="true" />
-          <li role="none" className="accionesMenuTemas">
-            <button type="button" className="accionMenuTema" onClick={abrirCrear}>
-              <Plus size={13} aria-hidden="true" />
-              <span>Nuevo</span>
-            </button>
-            <button type="button" className="accionMenuTema" onClick={abrirImportar}>
-              <Upload size={13} aria-hidden="true" />
-              <span>Importar</span>
-            </button>
-          </li>
+          {PERMITIR_CREAR_E_IMPORTAR_TEMAS && (
+            <>
+              <li role="separator" className="separadorTemas" aria-hidden="true" />
+              <li role="none" className="accionesMenuTemas">
+                <button type="button" className="accionMenuTema" onClick={abrirCrear}>
+                  <Plus size={13} aria-hidden="true" />
+                  <span>Nuevo</span>
+                </button>
+                <button type="button" className="accionMenuTema" onClick={abrirImportar}>
+                  <Upload size={13} aria-hidden="true" />
+                  <span>Importar</span>
+                </button>
+              </li>
+            </>
+          )}
         </ul>
       )}
-      {dialogo?.tipo === 'crear' && (
+      {PERMITIR_CREAR_E_IMPORTAR_TEMAS && dialogo?.tipo === 'crear' && (
         <DialogoTemaPersonalizado
           datosIniciales={dialogo.datos}
           esEdicion={false}
@@ -253,7 +261,9 @@ export function BotonTema() {
           onCerrar={() => setDialogo(null)}
         />
       )}
-      {dialogo?.tipo === 'importar' && <DialogoImportarTema onCerrar={() => setDialogo(null)} />}
+      {PERMITIR_CREAR_E_IMPORTAR_TEMAS && dialogo?.tipo === 'importar' && (
+        <DialogoImportarTema onCerrar={() => setDialogo(null)} />
+      )}
       {dialogo?.tipo === 'exportar' && (
         <DialogoExportarTema tema={dialogo.tema} onCerrar={() => setDialogo(null)} />
       )}

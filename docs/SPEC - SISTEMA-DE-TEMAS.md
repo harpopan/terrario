@@ -1,6 +1,6 @@
 ---
-version: '1.2'
-fecha: 2026-12-22
+version: '1.3'
+fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Temas de origen, contrato de tokens, temas personalizados e importación/exportación.'
 area: interfaz
@@ -144,9 +144,11 @@ paleta oceánica: fondos azul profundo, acento turquesa y texto azul claro.
 
 ## Temas personalizados (T6, hecho)
 
-- En el menú de temas, abajo, están **Nuevo** (crear) e **Importar**. Cada tema personalizado
-  muestra tres acciones: editar (lápiz), exportar (descarga) y eliminar (papelera, pide
-  confirmación).
+- **Nuevo** (crear) e **Importar** están deshabilitadas de momento en el menú de temas: no se
+  muestran ni sus diálogos. El código se conserva íntegro y se reactiva poniendo
+  `PERMITIR_CREAR_E_IMPORTAR_TEMAS = true` en `BotonTema.tsx`. Los temas personalizados que ya
+  existan (y los creados por otra vía válida) siguen mostrando sus tres acciones: editar (lápiz),
+  exportar (descarga) y eliminar (papelera, pide confirmación).
 - **Editor** (`DialogoTemaPersonalizado`): nombre, modo claro/oscuro y los 36 tokens del contrato
   agrupados (fondos, texto, bordes, acento y estados, pestañas, cabecera e iconos, barra lateral y
   desplazamiento, sombras). Los tokens de color tienen selector de color y campo de texto; las
