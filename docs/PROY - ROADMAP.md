@@ -1,5 +1,5 @@
 ---
-version: '1.7'
+version: '1.8'
 fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Hoja de ruta por fases de Terrario: tareas, prioridades y criterios de salida.'
@@ -70,7 +70,7 @@ abiertas a la vez en el visualizador, corregirlas puntualmente y retomar su trab
 
 ## Fase 2 — Más formatos y pulido
 
-**Estado:** en curso (lightbox de imágenes, visores de HTML, CSV, PDF y hojas de cálculo y enlaces wiki hechos; bloque de temas completo (T1–T7), con Oscuro, Claro, Marea y Nuevo/Importar deshabilitados de momento; sistema de secciones y guía de uso hechos; atajos de teclado y accesibilidad básica hechos; callouts de Markdown hechos; animación de contenidos por definir).
+**Estado:** en curso (lightbox de imágenes, visores de HTML, CSV, PDF y hojas de cálculo y enlaces wiki hechos; bloque de temas completo (T1–T7), con Oscuro, Claro, Marea y Nuevo/Importar deshabilitados de momento; sistema de secciones y guía de uso hechos; atajos de teclado y accesibilidad básica hechos; callouts de Markdown hechos; animación de contenidos planificada).
 
 Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 
@@ -93,9 +93,9 @@ Objetivo: ampliar los tipos de contenido y pulir la experiencia.
       entre Visualizador, Guía de uso y Animación de contenidos, recordando la sección activa
       en `localStorage` (`terrario:seccion`).
 - [x] **Guía de uso**: sección con ayuda básica y referencia de atajos de teclado.
-- [ ] **Animación de contenidos** (por definir): sección con una representación visual/anímica
-      de los contenidos de la bóveda. Alternativas en
-      `docs/IDEA - Alternativas-de-Animacion-de-Contenidos.md`.
+- [ ] **Animación de contenidos**: isla low-poly con una sola isla y zonas por carpeta,
+      archivos como árboles y clic para abrirlos en el Visualizador. Plan y tareas en
+      `docs/SPEC - ANIMACION-DE-CONTENIDOS.md`.
 
 **Criterio de salida:** la bóveda admite PDF, HTML y hojas de cálculo, los enlaces wiki se
 renderizan y navegan, y la apariencia es personalizable.

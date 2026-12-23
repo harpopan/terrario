@@ -1,14 +1,18 @@
 ---
-version: '1.0'
-fecha: 2026-12-22
-estado: PROPUESTA
-descripcion: 'Ideas para la representación visual de la sección Animación de contenidos, sin grafo de nodos.'
+version: '1.1'
+fecha: 2026-12-23
+estado: OBSOLETO
+descripcion: 'Ideas para la representación visual de la sección Animación de contenidos (sustituido por SPEC - ANIMACION-DE-CONTENIDOS).'
 area: interfaz
 audiencia: mixto
 ---
 
 # Alternativas para «Animación de contenidos»
 
+> **OBSOLETO:** decisión tomada. El plan vigente es la isla low-poly híbrida con una sola isla y
+> zonas por carpeta, en `docs/SPEC - ANIMACION-DE-CONTENIDOS.md`. Este documento se conserva solo
+> como histórico y ya no está en el índice.
+>
 > Propuestas en evaluación para la sección **Animación de contenidos** (Fase 2 del ROADMAP).
 > No hay decisión tomada: este documento solo recoge alternativas al clásico grafo de nodos y
 > enlaces. Cuando se elija una, se registra en `docs/REF - DECISIONES.md` y se cierra la tarea en

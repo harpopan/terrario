@@ -1,6 +1,6 @@
 ---
-version: '1.2'
-fecha: 2026-12-22
+version: '1.3'
+fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Índice de toda la documentación de Terrario y punto de entrada para buscar.'
 area: documentacion
@@ -28,18 +28,13 @@ taxonomía». El estado de cada documento se consulta en su frontmatter, no se r
 
 ## Documentación técnica
 
-| Archivo                             | Qué contiene                                                                                        | Cuándo consultarlo                        |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| `docs/REF - MODELO-DE-DATOS.md`     | Tipos del dominio, stores de Zustand, comandos de Tauri y persistencia local                        | Al tocar tipos, estado o comandos         |
-| `docs/SPEC - SISTEMA-DE-TEMAS.md`   | Temas de origen, contrato de tokens, temas personalizados e importación/exportación                 | Al tocar temas, tokens o estilos          |
-| `docs/SPEC - ENLACES-WIKI.md`       | Render y navegación de enlaces wiki en modo solo lectura                                            | Al tocar enlaces wiki o el visor Markdown |
-| `docs/SPEC - FORMATOS-Y-VISORES.md` | Visores de contenido: texto, Markdown con enlaces wiki y callouts, imágenes, HTML, CSV, PDF y Excel | Al tocar formatos o visores de contenido  |
-
-## Propuestas y exploración
-
-| Archivo                                                  | Qué contiene                                                                    | Cuándo consultarlo                                      |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| `docs/IDEA - Alternativas-de-Animacion-de-Contenidos.md` | Ideas para la sección Animación de contenidos, sin grafo de nodos (sin decidir) | Al retomar o diseñar la sección Animación de contenidos |
+| Archivo                                  | Qué contiene                                                                                        | Cuándo consultarlo                                |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `docs/REF - MODELO-DE-DATOS.md`          | Tipos del dominio, stores de Zustand, comandos de Tauri y persistencia local                        | Al tocar tipos, estado o comandos                 |
+| `docs/SPEC - SISTEMA-DE-TEMAS.md`        | Temas de origen, contrato de tokens, temas personalizados e importación/exportación                 | Al tocar temas, tokens o estilos                  |
+| `docs/SPEC - ENLACES-WIKI.md`            | Render y navegación de enlaces wiki en modo solo lectura                                            | Al tocar enlaces wiki o el visor Markdown         |
+| `docs/SPEC - FORMATOS-Y-VISORES.md`      | Visores de contenido: texto, Markdown con enlaces wiki y callouts, imágenes, HTML, CSV, PDF y Excel | Al tocar formatos o visores de contenido          |
+| `docs/SPEC - ANIMACION-DE-CONTENIDOS.md` | Plan de la isla low-poly: zonas por carpeta, archivos como árboles e interacción                    | Al implementar la sección Animación de contenidos |
 
 ## Documentación orientada al usuario
 

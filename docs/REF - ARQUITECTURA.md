@@ -1,5 +1,5 @@
 ---
-version: '1.7'
+version: '1.8'
 fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Arquitectura, estructura real de carpetas, flujos clave y convenciones técnicas.'
@@ -241,8 +241,8 @@ Los parámetros y validaciones de cada comando están en `docs/REF - MODELO-DE-D
   visible; las pestañas de tarjeta se navegan con flechas, Inicio y Fin; y los diálogos usan el
   elemento nativo `<dialog>` modal (foco atrapado y cierre con `Esc`).
 
-Pendiente en Fase 2: animación de contenidos (por definir). El detalle de los visores está en
-`docs/SPEC - FORMATOS-Y-VISORES.md`.
+Pendiente en Fase 2: animación de contenidos (plan en `docs/SPEC - ANIMACION-DE-CONTENIDOS.md`). El
+detalle de los visores está en `docs/SPEC - FORMATOS-Y-VISORES.md`.
 
 ## Visores de contenido
 

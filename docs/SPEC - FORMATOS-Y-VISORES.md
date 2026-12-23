@@ -1,5 +1,5 @@
 ---
-version: '1.8'
+version: '1.9'
 fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Visores de contenido: texto, Markdown con enlaces wiki, imágenes, HTML, CSV, PDF y Excel.'
@@ -131,7 +131,6 @@ Los archivos desconocidos muestran un aviso de que el formato todavía no se pue
 ## Estado de los visores
 
 Todos los visores de la tabla están implementados. El estado de las tareas de la Fase 2 y lo que
-queda pendiente (Animación de contenidos) vive en `docs/PROY - ROADMAP.md`; las ideas para esa
-sección están en `docs/IDEA - Alternativas-de-Animacion-de-Contenidos.md`. El detalle de temas está
-en `docs/SPEC - SISTEMA-DE-TEMAS.md`, y el de atajos y accesibilidad en
-`docs/REF - ARQUITECTURA.md`.
+queda pendiente (Animación de contenidos) vive en `docs/PROY - ROADMAP.md`; el plan de esa sección
+está en `docs/SPEC - ANIMACION-DE-CONTENIDOS.md`. El detalle de temas está en
+`docs/SPEC - SISTEMA-DE-TEMAS.md`, y el de atajos y accesibilidad en `docs/REF - ARQUITECTURA.md`.

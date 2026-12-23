@@ -59,7 +59,7 @@ Consulta `docs/PROY - ROADMAP.md` para el detalle de tareas y criterios de salid
 
 ## Próximamente (Fase 2)
 
-- Animación de contenidos: representación visual de la bóveda (alcance por definir).
+- Animación de contenidos: isla low-poly de la bóveda, con una zona por carpeta (en preparación).
 
 ## Sistemas soportados
 
