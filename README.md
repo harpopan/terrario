@@ -115,5 +115,9 @@ _(Se completará en la Fase 4, cuando existan instalables.)_
 
 Para el backend Rust: `cargo check` dentro de `src-tauri/`.
 
+Si al arrancar la app aparece un error de Vite del tipo «Failed to resolve import» (por ejemplo, de
+`zustand` o `lucide-react`), `node_modules` está incompleto: ejecuta `npm install` y vuelve a lanzar
+`npm run tauri dev`.
+
 Consulta `docs/INDICE - Documentación.md` para toda la documentación del proyecto y `AGENTS.md` para
 las convenciones.
