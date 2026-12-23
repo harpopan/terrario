@@ -1,5 +1,5 @@
 ---
-version: '1.15'
+version: '1.16'
 fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Decisiones de producto y técnicas tomadas, formatos soportados y extras.'
@@ -101,3 +101,4 @@ conocimiento: la organización y el enlazado se hacen en una app externa tipo Ob
 | Navegación de secciones         | **Store `estadoNavegacion` + clave `terrario:seccion` en `localStorage`**                                                                                                      | El `DndContext` queda dentro de la sección Visualizador para que arrastrar solo actúe en el área de trabajo. La guía y la animación son vistas de pantalla completa                                                                                                                                       |
 | Isla de contenidos              | **Canvas 2D con proyección 3D propia y ruido determinista**                                                                                                                    | Sin Three.js ni p5.js: rejilla de unos 36 × 36 vértices, orden por profundidad, `ResizeObserver`, colores leídos de los tokens del tema activo y pausa con `prefers-reduced-motion`. Detalle en `docs/SPEC - ANIMACION-DE-CONTENIDOS.md` |
 | Pines sobre imágenes            | **Archivo JSON auxiliar por imagen junto a ella** (`<nombre>_pines.json`), comandos Rust que derivan la ruta desde la imagen | Evita tocar la imagen y no depende de `localStorage`; viaja con la bóveda. `leer_arbol_de_boveda` omite `*_pines.json`. Paleta fija de 6 colores independiente del tema porque se dibuja sobre la imagen. Detalle en `docs/SPEC - MAPAS-Y-PINES.md` |
+| Salida del empaquetado           | **Carpeta `empaquetado/` en la raíz, ignorada en git** | Los scripts de empaquetado copian ahí los instalables finales (`.msi`, `.exe`, `.deb`, `.AppImage`, `.dmg` y `.app`) con el nombre de archivo original. `src-tauri/target/release/bundle` queda como carpeta intermedia de Tauri. |

@@ -119,6 +119,9 @@ _(Se completará en la Fase 4, cuando existan instalables.)_
 
 Para el backend Rust: `cargo check` dentro de `src-tauri/`.
 
+Los instalables finales se copian a la carpeta `empaquetado/` en la raíz del proyecto (ignorada
+en git). Los archivos intermedios de la compilación se quedan en `src-tauri/target/release/bundle`.
+
 En Windows también hay lanzadores de PowerShell en `scripts/` que arrancan los mismos scripts:
 
 ```powershell

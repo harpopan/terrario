@@ -1,8 +1,9 @@
-// Empaqueta Terrario: comprueba el código y compila los instalables del sistema actual.
+// Empaqueta Terrario: comprueba el código, compila los instalables del sistema actual
+// y los copia a la carpeta empaquetado/ de la raíz.
 // Uso: node scripts/empaquetar.mjs [--rapido] [--paquetes=msi,nsis] [--sin-comprobaciones]
 
 import { spawnSync } from 'node:child_process'
-import { existsSync, readdirSync, statSync } from 'node:fs'
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -17,6 +18,9 @@ const PAQUETES_POR_SISTEMA = {
 
 /** Extensiones de los instalables que se buscan al terminar. */
 const EXTENSIONES_INSTALABLES = ['.msi', '.exe', '.deb', '.AppImage', '.dmg']
+
+/** Carpeta reservada para los instalables finales (no se versiona en git). */
+const CARPETA_EMPAQUETADO = path.join(RAIZ, 'empaquetado')
 
 function leerArgumentos(argumentos) {
   const opciones = { rapido: false, paquetes: null, sinComprobaciones: false }
@@ -88,22 +92,40 @@ function buscarArchivos(carpeta, encontrados = []) {
   return encontrados
 }
 
-function mostrarInstalables() {
+function buscarInstalables() {
   const carpetaPaquetes = path.join(RAIZ, 'src-tauri', 'target', 'release', 'bundle')
-  const instalables = buscarArchivos(carpetaPaquetes).filter(
+  return buscarArchivos(carpetaPaquetes).filter(
     ({ ruta, esCarpeta }) => esCarpeta || EXTENSIONES_INSTALABLES.includes(path.extname(ruta)),
   )
+}
+
+/** Copia los instalables a la carpeta reservada y muestra su ruta final. */
+function copiarInstalables() {
+  const instalables = buscarInstalables()
   if (instalables.length === 0) {
     console.log('\nNo se encontraron instalables en src-tauri/target/release/bundle')
     return
   }
-  console.log('\nInstalables generados:')
+  mkdirSync(CARPETA_EMPAQUETADO, { recursive: true })
   for (const { ruta, esCarpeta } of instalables) {
-    const relativa = path.relative(RAIZ, ruta)
+    const destino = path.join(CARPETA_EMPAQUETADO, path.basename(ruta))
+    if (esCarpeta) {
+      // Se sustituye la carpeta entera (.app en macOS) para no dejar restos de otra compilación.
+      rmSync(destino, { recursive: true, force: true })
+      cpSync(ruta, destino, { recursive: true })
+    } else {
+      copyFileSync(ruta, destino)
+    }
+  }
+  console.log(`\nInstalables copiados a ${path.relative(RAIZ, CARPETA_EMPAQUETADO)}/:`)
+  for (const { ruta } of instalables) {
+    const destino = path.join(CARPETA_EMPAQUETADO, path.basename(ruta))
+    const relativa = path.relative(RAIZ, destino)
+    const esCarpeta = statSync(destino).isDirectory()
     if (esCarpeta) {
       console.log(`  - ${relativa}`)
     } else {
-      console.log(`  - ${relativa} (${formatearTamano(statSync(ruta).size)})`)
+      console.log(`  - ${relativa} (${formatearTamano(statSync(destino).size)})`)
     }
   }
 }
@@ -169,5 +191,5 @@ if (opciones.rapido) {
     '--bundles',
     paquetes,
   ])
-  mostrarInstalables()
+  copiarInstalables()
 }
