@@ -34,7 +34,9 @@ Consulta `docs/PROY - ROADMAP.md` para el detalle de tareas y criterios de salid
   PDF con cambio de página, zoom, búsqueda y miniaturas. Los enlaces wiki `[[nota]]` de las notas
   se pueden pulsar para abrir la nota destino. Las notas admiten callouts de Obsidian
   (`> [!note]`, `> [!warning]`, etc.) con título opcional.
-  Haz clic en una imagen para ampliarla en pantalla completa con zoom y arrastre.
+  En una imagen, usa la barra de zoom para acercar o alejar, arrastra la imagen cuando esté
+  ampliada y pulsa el botón de pantalla completa para abrirla a pantalla completa con zoom y
+  arrastre.
 - **Organizar el visualizador**: elige entre 3 columnas, 4 cards, 4 columnas o 6 cards con los
   iconos de la esquina superior derecha.
 - **Abrir y combinar**: haz clic en un archivo o arrástralo a una tarjeta. Si sueltas un archivo

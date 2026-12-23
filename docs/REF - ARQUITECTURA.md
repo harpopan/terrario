@@ -1,5 +1,5 @@
 ---
-version: '1.6'
+version: '1.7'
 fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Arquitectura, estructura real de carpetas, flujos clave y convenciones técnicas.'
@@ -114,7 +114,8 @@ Terrario/
 │       ├── formatosDeArchivo.ts
 │       ├── mensajesDeError.ts
 │       ├── persistencia.ts
-│       └── temasPersonalizados.ts
+│       ├── temasPersonalizados.ts
+│       └── zoomDeImagen.ts
 └── src-tauri/
     ├── src/
     │   ├── main.rs
@@ -182,9 +183,14 @@ Los parámetros y validaciones de cada comando están en `docs/REF - MODELO-DE-D
 - **Visor de hoja de cálculo**: `VisorHojaCalculo` lee el libro con `leer_hoja_de_calculo_de_boveda`
   (data URL base64), lo pasa a `Uint8Array` y lo analiza con SheetJS (`xlsx`). Muestra pestañas si
   hay varias hojas y reutiliza `TablaInteractiva`; la primera fila de cada hoja es la cabecera.
-- **Lightbox de imágenes**: al hacer clic en una imagen, `VisorImagen` abre `LightboxImagen` (un
-  `<dialog>` modal a pantalla completa) con zoom del 50% al 500% mediante botones, rueda, doble clic
-  y teclas `+`/`-`/`0`; con zoom mayor que 100% se puede arrastrar para desplazarse.
+- **Visor de imágenes**: `VisorImagen` muestra la imagen con una barra de zoom (deslizador,
+  botones, porcentaje y restablecer) y un botón de pantalla completa que abre `LightboxImagen`
+  (también se abre con un clic en la imagen al 100%). Con zoom mayor que 100% se arrastra la
+  imagen para desplazarse. Los límites (50%–500%), el paso y el redondeo están en
+  `utilidades/zoomDeImagen.ts`, compartidos con el lightbox.
+- **Lightbox de imágenes**: `LightboxImagen` es un `<dialog>` modal a pantalla completa con zoom
+  del 50% al 500% mediante deslizador, botones, rueda, doble clic y teclas `+`/`-`/`0`; con zoom
+  mayor que 100% se puede arrastrar para desplazarse.
 - **Callouts de Markdown**: `VisorMarkdown` añade `pluginDeCallouts` (`utilidades/callouts.ts`) a
   `remarkPlugins`. Los blockquotes que empiezan por `[!tipo]` se convierten en callouts con clase
   `callout-<tipo>` y título con clase `calloutTitulo`, usando los tokens de estado del tema.
@@ -244,7 +250,7 @@ Pendiente en Fase 2: animación de contenidos (por definir). El detalle de los v
 | ---------------- | ---------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | Markdown         | `react-markdown` + `remark-gfm` + CodeMirror 6 | Implementado | Render con tablas, checkboxes GFM, enlaces wiki en solo lectura y callouts de Obsidian con plugin propio; edición puntual con autoguardado |
 | Texto plano      | nativo                                         | Implementado | Se muestra en un `<pre>` con scroll                                                                                                        |
-| Imágenes         | nativo (data URL desde Rust)                   | Implementado | `jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`; lightbox con zoom y arrastre                                                       |
+| Imágenes         | nativo (data URL desde Rust)                   | Implementado | `jpg/jpeg`, `png`, `gif`, `webp`, `bmp`, `svg`, `avif`; zoom, arrastre y botón de pantalla completa (lightbox)                             |
 | PDF              | `react-pdf` (PDF.js) + `pdfjs-dist`            | Implementado | Páginas, zoom, búsqueda y miniaturas                                                                                                       |
 | HTML             | nativo (`<iframe sandbox="">` con `srcDoc`)    | Implementado | Páginas guardadas, aisladas y sin scripts                                                                                                  |
 | CSV              | analizador propio (`utilidades/csv.ts`)        | Implementado | Tabla con filtro y orden por columna                                                                                                       |

@@ -1,5 +1,5 @@
 ---
-version: '1.7'
+version: '1.8'
 fecha: 2026-12-23
 estado: ACTIVO
 descripcion: 'Visores de contenido: texto, Markdown con enlaces wiki, imágenes, HTML, CSV, PDF y Excel.'
@@ -35,11 +35,19 @@ Los archivos desconocidos muestran un aviso de que el formato todavía no se pue
 
 - El backend lee la imagen con el comando `leer_imagen_de_boveda` y la devuelve como data URL
   base64 (máximo 25 MB). El frontend no necesita permisos de sistema de archivos.
-- `VisorImagen` muestra la imagen ajustada al ancho de la tarjeta y permite hacer clic en ella para
-  abrir `LightboxImagen`.
+- `VisorImagen` muestra la imagen ajustada al ancho de la tarjeta con una barra de controles
+  encima:
+  - Deslizador de zoom (50%–500%), botones de reducir y aumentar (pasos del 25%), porcentaje
+    actual y botón para restablecer al 100%.
+  - Con zoom mayor que 100% se puede arrastrar la imagen con el ratón o el puntero táctil para
+    desplazarse; al volver al 100% se centra y se borra el desplazamiento.
+  - Botón de pantalla completa (`Maximize2`) que abre `LightboxImagen`. Un clic en la imagen al
+    100% también lo abre.
+  - `utilidades/zoomDeImagen.ts` centraliza los límites (50%–500%), el paso y el redondeo de la
+    escala.
 - `LightboxImagen` es un `<dialog>` modal a pantalla completa:
-  - Zoom del 50% al 500% con los botones, la rueda del ratón, doble clic (alterna 100% y 200%) y
-    las teclas `+`/`=` (acercar), `-` (alejar) y `0` (ajustar a la pantalla).
+  - Zoom del 50% al 500% con el deslizador, los botones, la rueda del ratón, doble clic (alterna
+    100% y 200%) y las teclas `+`/`=` (acercar), `-` (alejar) y `0` (ajustar a la pantalla).
   - Con zoom mayor que 100% se puede arrastrar la imagen con el ratón o el puntero táctil para
     desplazarse (se usa captura de puntero).
   - Se cierra con el botón de cerrar o con `Esc`. Al volver al 100% se centra de nuevo.

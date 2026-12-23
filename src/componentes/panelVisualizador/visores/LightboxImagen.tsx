@@ -8,21 +8,18 @@ import {
 } from 'react'
 import { RotateCcw, X, ZoomIn, ZoomOut } from 'lucide-react'
 import type { ContenidoAbierto } from '../../../tipos/visualizador'
-
-const ESCALA_MINIMA = 0.5
-const ESCALA_MAXIMA = 5
-const PASO_ZOOM = 0.25
+import {
+  ESCALA_MAXIMA_IMAGEN,
+  ESCALA_MINIMA_IMAGEN,
+  limitarEscalaImagen,
+  PASO_ZOOM_IMAGEN,
+} from '../../../utilidades/zoomDeImagen'
 
 interface PropiedadesLightboxImagen {
   contenido: ContenidoAbierto
   /** Imagen en data URL base64. */
   datos: string
   onCerrar: () => void
-}
-
-function limitarEscala(escala: number): number {
-  const limitada = Math.min(ESCALA_MAXIMA, Math.max(ESCALA_MINIMA, escala))
-  return Math.round(limitada * 100) / 100
 }
 
 /** Visor ampliado de una imagen: zoom, arrastre para moverse y cierre modal. */
@@ -41,22 +38,22 @@ export function LightboxImagen({ contenido, datos, onCerrar }: PropiedadesLightb
   }, [])
 
   const aplicarEscala = (nuevaEscala: number) => {
-    const limitada = limitarEscala(nuevaEscala)
+    const limitada = limitarEscalaImagen(nuevaEscala)
     setEscala(limitada)
     if (limitada <= 1) {
       setDesplazamiento({ x: 0, y: 0 })
     }
   }
 
-  const acercar = () => aplicarEscala(escala + PASO_ZOOM)
-  const alejar = () => aplicarEscala(escala - PASO_ZOOM)
+  const acercar = () => aplicarEscala(escala + PASO_ZOOM_IMAGEN)
+  const alejar = () => aplicarEscala(escala - PASO_ZOOM_IMAGEN)
   const restablecer = () => {
     setEscala(1)
     setDesplazamiento({ x: 0, y: 0 })
   }
 
   const manejarRueda = (evento: EventoRueda<HTMLDivElement>) => {
-    aplicarEscala(escala + (evento.deltaY < 0 ? PASO_ZOOM : -PASO_ZOOM))
+    aplicarEscala(escala + (evento.deltaY < 0 ? PASO_ZOOM_IMAGEN : -PASO_ZOOM_IMAGEN))
   }
 
   const manejarDobleClic = () => {
@@ -130,12 +127,24 @@ export function LightboxImagen({ contenido, datos, onCerrar }: PropiedadesLightb
             type="button"
             className="botonLightbox"
             onClick={alejar}
-            disabled={escala <= ESCALA_MINIMA}
+            disabled={escala <= ESCALA_MINIMA_IMAGEN}
             aria-label="Reducir zoom"
             title="Reducir zoom (-)"
           >
             <ZoomOut size={16} aria-hidden="true" />
           </button>
+          <input
+            type="range"
+            className="deslizadorZoom deslizadorZoomLightbox"
+            min={ESCALA_MINIMA_IMAGEN * 100}
+            max={ESCALA_MAXIMA_IMAGEN * 100}
+            step={5}
+            value={Math.round(escala * 100)}
+            onChange={(evento) => aplicarEscala(Number(evento.target.value) / 100)}
+            aria-label="Zoom de la imagen"
+            aria-valuetext={`${Math.round(escala * 100)}%`}
+            title="Arrastra para cambiar el zoom"
+          />
           <span className="porcentajeZoom" role="status" aria-live="polite">
             {Math.round(escala * 100)}%
           </span>
@@ -143,7 +152,7 @@ export function LightboxImagen({ contenido, datos, onCerrar }: PropiedadesLightb
             type="button"
             className="botonLightbox"
             onClick={acercar}
-            disabled={escala >= ESCALA_MAXIMA}
+            disabled={escala >= ESCALA_MAXIMA_IMAGEN}
             aria-label="Aumentar zoom"
             title="Aumentar zoom (+)"
           >

@@ -1338,34 +1338,108 @@ body {
 .visorImagen {
   display: flex;
   flex: 1;
+  flex-direction: column;
   min-height: 0;
-  overflow: auto;
-  padding: var(--espaciado-base);
+  overflow: hidden;
 }
 
-.botonAmpliarImagen {
+.barraImagen {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--espaciado-base);
+  padding: 4px var(--espaciado-base);
+  background-color: var(--color-fondo-principal);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.controlesZoomImagen {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.deslizadorZoom {
+  min-width: 60px;
+  accent-color: var(--color-acento);
+  cursor: pointer;
+}
+
+.deslizadorZoom:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.deslizadorZoomImagen {
+  flex: 1;
+  max-width: 220px;
+}
+
+.porcentajeZoomImagen {
+  min-width: 42px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--color-texto-secundario);
+  user-select: none;
+}
+
+.botonControlImagen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-elevado);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.botonControlImagen:hover:not(:disabled) {
+  border-color: var(--color-acento);
+}
+
+.botonControlImagen:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.botonControlImagen:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+.botonPantallaCompletaImagen {
+  margin-left: auto;
+}
+
+.contenedorImagenVisor {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: auto;
-  max-width: 100%;
-  padding: 0;
-  background-color: transparent;
-  border: none;
-  border-radius: 4px;
-  cursor: zoom-in;
-}
-
-.botonAmpliarImagen:focus-visible {
-  outline: 2px solid var(--color-acento);
-  outline-offset: 2px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: var(--espaciado-base);
+  touch-action: none;
+  user-select: none;
 }
 
 .imagenContenido {
   display: block;
   margin: 0;
   max-width: 100%;
+  max-height: 100%;
+  width: auto;
   height: auto;
+  transform-origin: center center;
+  user-select: none;
+  will-change: transform;
 }
 
 .lightboxImagen {
@@ -1416,6 +1490,10 @@ body {
   text-align: center;
   color: var(--color-texto-lightbox-secundario);
   user-select: none;
+}
+
+.deslizadorZoomLightbox {
+  width: 110px;
 }
 
 .botonLightbox {
