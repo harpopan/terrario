@@ -6,6 +6,7 @@ import { filtrarArbol, obtenerNombreBoveda } from '../../utilidades/arbolDeArchi
 import { ArbolDeArchivos } from './ArbolDeArchivos'
 import { CampoFiltro } from './CampoFiltro'
 import { DialogoGestionArchivo, type AccionGestionArchivo } from './DialogoGestionArchivo'
+import { BloqueDeHerramientas } from './BloqueDeHerramientas'
 
 /** Barra lateral izquierda con el árbol de archivos de la bóveda. */
 export function BarraLateral() {
@@ -57,6 +58,7 @@ export function BarraLateral() {
           onBorrar={(nodo: NodoDelArbol) => setAccionPendiente({ tipo: 'borrar', nodo })}
         />
       </div>
+      <BloqueDeHerramientas />
       {accionPendiente && (
         <DialogoGestionArchivo
           key={claveDialogo}

@@ -46,6 +46,26 @@ export function SeccionGuiaDeUso() {
           filtro de la barra lateral para localizar archivos.
         </p>
 
+        <h2>Dados</h2>
+        <ul>
+          <li>
+            Pulsa el icono de dados al final de la barra lateral para abrir la pestaña de dados en la
+            tarjeta activa, o arrastra el icono a una tarjeta para abrirla ahí.
+          </li>
+          <li>
+            Si repites el arrastre en varias tarjetas, cada una tiene su pestaña de dados con su
+            propio tipo de dado.
+          </li>
+          <li>
+            Elige el tipo de dado (d4, d6, d8, d10, d12, d20 o d100), la cantidad (1–20) y el
+            modificador (−99 a +99), y pulsa «Tirar». Verás el total y el desglose.
+          </li>
+          <li>
+            El botón «Repetir» vuelve a tirar con la misma configuración. La pestaña de dados se
+            mueve y se cierra como cualquier otra pestaña.
+          </li>
+        </ul>
+
         <h2>Corregir notas</h2>
         <p>
           Pulsa <strong>Editar</strong> en una nota Markdown. Los cambios se guardan solos a los

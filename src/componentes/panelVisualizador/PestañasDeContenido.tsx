@@ -1,31 +1,34 @@
 import { useMemo, type KeyboardEvent as EventoTeclado } from 'react'
 import { useDraggable } from '@dnd-kit/core'
-import { X } from 'lucide-react'
+import { Dices, X } from 'lucide-react'
 import type {
-  ContenidoAbierto,
   DatosArrastrePestana,
+  PestanaVisualizador,
   TarjetaVisualizador,
 } from '../../tipos/visualizador'
 import { usarEstadoVisualizador } from '../../estado/estadoVisualizador'
+import { claveDePestana, nombreDePestana } from '../../utilidades/pestanas'
 
 /** Pestaña individual: se activa con clic, se cierra con la × y se arrastra a otra tarjeta. */
 function PestanaDeContenido({
   tarjeta,
-  contenido,
+  pestana,
   activa,
 }: {
   tarjeta: TarjetaVisualizador
-  contenido: ContenidoAbierto
+  pestana: PestanaVisualizador
   activa: boolean
 }) {
   const activarPestana = usarEstadoVisualizador((estado) => estado.activarPestana)
   const cerrarPestana = usarEstadoVisualizador((estado) => estado.cerrarPestana)
+  const clave = claveDePestana(pestana)
+  const nombre = nombreDePestana(pestana)
   const datosArrastre = useMemo<DatosArrastrePestana>(
-    () => ({ tipo: 'pestana', idTarjeta: tarjeta.id, contenido }),
-    [tarjeta.id, contenido],
+    () => ({ tipo: 'pestana', idTarjeta: tarjeta.id, clave, nombre }),
+    [tarjeta.id, clave, nombre],
   )
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
-    id: `pestana:${tarjeta.id}:${contenido.ruta}`,
+    id: `pestana:${tarjeta.id}:${clave}`,
     data: datosArrastre,
   })
 
@@ -42,22 +45,23 @@ function PestanaDeContenido({
       <button
         type="button"
         className="botonPestana"
-        title={contenido.ruta}
+        title={pestana.tipo === 'archivo' ? pestana.ruta : nombre}
         {...listeners}
         {...attributes}
         role="tab"
         aria-selected={activa}
         tabIndex={activa ? 0 : -1}
-        onClick={() => activarPestana(tarjeta.id, contenido.ruta)}
+        onClick={() => activarPestana(tarjeta.id, clave)}
       >
-        <span className="nombrePestana">{contenido.nombre}</span>
+        {pestana.tipo === 'herramienta' && <Dices size={12} aria-hidden="true" />}
+        <span className="nombrePestana">{nombre}</span>
       </button>
       <button
         type="button"
         className="botonCerrarPestana"
-        aria-label={`Cerrar ${contenido.nombre}`}
+        aria-label={`Cerrar ${nombre}`}
         title="Cerrar pestaña"
-        onClick={() => cerrarPestana(tarjeta.id, contenido.ruta)}
+        onClick={() => cerrarPestana(tarjeta.id, clave)}
       >
         <X size={12} aria-hidden="true" />
       </button>
@@ -92,10 +96,10 @@ export function PestanasDeContenido({ tarjeta }: { tarjeta: TarjetaVisualizador 
       siguiente = botones.length - 1
     }
     evento.preventDefault()
-    const contenido = tarjeta.pestanas[siguiente]
+    const pestana = tarjeta.pestanas[siguiente]
     botones[siguiente]?.focus()
-    if (contenido) {
-      activarPestana(tarjeta.id, contenido.ruta)
+    if (pestana) {
+      activarPestana(tarjeta.id, claveDePestana(pestana))
     }
   }
 
@@ -106,14 +110,17 @@ export function PestanasDeContenido({ tarjeta }: { tarjeta: TarjetaVisualizador 
       aria-label="Contenido de la tarjeta"
       onKeyDown={manejarTeclado}
     >
-      {tarjeta.pestanas.map((contenido) => (
-        <PestanaDeContenido
-          key={contenido.ruta}
-          tarjeta={tarjeta}
-          contenido={contenido}
-          activa={tarjeta.pestanaActiva === contenido.ruta}
-        />
-      ))}
+      {tarjeta.pestanas.map((pestana) => {
+        const clave = claveDePestana(pestana)
+        return (
+          <PestanaDeContenido
+            key={clave}
+            tarjeta={tarjeta}
+            pestana={pestana}
+            activa={tarjeta.pestanaActiva === clave}
+          />
+        )
+      })}
     </div>
   )
 }

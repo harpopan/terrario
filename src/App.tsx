@@ -22,7 +22,19 @@ import { SeccionSobre } from './componentes/secciones/SeccionSobre'
 import { usarEstadoVisualizador } from './estado/estadoVisualizador'
 import { usarEstadoNavegacion } from './estado/estadoNavegacion'
 import { marcarArrastreDeArchivo } from './utilidades/arrastreDeArchivos'
-import type { ContenidoAbierto, DatosArrastre, DatosDestinoTarjeta } from './tipos/visualizador'
+import { NOMBRE_HERRAMIENTA_DADOS, claveDePestanaHerramienta } from './utilidades/pestanas'
+import type { DatosArrastre, DatosDestinoTarjeta } from './tipos/visualizador'
+
+/** Texto que se muestra junto al puntero mientras se arrastra un archivo, una pestaña o una herramienta. */
+function etiquetaDeArrastre(datos: DatosArrastre): string {
+  if (datos.tipo === 'archivo') {
+    return datos.contenido.nombre
+  }
+  if (datos.tipo === 'pestana') {
+    return datos.nombre
+  }
+  return NOMBRE_HERRAMIENTA_DADOS
+}
 
 /// Componente principal de Terrario.
 /// La cabecera contiene el botón de barra lateral, el título, la navegación entre
@@ -32,7 +44,10 @@ function App() {
   const barraLateralVisible = usarEstadoVisualizador((estado) => estado.barraLateralVisible)
   const abrirArchivoEnTarjeta = usarEstadoVisualizador((estado) => estado.abrirArchivoEnTarjeta)
   const moverPestana = usarEstadoVisualizador((estado) => estado.moverPestana)
-  const [contenidoArrastrado, setContenidoArrastrado] = useState<ContenidoAbierto | null>(null)
+  const abrirHerramientaEnTarjeta = usarEstadoVisualizador(
+    (estado) => estado.abrirHerramientaEnTarjeta,
+  )
+  const [etiquetaArrastrada, setEtiquetaArrastrada] = useState<string | null>(null)
   const sensores = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }))
 
   const manejarInicioArrastre = (evento: DragStartEvent) => {
@@ -40,7 +55,7 @@ function App() {
     if (!datos) {
       return
     }
-    setContenidoArrastrado(datos.contenido)
+    setEtiquetaArrastrada(etiquetaDeArrastre(datos))
   }
 
   const manejarFinArrastre = (evento: DragEndEvent) => {
@@ -48,15 +63,19 @@ function App() {
     const datosDestino = evento.over?.data.current as DatosDestinoTarjeta | undefined
     if (datosActivos?.tipo === 'archivo') {
       marcarArrastreDeArchivo(datosActivos.contenido.ruta)
+    } else if (datosActivos?.tipo === 'herramienta') {
+      marcarArrastreDeArchivo(claveDePestanaHerramienta(datosActivos.herramienta))
     }
-    setContenidoArrastrado(null)
+    setEtiquetaArrastrada(null)
     if (!datosActivos || !datosDestino || datosDestino.tipo !== 'tarjeta') {
       return
     }
     if (datosActivos.tipo === 'archivo') {
       abrirArchivoEnTarjeta(datosDestino.idTarjeta, datosActivos.contenido)
+    } else if (datosActivos.tipo === 'pestana') {
+      moverPestana(datosActivos.idTarjeta, datosDestino.idTarjeta, datosActivos.clave)
     } else {
-      moverPestana(datosActivos.idTarjeta, datosDestino.idTarjeta, datosActivos.contenido.ruta)
+      abrirHerramientaEnTarjeta(datosDestino.idTarjeta, datosActivos.herramienta)
     }
   }
 
@@ -84,7 +103,7 @@ function App() {
           collisionDetection={pointerWithin}
           onDragStart={manejarInicioArrastre}
           onDragEnd={manejarFinArrastre}
-          onDragCancel={() => setContenidoArrastrado(null)}
+          onDragCancel={() => setEtiquetaArrastrada(null)}
         >
           <section
             id="contenidoPrincipal"
@@ -96,9 +115,7 @@ function App() {
             <PanelVisualizador />
           </section>
           <DragOverlay dropAnimation={null}>
-            {contenidoArrastrado && (
-              <div className="vistaArrastre">{contenidoArrastrado.nombre}</div>
-            )}
+            {etiquetaArrastrada && <div className="vistaArrastre">{etiquetaArrastrada}</div>}
           </DragOverlay>
         </DndContext>
       )}

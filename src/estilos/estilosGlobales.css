@@ -619,6 +619,44 @@ body {
   padding-bottom: var(--espaciado-base);
 }
 
+.bloqueHerramientas {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  padding: calc(var(--espaciado-base) / 2) var(--espaciado-base);
+  border-top: 1px solid var(--color-borde);
+}
+
+.botonHerramienta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--color-icono-inactivo);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: grab;
+}
+
+.botonHerramienta:hover {
+  color: var(--color-icono-activo);
+  background-color: var(--color-fondo-elevado);
+  border-color: var(--color-borde);
+}
+
+.botonHerramienta:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+.botonHerramientaArrastrandose {
+  opacity: 0.4;
+}
+
 .arbolDeArchivos {
   margin: 0;
   padding: 0;
@@ -1004,6 +1042,7 @@ body {
 .botonPestana {
   display: flex;
   align-items: center;
+  gap: 4px;
   min-width: 0;
   height: 30px;
   padding: 0 4px 0 10px;
@@ -1078,6 +1117,169 @@ body {
   padding: calc(var(--espaciado-base) * 2);
   font-size: 13px;
   text-align: center;
+  color: var(--color-texto-secundario);
+}
+
+.visorDados {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espaciado-base);
+  min-height: 0;
+  padding: calc(var(--espaciado-base) * 1.5);
+  overflow: auto;
+  color: var(--color-texto-principal);
+}
+
+.configuracionDados {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaciado-base);
+}
+
+.grupoDados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.botonDado {
+  min-width: 36px;
+  height: 26px;
+  padding: 0 6px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--color-pestana-inactiva-texto);
+  background-color: var(--color-fondo-secundario);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.botonDado:hover {
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-elevado);
+}
+
+.botonDadoActivo,
+.botonDadoActivo:hover {
+  color: var(--color-texto-sobre-acento);
+  background-color: var(--color-acento);
+  border-color: var(--color-acento);
+}
+
+.botonDado:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+.camposDados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaciado-base);
+}
+
+.campoDados {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+}
+
+.entradaDados {
+  width: 64px;
+  height: 26px;
+  padding: 0 6px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-principal);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+}
+
+.entradaDados:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+.accionesDados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.botonTirarDados,
+.botonSecundarioDados {
+  height: 30px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 13px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.botonTirarDados {
+  font-weight: 600;
+  color: var(--color-texto-sobre-acento);
+  background-color: var(--color-acento);
+  border: 1px solid var(--color-acento);
+}
+
+.botonTirarDados:hover {
+  border-color: var(--color-texto-sobre-acento);
+}
+
+.botonSecundarioDados {
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-elevado);
+  border: 1px solid var(--color-borde);
+}
+
+.botonSecundarioDados:hover {
+  border-color: var(--color-acento);
+}
+
+.botonTirarDados:focus-visible,
+.botonSecundarioDados:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+.resultadoDados {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 90px;
+  padding: var(--espaciado-base);
+  text-align: center;
+  background-color: var(--color-fondo-secundario);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+}
+
+.totalDados {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-acento);
+}
+
+.desgloseDados {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+  overflow-wrap: anywhere;
+}
+
+.mensajeDados {
+  margin: 0;
+  font-size: 13px;
   color: var(--color-texto-secundario);
 }
 

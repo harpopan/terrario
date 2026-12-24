@@ -1,5 +1,5 @@
 ---
-version: '1.15'
+version: '1.16'
 fecha: 2026-12-24
 estado: ACTIVO
 descripcion: 'Hoja de ruta por fases de Terrario: tareas, prioridades y criterios de salida.'
@@ -145,12 +145,13 @@ personalizados. Análisis e inventario en `docs/SPEC - SISTEMA-DE-TEMAS.md`.
 
 ## Fase 3 — Extras
 
-**Estado:** pendiente.
+**Estado:** en curso (tiradas de dados hechas; «Sobre» en curso y mapas con pines pendientes).
 
 Objetivo: funcionalidades opcionales, en orden de prioridad acordado.
 
-1. [ ] **Tiradas de dados** (primer extra; rápido y de uso constante). Plan en
-      `docs/SPEC - DADOS.md`.
+1. [x] **Tiradas de dados** (primer extra; rápido y de uso constante). Hecho: bloque de iconos al
+      final de la barra lateral y pestaña de dados por tarjeta (d4–d100, cantidad, modificador,
+      resultado con desglose, «Repetir» y guardado en la sesión). Plan en `docs/SPEC - DADOS.md`.
 2. [ ] **Mapas con pines** (notas sobre imagen). Plan en `docs/SPEC - MAPAS-Y-PINES.md`.
 3. [ ] **Sección «Sobre» (About)**: nueva sección en la cabecera para presentar la app, al
       desarrollador, el estudio y sus enlaces. **En curso**: hay una base con el logo y un texto de

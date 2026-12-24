@@ -1,5 +1,5 @@
 ---
-version: '1.3'
+version: '1.4'
 fecha: 2026-12-24
 estado: ACTIVO
 descripcion: 'Tiradas de dados: herramienta arrastrable sobre las tarjetas del visualizador.'
@@ -22,6 +22,7 @@ audiencia: desarrollador
 - **Pestaña de dados**: el panel de dados es una **pestaña más** de la tarjeta, gestionada como
   un documento. Se activa, cierra y mueve entre tarjetas con las mismas reglas que las pestañas
   de archivos. Cada tarjeta tiene como máximo una pestaña de dados, con su propia configuración.
+  La pestaña muestra el icono `Dices` y el nombre «Dados».
 
 ## Colocación
 
@@ -53,7 +54,9 @@ El icono de la herramienta se comporta como un archivo del árbol:
 ## Sesión
 
 - Las pestañas de dados se guardan en `terrario:sesion` como las de archivos: al reabrir la app,
-  cada tarjeta recupera su pestaña de dados con su configuración y el último resultado.
+  cada tarjeta recupera su pestaña de dados con su configuración y el último resultado. La sesión
+  sigue en versión 1: las pestañas de archivo de sesiones anteriores (sin campo `tipo`) se aceptan
+  como archivos.
 - Si al cambiar la distribución una pestaña de dados se mueve a la última tarjeta y esa tarjeta
   ya tiene otra pestaña de dados, se conserva una sola (la de la tarjeta de destino).
 

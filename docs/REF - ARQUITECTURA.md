@@ -1,6 +1,6 @@
 ---
-version: '1.9'
-fecha: 2026-12-23
+version: '1.10'
+fecha: 2026-12-24
 estado: ACTIVO
 descripcion: 'Arquitectura, estructura real de carpetas, flujos clave y convenciones técnicas.'
 area: arquitectura
@@ -20,7 +20,7 @@ Terrario es un **visualizador de sesión** construido con **Tauri 2**:
 
 - **Frontend** (TypeScript + React): toda la interfaz — cabecera con icono de la app y navegación de secciones, barra
   lateral, panel visualizador con tarjetas y pestañas, visores de contenido, editor puntual, temas,
-  y las secciones Guía de uso y Animación de contenidos.
+  y las secciones Guía de uso, Animación de contenidos y Sobre.
 - **Backend** (Rust mínimo): operaciones de sistema de archivos (leer árbol, crear, renombrar,
   borrar, leer y escribir notas, leer imágenes) y diálogos de carpeta.
 
@@ -45,7 +45,9 @@ Terrario/
 │   ├── SPEC - SISTEMA-DE-TEMAS.md
 │   ├── SPEC - ENLACES-WIKI.md
 │   ├── SPEC - FORMATOS-Y-VISORES.md
-│   └── SPEC - ANIMACION-DE-CONTENIDOS.md
+│   ├── SPEC - ANIMACION-DE-CONTENIDOS.md
+│   ├── SPEC - MAPAS-Y-PINES.md
+│   └── SPEC - DADOS.md
 ├── src/
 │   ├── main.tsx                   # Inicio: tema, restauración de sesión y render
 │   ├── App.tsx                    # Cabecera con navegación de secciones, barra lateral y DndContext
@@ -58,7 +60,8 @@ Terrario/
 │   │   │   ├── CampoFiltro.tsx
 │   │   │   ├── ArbolDeArchivos.tsx
 │   │   │   ├── NodoDeArbol.tsx
-│   │   │   └── DialogoGestionArchivo.tsx
+│   │   │   ├── DialogoGestionArchivo.tsx
+│   │   │   └── BloqueDeHerramientas.tsx
 │   │   ├── panelVisualizador/
 │   │   │   ├── PanelVisualizador.tsx
 │   │   │   ├── BarraDeDistribucion.tsx
@@ -74,7 +77,8 @@ Terrario/
 │   │   │       ├── VisorCsv.tsx
 │   │   │       ├── VisorHojaCalculo.tsx
 │   │   │       ├── TablaInteractiva.tsx
-│   │   │       └── VisorPdf.tsx
+│   │   │       ├── VisorPdf.tsx
+│   │   │       └── VisorDados.tsx
 │   │   ├── tema/
 │   │   │   ├── BotonTema.tsx      # Selector de temas, acciones y menú
 │   │   │   ├── IconoTema.tsx      # Iconos SVG de los temas integrados
@@ -87,7 +91,8 @@ Terrario/
 │   │   │   └── GestorDeAtajos.tsx
 │   │   └── secciones/
 │   │       ├── SeccionGuiaDeUso.tsx
-│   │       └── SeccionAnimacionContenidos.tsx
+│   │       ├── SeccionAnimacionContenidos.tsx
+│   │       └── SeccionSobre.tsx
 │   ├── estado/
 │   │   ├── estadoBoveda.ts
 │   │   ├── estadoVisualizador.ts
@@ -109,12 +114,14 @@ Terrario/
 │       ├── callouts.ts
 │       ├── comandosDeBoveda.ts
 │       ├── csv.ts
+│       ├── dados.ts
 │       ├── datosBase64.ts
 │       ├── distribuciones.ts
 │       ├── enlacesWiki.ts
 │       ├── formatosDeArchivo.ts
 │       ├── mensajesDeError.ts
 │       ├── persistencia.ts
+│       ├── pestanas.ts
 │       ├── temasPersonalizados.ts
 │       └── zoomDeImagen.ts
 └── src-tauri/
@@ -136,8 +143,8 @@ a nivel de ventana.
 ## Modelo de estado (resumen)
 
 - `estadoBoveda`: ruta de la bóveda abierta, árbol de archivos, filtro, carga y error.
-- `estadoVisualizador`: barra lateral visible, distribución, tarjetas con sus pestañas y tarjeta
-  activa.
+- `estadoVisualizador`: barra lateral visible, distribución, tarjetas con sus pestañas (de
+  archivo o de herramienta, como los dados) y tarjeta activa.
 - `estadoNavegacion`: sección activa de la aplicación; persiste en `localStorage`.
 - `estadoTemas`: tema activo y temas disponibles; persiste en `localStorage`.
 - `estadoSesion`: restaura y guarda bóveda, distribución, tarjetas y pestaña activa en
@@ -160,16 +167,17 @@ Los parámetros y validaciones de cada comando están en `docs/REF - MODELO-DE-D
   su derecha, el icono de la app (`public/favicon.png`). En el `setup` de `src-tauri/src/lib.rs` se
   aplica el icono por defecto de la app a la ventana con `set_icon` para la barra de título (donde
   el sistema lo permite).
-- **Secciones**: la cabecera muestra `BarraDeSecciones` con tres secciones (Visualizador, Guía de
-  uso y Animación de contenidos). `estadoNavegacion` guarda la sección activa en `terrario:seccion`;
-  el `DndContext` y el área de trabajo solo se montan en la sección Visualizador, y las otras dos son
-  vistas de pantalla completa.
+- **Secciones**: la cabecera muestra `BarraDeSecciones` con cuatro secciones (Visualizador, Guía
+  de uso, Animación de contenidos y Sobre). `estadoNavegacion` guarda la sección activa en
+  `terrario:seccion`; el `DndContext` y el área de trabajo solo se montan en la sección
+  Visualizador, y las otras son vistas de pantalla completa.
 - **Abrir bóveda**: `BotonAbrirBoveda` → `estadoBoveda.abrirBoveda()` → comando
   `abrir_dialogo_de_carpeta` → `leer_arbol_de_boveda` → estado. Al abrir una bóveda se vacían las
   tarjetas del visualizador.
 - **Barra lateral**: árbol expandible con `ArbolDeArchivos` y `NodoDeArbol`; filtro en el frontend
   sobre el árbol en memoria (`filtrarArbol`, sin distinguir mayúsculas ni acentos); botón
-  `BotonBarraLateral` para mostrarla u ocultarla.
+  `BotonBarraLateral` para mostrarla u ocultarla. Al pie está `BloqueDeHerramientas` con los iconos
+  de las herramientas de sesión, que se muestran cuando hay una bóveda abierta.
 - **Gestión de archivos**: `DialogoGestionArchivo` pide el nombre o confirma el borrado antes de
   ejecutar `crear_nota`, `renombrar_elemento` o `borrar_elemento`. Después se vuelve a leer el árbol.
 - **Leer contenido**: `VisorContenido` elige el visor según la extensión (`formatosDeArchivo.ts`):
@@ -216,12 +224,19 @@ Los parámetros y validaciones de cada comando están en `docs/REF - MODELO-DE-D
   la última tarjeta.
 - **Abrir contenido y pestañas**: hacer clic en un archivo del árbol lo abre en la primera tarjeta
   vacía o en la tarjeta activa. Arrastrar con dnd-kit desde el árbol (`DndContext` en `App.tsx`) lo
-  suelta como pestaña en la tarjeta de destino; arrastrar una pestaña la mueve a otra tarjeta.
-  Cada pestaña se activa con clic y se cierra con la ×. Cuando hay muchas pestañas, la barra
-  `.pestanasContenido` desplaza en horizontal con una barra fina y un hueco inferior para no tapar
-  los nombres.
+  suelta como pestaña en la tarjeta de destino; arrastrar una pestaña la mueve a otra tarjeta. El
+  bloque de herramientas funciona igual: el clic abre la herramienta (los dados) en la tarjeta
+  activa y arrastrar el icono la abre en la tarjeta de destino. Cada pestaña se activa con clic y
+  se cierra con la ×. Cuando hay muchas pestañas, la barra `.pestanasContenido` desplaza en
+  horizontal con una barra fina y un hueco inferior para no tapar los nombres.
+- **Tiradas de dados**: `VisorDados` (en `visores/VisorDados.tsx`) muestra los botones de tipo de
+  dado (d4–d100), cantidad (1–20), modificador (−99 a +99), el botón «Tirar», el total con el
+  desglose y «Repetir». Las tiradas y los textos salen de `utilidades/dados.ts`; la pestaña de una
+  herramienta usa la clave `herramienta:dados` (`utilidades/pestanas.ts`) y guarda su configuración
+  y el último resultado en `estadoVisualizador` y en `terrario:sesion`.
 - **Restaurar sesión**: al arrancar, `main.tsx` llama a `restaurarUltimaSesion()`: lee
-  `terrario:sesion` de `localStorage`, valida el formato, vuelve a leer el árbol de la bóveda,
+  `terrario:sesion` de `localStorage`, valida el formato (acepta pestañas de archivo sin `tipo` de
+  sesiones anteriores y valida las pestañas de dados), vuelve a leer el árbol de la bóveda,
   descarta pestañas de archivos inexistentes y reconstruye bóveda y visualizador. Después,
   `iniciarPersistenciaDeSesion()` escucha ambos stores y guarda cada cambio. Si la bóveda falla, se
   muestra el error y la sesión guardada se conserva.
@@ -240,7 +255,7 @@ Los parámetros y validaciones de cada comando están en `docs/REF - MODELO-DE-D
 - **Atajos de teclado y accesibilidad**: `GestorDeAtajos` (montado en `App.tsx`) escucha
   `keydown` en la ventana: `Ctrl/Cmd+O` abre la bóveda, `Ctrl/Cmd+B` muestra u oculta la barra
   lateral, `Ctrl/Cmd+F` enfoca el filtro de archivos (muestra la barra si estaba oculta) y
-  `Alt+1/2/3` cambia entre Visualizador, Guía de uso y Animación. Los atajos no actúan con un
+  `Alt+1/2/3/4` cambia entre Visualizador, Guía de uso, Animación y Sobre. Los atajos no actúan con un
   diálogo modal abierto ni dentro de campos de texto (salvo `Ctrl/Cmd+O`). `App.tsx` añade un
   enlace «Saltar al contenido»; los campos directos y los contenedores de filtro tienen foco
   visible; las pestañas de tarjeta se navegan con flechas, Inicio y Fin; y los diálogos usan el

@@ -1,15 +1,25 @@
 import type { NodoDelArbol } from '../tipos/boveda'
 import type { SesionGuardada } from '../tipos/sesion'
 import type {
-  ContenidoAbierto,
+  ConfiguracionDados,
   IdentificadorDistribucion,
+  PestanaVisualizador,
+  ResultadoTirada,
   TarjetaVisualizador,
 } from '../tipos/visualizador'
 import { usarEstadoBoveda } from './estadoBoveda'
 import { usarEstadoVisualizador } from './estadoVisualizador'
 import { leerArbolDeBoveda } from '../utilidades/comandosDeBoveda'
 import { DISTRIBUCIONES, obtenerNumeroDeTarjetas } from '../utilidades/distribuciones'
+import {
+  CANTIDAD_DADOS_MAXIMA,
+  CANTIDAD_DADOS_MINIMA,
+  MODIFICADOR_MAXIMO,
+  MODIFICADOR_MINIMO,
+  esTipoDadoValido,
+} from '../utilidades/dados'
 import { mensajeDeError } from '../utilidades/mensajesDeError'
+import { claveDePestana } from '../utilidades/pestanas'
 import {
   borrarDeAlmacenamientoLocal,
   guardarEnAlmacenamientoLocal,
@@ -30,8 +40,78 @@ function esDistribucionValida(valor: unknown): valor is IdentificadorDistribucio
   return DISTRIBUCIONES.some((distribucion) => distribucion.id === valor)
 }
 
-function esContenidoValido(valor: unknown): valor is ContenidoAbierto {
-  return esObjeto(valor) && typeof valor.ruta === 'string' && typeof valor.nombre === 'string'
+function esEnteroEnRango(valor: unknown, minimo: number, maximo: number): valor is number {
+  return typeof valor === 'number' && Number.isInteger(valor) && valor >= minimo && valor <= maximo
+}
+
+function normalizarConfiguracionDados(valor: unknown): ConfiguracionDados | null {
+  if (!esObjeto(valor) || !esTipoDadoValido(valor.tipoDado)) {
+    return null
+  }
+  if (
+    !esEnteroEnRango(valor.cantidad, CANTIDAD_DADOS_MINIMA, CANTIDAD_DADOS_MAXIMA) ||
+    !esEnteroEnRango(valor.modificador, MODIFICADOR_MINIMO, MODIFICADOR_MAXIMO)
+  ) {
+    return null
+  }
+  return {
+    tipoDado: valor.tipoDado,
+    cantidad: valor.cantidad,
+    modificador: valor.modificador,
+  }
+}
+
+function esResultadoValido(valor: unknown): valor is ResultadoTirada {
+  if (!esObjeto(valor) || !esTipoDadoValido(valor.tipoDado)) {
+    return false
+  }
+  if (
+    typeof valor.cantidad !== 'number' ||
+    typeof valor.modificador !== 'number' ||
+    typeof valor.total !== 'number' ||
+    !Array.isArray(valor.dados)
+  ) {
+    return false
+  }
+  return valor.dados.every((dado: unknown) => typeof dado === 'number')
+}
+
+/** Valida una pestaña guardada: archivo de la bóveda o herramienta de sesión. */
+function normalizarPestana(valor: unknown): PestanaVisualizador | null {
+  if (!esObjeto(valor)) {
+    return null
+  }
+  if (valor.tipo === 'herramienta') {
+    if (valor.herramienta !== 'dados') {
+      return null
+    }
+    const configuracion = normalizarConfiguracionDados(valor.configuracion)
+    if (!configuracion) {
+      return null
+    }
+    const resultadoBruto = valor.ultimoResultado
+    let ultimoResultado: ResultadoTirada | null = null
+    if (resultadoBruto !== null) {
+      if (!esResultadoValido(resultadoBruto)) {
+        return null
+      }
+      ultimoResultado = resultadoBruto
+    }
+    return {
+      tipo: 'herramienta',
+      herramienta: 'dados',
+      configuracion,
+      ultimoResultado,
+    }
+  }
+  // Las sesiones anteriores no guardan `tipo` en las pestañas de archivo.
+  if (valor.tipo !== undefined && valor.tipo !== 'archivo') {
+    return null
+  }
+  if (typeof valor.ruta !== 'string' || typeof valor.nombre !== 'string') {
+    return null
+  }
+  return { tipo: 'archivo', ruta: valor.ruta, nombre: valor.nombre }
 }
 
 /** Comprueba y normaliza las tarjetas guardadas. Devuelve `null` si no son válidas. */
@@ -54,17 +134,22 @@ function normalizarTarjetas(
       return null
     }
     const pestanasBrutas: unknown[] = bruta.pestanas
-    const pestanasValidas = pestanasBrutas.filter(esContenidoValido)
-    if (pestanasValidas.length !== pestanasBrutas.length) {
-      return null
+    const pestanasValidas: PestanaVisualizador[] = []
+    for (const pestanaBruta of pestanasBrutas) {
+      const pestana = normalizarPestana(pestanaBruta)
+      if (!pestana) {
+        return null
+      }
+      pestanasValidas.push(pestana)
     }
     const pestanas = pestanasValidas.filter(
       (pestana, posicion, lista) =>
-        lista.findIndex((otra) => otra.ruta === pestana.ruta) === posicion,
+        lista.findIndex((otra) => claveDePestana(otra) === claveDePestana(pestana)) === posicion,
     )
     const rutaActiva = bruta.pestanaActiva
     const pestanaActiva =
-      typeof rutaActiva === 'string' && pestanas.some((pestana) => pestana.ruta === rutaActiva)
+      typeof rutaActiva === 'string' &&
+      pestanas.some((pestana) => claveDePestana(pestana) === rutaActiva)
         ? rutaActiva
         : null
     tarjetas.push({ id: `tarjeta-${indice}`, pestanas, pestanaActiva })
@@ -113,18 +198,22 @@ function recolectarRutasDeArchivos(arbol: NodoDelArbol[], rutas = new Set<string
   return rutas
 }
 
-/** Descarta las pestañas cuyo archivo ya no existe en la bóveda. */
+/** Descarta las pestañas de archivos que ya no existen en la bóveda; las herramientas se conservan. */
 function filtrarTarjetasPorRutas(
   tarjetas: TarjetaVisualizador[],
   rutasValidas: Set<string>,
 ): TarjetaVisualizador[] {
   return tarjetas.map((tarjeta) => {
-    const pestanas = tarjeta.pestanas.filter((pestana) => rutasValidas.has(pestana.ruta))
+    const pestanas = tarjeta.pestanas.filter(
+      (pestana) => pestana.tipo === 'herramienta' || rutasValidas.has(pestana.ruta),
+    )
     const rutaActiva = tarjeta.pestanaActiva
     const pestanaActiva =
-      rutaActiva && pestanas.some((pestana) => pestana.ruta === rutaActiva)
+      rutaActiva && pestanas.some((pestana) => claveDePestana(pestana) === rutaActiva)
         ? rutaActiva
-        : (pestanas[0]?.ruta ?? null)
+        : pestanas[0]
+          ? claveDePestana(pestanas[0])
+          : null
     return { ...tarjeta, pestanas, pestanaActiva }
   })
 }

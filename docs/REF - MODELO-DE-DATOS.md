@@ -1,6 +1,6 @@
 ---
-version: '1.4'
-fecha: 2026-12-23
+version: '1.5'
+fecha: 2026-12-24
 estado: ACTIVO
 descripcion: 'Tipos del dominio, stores de Zustand, comandos de Tauri y persistencia local.'
 area: arquitectura
@@ -10,9 +10,8 @@ audiencia: desarrollador
 # Modelo de datos, estado y persistencia
 
 > Documenta los tipos del dominio, los stores de Zustand, los comandos del backend y lo que se
-> guarda en el almacenamiento local. Refleja el estado real del código en la Fase 2 (visores,
-> callouts, sistema de temas, atajos y sistema de secciones hechos). Mantenlo sincronizado con el
-> código.
+> guarda en el almacenamiento local. Refleja el estado real del código (Fase 2 en curso y extra de
+> tiradas de dados hecho). Mantenlo sincronizado con el código.
 
 ## Tipos del dominio (`src/tipos/`)
 
@@ -27,10 +26,23 @@ audiencia: desarrollador
   `'cuatroColumnas'` y `'seisTarjetas'`. La configuración (etiqueta, columnas y filas) está en
   `src/utilidades/distribuciones.ts`: 3×1, 2×2, 4×1 y 3×2.
 - `ContenidoAbierto`: `ruta` relativa a la bóveda y `nombre` visible.
-- `TarjetaVisualizador`: `id` (`tarjeta-0`, `tarjeta-1`…), `pestanas` (lista de `ContenidoAbierto`
-  sin rutas duplicadas) y `pestanaActiva` (ruta o `null`).
-- `DatosArrastreArchivo` y `DatosArrastrePestana`: datos que viajan con dnd-kit al arrastrar desde
-  la barra lateral o desde una pestaña.
+- `IdentificadorHerramienta`: herramienta de sesión que se puede abrir como pestaña; de momento
+  solo `'dados'`.
+- `TipoDado`: unión `4 | 6 | 8 | 10 | 12 | 20 | 100`.
+- `ConfiguracionDados`: `tipoDado`, `cantidad` (de 1 a 20) y `modificador` (de −99 a +99).
+- `ResultadoTirada`: `tipoDado`, `cantidad`, `modificador`, `dados` (valor de cada dado, en orden)
+  y `total`.
+- `PestanaArchivo`: extiende `ContenidoAbierto` con `tipo: 'archivo'`.
+- `PestanaDados`: `tipo: 'herramienta'`, `herramienta: 'dados'`, `configuracion` y
+  `ultimoResultado` (`ResultadoTirada | null`).
+- `PestanaVisualizador`: unión `PestanaArchivo | PestanaDados`.
+- `TarjetaVisualizador`: `id` (`tarjeta-0`, `tarjeta-1`…), `pestanas` (lista de
+  `PestanaVisualizador` sin claves duplicadas) y `pestanaActiva` (clave de la pestaña o `null`). La
+  clave de una pestaña la da `utilidades/pestanas.ts`: la ruta si es un archivo y
+  `herramienta:<id>` si es una herramienta (`herramienta:dados`).
+- `DatosArrastreArchivo`, `DatosArrastrePestana` (`idTarjeta`, `clave` y `nombre`) y
+  `DatosArrastreHerramienta` (`herramienta`): datos que viajan con dnd-kit al arrastrar desde la
+  barra lateral, desde una pestaña o desde el bloque de herramientas.
 - `DatosDestinoTarjeta`: identifica una tarjeta como destino al soltar.
 
 ### Sesión — `sesion.ts`
@@ -66,16 +78,24 @@ audiencia: desarrollador
 
 - Estado: `barraLateralVisible`, `distribucion`, `tarjetas` y `tarjetaActivaId`.
 - Acciones: `alternarBarraLateral`, `cambiarDistribucion`, `limpiarTarjetas`, `abrirArchivo`,
-  `abrirArchivoEnTarjeta`, `activarTarjeta`, `activarPestana`, `cerrarPestana` y `moverPestana`.
+  `abrirArchivoEnTarjeta`, `abrirHerramienta`, `abrirHerramientaEnTarjeta`, `activarTarjeta`,
+  `activarPestana`, `cerrarPestana`, `moverPestana`, `actualizarConfiguracionDados` y
+  `registrarResultadoDados`.
 - Reglas:
   - `abrirArchivo` (clic en el árbol) abre en la primera tarjeta vacía o, si no hay, en la tarjeta
     activa.
   - `abrirArchivoEnTarjeta` (soltar un archivo) añade o activa la pestaña en la tarjeta de destino.
+  - `abrirHerramienta` (clic en el icono de la barra lateral) abre o activa la herramienta en la
+    tarjeta activa; `abrirHerramientaEnTarjeta` hace lo mismo en la tarjeta de destino (soltar el
+    icono). Cada tarjeta tiene como máximo una pestaña de la misma herramienta.
   - `moverPestana` mueve una pestaña a otra tarjeta sin duplicarla.
   - `cambiarDistribucion` conserva las tarjetas por posición; si sobran tarjetas, sus pestañas pasan
-    a la última tarjeta para no perderlas.
+    a la última tarjeta para no perderlas. Si la última ya tiene una pestaña con la misma clave (por
+    ejemplo, dados), se conserva la de la última tarjeta.
   - `cerrarPestana` activa la pestaña vecina si se cierra la activa.
   - `limpiarTarjetas` crea tarjetas vacías para la distribución actual.
+  - `actualizarConfiguracionDados` y `registrarResultadoDados` cambian la configuración y el último
+    resultado de la pestaña de dados de una tarjeta.
 
 ### `usarEstadoTemas` (`estadoTemas.ts`)
 
@@ -100,9 +120,10 @@ audiencia: desarrollador
 ### `estadoSesion.ts` (no es un store)
 
 - `restaurarUltimaSesion()`: lee y valida la sesión guardada, vuelve a leer el árbol de la bóveda,
-  descarta las pestañas de archivos que ya no existen y escribe `rutaBoveda` y `arbol` en
-  `usarEstadoBoveda`, y `distribucion`, `tarjetas` y `tarjetaActivaId` en `usarEstadoVisualizador`.
-  Si falla, deja un mensaje en `error` de la bóveda y conserva la sesión guardada.
+  descarta las pestañas de archivos que ya no existen (las de herramientas se conservan) y escribe
+  `rutaBoveda` y `arbol` en `usarEstadoBoveda`, y `distribucion`, `tarjetas` y `tarjetaActivaId`
+  en `usarEstadoVisualizador`. Si falla, deja un mensaje en `error` de la bóveda y conserva la
+  sesión guardada.
 - `iniciarPersistenciaDeSesion()`: se suscribe a ambos stores después de restaurar y guarda la
   sesión cuando cambia algún dato relevante. Si no hay bóveda abierta, borra la sesión guardada.
 
@@ -124,8 +145,10 @@ audiencia: desarrollador
 - Las utilidades capturan los errores de `localStorage` (modo privado, cuota, JSON corrupto) y no
   rompen la app.
 - Al leer la sesión se valida: versión correcta, bóveda no vacía, distribución conocida, número de
-  tarjetas igual al de la distribución, pestañas bien formadas y sin rutas duplicadas, y pestaña
-  activa existente (si no, `null`).
+  tarjetas igual al de la distribución, pestañas bien formadas (de archivo o de dados) y sin claves
+  duplicadas, y pestaña activa existente (si no, `null`).
+- Las pestañas de archivo de sesiones anteriores (sin campo `tipo`) se aceptan como
+  `PestanaArchivo`. Las de dados guardan su configuración y su último resultado.
 - Al abrir otra bóveda se vacían las tarjetas y la sesión guardada pasa a apuntar a la nueva
   bóveda.
 
@@ -160,6 +183,8 @@ ocultas (las que empiezan por `.`) y no sigue enlaces simbólicos.
 
 - Renombrar o borrar un archivo abierto no actualiza las rutas de las pestañas; al restaurar la
   sesión, las pestañas de archivos inexistentes se descartan.
+- Las pestañas de herramientas no dependen de ningún archivo de la bóveda, pero se vacían al abrir
+  otra bóveda junto con el resto de tarjetas.
 - El visor de imágenes mantiene la imagen completa en memoria como data URL (límite de 25 MB); el
   lightbox reutiliza esa misma data URL.
 - No hay pruebas automatizadas; las comprobaciones son `npm run build`, `npm run lint`,

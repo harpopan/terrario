@@ -1,8 +1,10 @@
 import { useDroppable } from '@dnd-kit/core'
 import type { DatosDestinoTarjeta, TarjetaVisualizador } from '../../tipos/visualizador'
 import { usarEstadoVisualizador } from '../../estado/estadoVisualizador'
+import { claveDePestana, nombreDePestana } from '../../utilidades/pestanas'
 import { PestanasDeContenido } from './PestañasDeContenido'
 import { VisorContenido } from './visores/VisorContenido'
+import { VisorDados } from './visores/VisorDados'
 
 interface PropiedadesTarjetaDeContenido {
   tarjeta: TarjetaVisualizador
@@ -19,7 +21,7 @@ export function TarjetaDeContenido({ tarjeta }: PropiedadesTarjetaDeContenido) {
   })
 
   const pestanaActiva =
-    tarjeta.pestanas.find((pestana) => pestana.ruta === tarjeta.pestanaActiva) ?? null
+    tarjeta.pestanas.find((pestana) => claveDePestana(pestana) === tarjeta.pestanaActiva) ?? null
   const clases = [
     'tarjetaContenido',
     tarjetaActivaId === tarjeta.id ? 'tarjetaActiva' : '',
@@ -34,7 +36,7 @@ export function TarjetaDeContenido({ tarjeta }: PropiedadesTarjetaDeContenido) {
       className={clases}
       aria-label={
         pestanaActiva
-          ? `Tarjeta de contenido: ${pestanaActiva.nombre}`
+          ? `Tarjeta de contenido: ${nombreDePestana(pestanaActiva)}`
           : 'Tarjeta de contenido vacía'
       }
       onPointerDown={() => activarTarjeta(tarjeta.id)}
@@ -42,7 +44,15 @@ export function TarjetaDeContenido({ tarjeta }: PropiedadesTarjetaDeContenido) {
       {tarjeta.pestanas.length > 0 && <PestanasDeContenido tarjeta={tarjeta} />}
       <div className="cuerpoTarjeta">
         {pestanaActiva ? (
-          <VisorContenido key={pestanaActiva.ruta} contenido={pestanaActiva} />
+          pestanaActiva.tipo === 'archivo' ? (
+            <VisorContenido key={pestanaActiva.ruta} contenido={pestanaActiva} />
+          ) : (
+            <VisorDados
+              key={claveDePestana(pestanaActiva)}
+              tarjetaId={tarjeta.id}
+              pestana={pestanaActiva}
+            />
+          )
         ) : (
           <p className="marcadorTarjeta">
             Arrastra aquí un archivo o haz clic en uno de la barra lateral.

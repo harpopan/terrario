@@ -33,6 +33,8 @@ PDF, HTML y hojas de cálculo) y tener todo el contenido abierto a la vez en un 
   Markdown: **react-markdown + remark-gfm**. Arrastre: **dnd-kit**. Iconos: **Lucide React**.
 - Visores implementados: Markdown (con enlaces wiki y callouts), texto plano, imágenes (con lightbox, zoom y
   arrastre), HTML, CSV, PDF (`react-pdf`) y hojas de cálculo (`xlsx`).
+- Herramientas de sesión: tiradas de dados como pestaña de tarjeta (extra Fase 3). El bloque de
+  iconos está al final de la barra lateral y el icono se usa como un archivo (clic o arrastre).
 - Temas: sistema de temas con 7 temas integrados definidos (4 activos y Samjoko por defecto; Oscuro, Claro y Marea deshabilitados de momento), temas personalizados e importación/exportación (Nuevo e Importar ocultos; el código se conserva).
 - Atajos de teclado globales y accesibilidad básica (foco visible, navegación con teclado y enlace
   para saltar al contenido).

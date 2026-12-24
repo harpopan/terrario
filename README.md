@@ -17,8 +17,8 @@ toda la documentación visible a la vez, en un entorno con apariencia de Visual 
   temas (4 temas activos con Samjoko por defecto; Oscuro, Claro y Marea deshabilitados de momento;
   Nuevo e Importar ocultos; el código se conserva), el sistema de secciones con la guía de uso y
   los atajos de teclado y la accesibilidad básica; falta la animación de contenidos.
-- **Fase 3 — Extras:** en curso (sección «Sobre» iniciada con logo y texto base; faltan
-tiradas de dados, mapas con pines, autoría y enlaces de «Sobre» y la línea temporal opcional).
+- **Fase 3 — Extras:** en curso (tiradas de dados hechas; sección «Sobre» iniciada con logo y
+texto base; faltan mapas con pines, autoría y enlaces de «Sobre» y la línea temporal opcional).
 - **Fase 4 — Empaquetado y distribución:** en curso (icono definitivo y scripts de empaquetado
   hechos, con Windows probado; instalables de Linux y macOS, firma y publicación pendientes).
 
@@ -42,6 +42,12 @@ Consulta `docs/PROY - ROADMAP.md` para el detalle de tareas y criterios de salid
   iconos de la esquina superior derecha.
 - **Abrir y combinar**: haz clic en un archivo o arrástralo a una tarjeta. Si sueltas un archivo
   sobre una tarjeta ocupada, se abre como pestaña. También puedes arrastrar pestañas entre tarjetas.
+- **Tirar dados**: pulsa el icono de dados al final de la barra lateral para abrir la pestaña de
+  dados en la tarjeta activa, o arrástralo a una tarjeta. Si lo repites en varias tarjetas, cada
+  una tiene su pestaña de dados con su propia configuración. Elige entre d4, d6, d8, d10, d12, d20
+  y d100, la cantidad (1–20) y el modificador (−99 a +99); pulsa «Tirar» para ver el total con el
+  desglose o «Repetir» para volver a tirar. La pestaña se cierra, mueve y guarda en la sesión como
+  cualquier otra.
 - **Corregir notas**: pulsa **Editar** en una nota Markdown. El editor tiene su propia barra de
   desplazamiento. Los cambios se guardan solos (o con `Ctrl/Cmd+S`) y **Vista previa** vuelve al
   modo lectura.
