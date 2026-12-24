@@ -1,5 +1,5 @@
 ---
-version: '1.18'
+version: '1.22'
 fecha: 2026-12-24
 estado: ACTIVO
 descripcion: 'Decisiones de producto y técnicas tomadas, formatos soportados y extras.'
@@ -44,6 +44,7 @@ conocimiento: la organización y el enlazado se hacen en una app externa tipo Ob
 | Secciones de la aplicación        | **Cuatro secciones con navegación en la cabecera central**       | Visualizador (área de trabajo), Guía de uso (ayuda y atajos), Animación de contenidos (isla low-poly de la bóveda, plan en `docs/SPEC - ANIMACION-DE-CONTENIDOS.md`) y Sobre (presentación de la app). La sección activa se recuerda al reabrir                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | Animación de contenidos           | **Isla low-poly híbrida: una sola isla con zonas por carpeta**   | Estética de Circular terrain Generator (isla circular, agua, colores por altura, cámara orbitando sola) y técnica de Terrain (Canvas 2D, proyección propia y orden por profundidad, sin dependencias nuevas). Una zona por carpeta de primer nivel; archivos como árboles coloreados por tipo con tokens del tema; clic para abrir el archivo en el Visualizador; referencias temporales en `tmp/referencias-animacion/`. Plan en `docs/SPEC - ANIMACION-DE-CONTENIDOS.md`                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | Sección «Sobre» (About)           | **Nueva sección para presentar la app, al desarrollador y al estudio** | En curso (Fase 3). Está en la navegación de la cabecera junto a Visualizador, Guía de uso y Animación de contenidos (atajo `Alt+4`). Base creada con el logo al principio y un texto de presentación; faltan los datos de autoría, estudio y enlaces. El logo web está en `public/logo-terrario.jpg`, obtenido de `assets/Terrario - Logo Final.png`. |
+| Tiradas de dados                  | **Herramienta arrastrable como un archivo; el panel es una pestaña más** | Bloque de iconos en el pie de la barra lateral; la primera herramienta son los dados (icono `Dices` de Lucide). Clic: la activa en la tarjeta activa. Arrastrar a una tarjeta: la coloca en esa tarjeta. El panel de dados es una pestaña de la tarjeta, como un documento: se activa, cierra y mueve entre tarjetas con las mismas reglas. Repetir el arrastre en varias tarjetas crea una pestaña independiente en cada una, con su propio tipo de dado. Primera versión: d4, d6, d8, d10, d12, d20 y d100; cantidad 1–20; modificador −99 a +99; total con desglose, botón «Repetir» y sin historial. Las pestañas de dados se guardan en `terrario:sesion` con su configuración y el último resultado. Plan en `docs/SPEC - DADOS.md` |
 | Mapas con pines                   | **Un archivo de pines por imagen** (`<nombre_imagen>_pines.json` junto a la imagen) | Cada pin tiene color de una paleta cerrada de 6, título y nota. Posición relativa a la imagen (`0`–`1`) para que no cambie con zoom ni tamaño. El archivo se oculta en el árbol y se renombra o borra con su imagen; nunca se sobrescribe si está dañado. Plan en `docs/SPEC - MAPAS-Y-PINES.md` |
 
 ## Formatos soportados
@@ -59,7 +60,7 @@ conocimiento: la organización y el enlazado se hacen en una app externa tipo Ob
 
 ## Extras (en orden de prioridad)
 
-1. Tiradas de dados.
+1. Tiradas de dados (plan en `docs/SPEC - DADOS.md`).
 2. Mapas con pines (plan en `docs/SPEC - MAPAS-Y-PINES.md`).
 3. Sección «Sobre» (About): presentar la app, al desarrollador y al estudio.
 4. _(opcional)_ Línea temporal.
