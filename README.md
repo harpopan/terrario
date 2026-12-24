@@ -17,9 +17,10 @@ toda la documentación visible a la vez, en un entorno con apariencia de Visual 
   temas (4 temas activos con Samjoko por defecto; Oscuro, Claro y Marea deshabilitados de momento;
   Nuevo e Importar ocultos; el código se conserva), el sistema de secciones con la guía de uso y
   los atajos de teclado y la accesibilidad básica; falta la animación de contenidos.
-- **Fase 3 — Extras:** pendiente (tiradas de dados, mapas con pines y línea temporal opcional).
-- **Fase 4 — Empaquetado y distribución:** en curso (icono definitivo hecho; instalables y firma
-  pendientes).
+- **Fase 3 — Extras:** pendiente (tiradas de dados, mapas con pines, sección «Sobre» y línea
+  temporal opcional).
+- **Fase 4 — Empaquetado y distribución:** en curso (icono definitivo y scripts de empaquetado
+  hechos, con Windows probado; instalables de Linux y macOS, firma y publicación pendientes).
 
 Consulta `docs/PROY - ROADMAP.md` para el detalle de tareas y criterios de salida.
 

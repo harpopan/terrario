@@ -1,6 +1,6 @@
 ---
-version: '1.12'
-fecha: 2026-12-23
+version: '1.13'
+fecha: 2026-12-24
 estado: ACTIVO
 descripcion: 'Hoja de ruta por fases de Terrario: tareas, prioridades y criterios de salida.'
 area: proyecto
@@ -98,7 +98,8 @@ Objetivo: ampliar los tipos de contenido y pulir la experiencia.
       `docs/SPEC - ANIMACION-DE-CONTENIDOS.md`.
 
 **Criterio de salida:** la bóveda admite PDF, HTML y hojas de cálculo, los enlaces wiki se
-renderizan y navegan, y la apariencia es personalizable.
+renderizan y navegan, la apariencia es personalizable y la sección Animación de contenidos
+representa la bóveda como isla low-poly y permite abrir archivos desde ella.
 
 ### Bloque de Temas (dentro de la Fase 2)
 

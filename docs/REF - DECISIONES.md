@@ -1,6 +1,6 @@
 ---
-version: '1.16'
-fecha: 2026-12-23
+version: '1.17'
+fecha: 2026-12-24
 estado: ACTIVO
 descripcion: 'Decisiones de producto y técnicas tomadas, formatos soportados y extras.'
 area: producto
@@ -61,7 +61,8 @@ conocimiento: la organización y el enlazado se hacen en una app externa tipo Ob
 
 1. Tiradas de dados.
 2. Mapas con pines (plan en `docs/SPEC - MAPAS-Y-PINES.md`).
-3. _(opcional)_ Línea temporal.
+3. Sección «Sobre» (About): presentar la app, al desarrollador y al estudio.
+4. _(opcional)_ Línea temporal.
 
 ## Descartado explícitamente (lo cubre la app externa)
 
