@@ -76,7 +76,8 @@ Terrario/
 │   ├── SPEC - FORMATOS-Y-VISORES.md     # Detalle de los visores de contenido
 │   ├── SPEC - ANIMACION-DE-CONTENIDOS.md # Plan de la isla de contenidos
 │   ├── SPEC - MAPAS-Y-PINES.md          # Pines sobre imágenes (extra Fase 3)
-│   └── SPEC - DADOS.md                  # Tiradas de dados (extra Fase 3)
+│   ├── SPEC - DADOS.md                  # Tiradas de dados (extra Fase 3)
+│   └── NOTA - Animacion-de-tiradas-de-dados.md # Idea de animación de los dados (a idear)
 ├── empaquetado/                  # Instalables finales generados por npm run empaquetar (ignorada en git)
 ├── scripts/                      # Scripts de empaquetado y versión (Node) y lanzadores (.ps1)
 ├── src/                          # Frontend (TypeScript + React)

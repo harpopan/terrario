@@ -1,5 +1,5 @@
 ---
-version: '1.5'
+version: '1.6'
 fecha: 2026-12-24
 estado: ACTIVO
 descripcion: 'Índice de toda la documentación de Terrario y punto de entrada para buscar.'
@@ -37,6 +37,7 @@ taxonomía». El estado de cada documento se consulta en su frontmatter, no se r
 | `docs/SPEC - ANIMACION-DE-CONTENIDOS.md` | Plan de la isla low-poly: zonas por carpeta, archivos como árboles e interacción                    | Al implementar la sección Animación de contenidos |
 | `docs/SPEC - MAPAS-Y-PINES.md`           | Pines sobre imágenes: archivo por imagen, colores, título y nota                                    | Al implementar el extra «Mapas con pines»         |
 | `docs/SPEC - DADOS.md`                   | Tiradas de dados: herramienta arrastrable sobre tarjetas, paneles y configuración                    | Al implementar el extra «Tiradas de dados»        |
+| `docs/NOTA - Animacion-de-tiradas-de-dados.md` | Idea de animación visual de la tirada: opciones y criterios para la ronda de ideación          | Antes de idear la animación de los dados          |
 
 ## Documentación orientada al usuario
 

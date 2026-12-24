@@ -1,5 +1,5 @@
 ---
-version: '1.4'
+version: '1.5'
 fecha: 2026-12-24
 estado: ACTIVO
 descripcion: 'Tiradas de dados: herramienta arrastrable sobre las tarjetas del visualizador.'
@@ -64,3 +64,5 @@ El icono de la herramienta se comporta como un archivo del árbol:
 
 - Guardar tiradas en la bóveda o compartirlas entre tarjetas.
 - Otros tipos de tirada (por ejemplo, dados de colores o tiradas con ventaja).
+- La animación visual de la tirada: se anota para una ronda de ideación en
+  `docs/NOTA - Animacion-de-tiradas-de-dados.md`.
