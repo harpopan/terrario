@@ -17,8 +17,8 @@ toda la documentación visible a la vez, en un entorno con apariencia de Visual 
   temas (4 temas activos con Samjoko por defecto; Oscuro, Claro y Marea deshabilitados de momento;
   Nuevo e Importar ocultos; el código se conserva), el sistema de secciones con la guía de uso y
   los atajos de teclado y la accesibilidad básica; falta la animación de contenidos.
-- **Fase 3 — Extras:** pendiente (tiradas de dados, mapas con pines, sección «Sobre» y línea
-  temporal opcional).
+- **Fase 3 — Extras:** en curso (sección «Sobre» iniciada con logo y texto base; faltan
+tiradas de dados, mapas con pines, autoría y enlaces de «Sobre» y la línea temporal opcional).
 - **Fase 4 — Empaquetado y distribución:** en curso (icono definitivo y scripts de empaquetado
   hechos, con Windows probado; instalables de Linux y macOS, firma y publicación pendientes).
 
@@ -53,9 +53,10 @@ Consulta `docs/PROY - ROADMAP.md` para el detalle de tareas y criterios de salid
 - **Temas propios**: el código existe, pero **Nuevo** e **Importar** están ocultos de momento. Si
   ya tienes un tema propio guardado, se puede editar, exportar o eliminar.
 - **Cambiar de sección**: usa la navegación de la cabecera para moverte entre el **Visualizador**, la
-  **Guía de uso** (con la referencia de atajos de teclado) y la **Animación de contenidos** (en preparación).
+  **Guía de uso** (con la referencia de atajos de teclado), la **Animación de contenidos** (en preparación)
+  y **Sobre** (presentación de la app, en preparación).
 - **Usar el teclado**: `Ctrl/Cmd+O` abre la bóveda, `Ctrl/Cmd+B` muestra u oculta la barra lateral,
-  `Ctrl/Cmd+F` va al filtro de archivos y `Alt+1`, `Alt+2` y `Alt+3` cambian de sección. La
+  `Ctrl/Cmd+F` va al filtro de archivos y `Alt+1`, `Alt+2`, `Alt+3` y `Alt+4` cambian de sección. La
   referencia completa está en la **Guía de uso**.
 
 ## Próximamente (Fase 2)

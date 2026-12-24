@@ -1,4 +1,4 @@
-import { BookOpen, LayoutGrid, Sparkles, type LucideIcon } from 'lucide-react'
+import { BookOpen, Info, LayoutGrid, Sparkles, type LucideIcon } from 'lucide-react'
 import type { SeccionAplicacion } from '../../tipos/navegacion'
 import { usarEstadoNavegacion } from '../../estado/estadoNavegacion'
 
@@ -13,6 +13,7 @@ const SECCIONES: DefinicionSeccion[] = [
   { id: 'visualizador', nombre: 'Visualizador', icono: LayoutGrid },
   { id: 'guiaDeUso', nombre: 'Guía de uso', icono: BookOpen },
   { id: 'animacionContenidos', nombre: 'Animación', icono: Sparkles },
+  { id: 'sobre', nombre: 'Sobre', icono: Info },
 ]
 
 /** Navegación principal en la cabecera: cambia entre las secciones de la aplicación. */

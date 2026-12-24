@@ -6,7 +6,12 @@ const CLAVE_SECCION_GUARDADA = 'terrario:seccion'
 const SECCION_POR_DEFECTO: SeccionAplicacion = 'visualizador'
 
 function esSeccionAplicacion(valor: unknown): valor is SeccionAplicacion {
-  return valor === 'visualizador' || valor === 'guiaDeUso' || valor === 'animacionContenidos'
+  return (
+    valor === 'visualizador' ||
+    valor === 'guiaDeUso' ||
+    valor === 'animacionContenidos' ||
+    valor === 'sobre'
+  )
 }
 
 interface EstadoNavegacion {
@@ -14,7 +19,7 @@ interface EstadoNavegacion {
   cambiarSeccion: (seccion: SeccionAplicacion) => void
 }
 
-/** Navegación entre las secciones de la aplicación (visualizador, guía y animación). */
+/** Navegación entre las secciones de la aplicación (visualizador, guía, animación y sobre). */
 export const usarEstadoNavegacion = create<EstadoNavegacion>((set) => ({
   seccionActiva: SECCION_POR_DEFECTO,
   cambiarSeccion: (seccion) => {

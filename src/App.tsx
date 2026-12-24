@@ -18,6 +18,7 @@ import { BarraDeSecciones } from './componentes/navegacion/BarraDeSecciones'
 import { GestorDeAtajos } from './componentes/atajos/GestorDeAtajos'
 import { SeccionAnimacionContenidos } from './componentes/secciones/SeccionAnimacionContenidos'
 import { SeccionGuiaDeUso } from './componentes/secciones/SeccionGuiaDeUso'
+import { SeccionSobre } from './componentes/secciones/SeccionSobre'
 import { usarEstadoVisualizador } from './estado/estadoVisualizador'
 import { usarEstadoNavegacion } from './estado/estadoNavegacion'
 import { marcarArrastreDeArchivo } from './utilidades/arrastreDeArchivos'
@@ -103,6 +104,7 @@ function App() {
       )}
       {seccionActiva === 'guiaDeUso' && <SeccionGuiaDeUso />}
       {seccionActiva === 'animacionContenidos' && <SeccionAnimacionContenidos />}
+      {seccionActiva === 'sobre' && <SeccionSobre />}
     </main>
   )
 }

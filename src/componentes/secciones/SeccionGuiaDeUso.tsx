@@ -86,10 +86,10 @@ export function SeccionGuiaDeUso() {
             </tr>
             <tr>
               <td>
-                <kbd>Alt</kbd> + <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd>
+                <kbd>Alt</kbd> + <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> / <kbd>4</kbd>
               </td>
               <td>Aplicación</td>
-              <td>Visualizador / Guía de uso / Animación</td>
+              <td>Visualizador / Guía de uso / Animación / Sobre</td>
             </tr>
             <tr>
               <td>

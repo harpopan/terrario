@@ -9,6 +9,7 @@ const SECCION_POR_CODIGO: Record<string, SeccionAplicacion> = {
   Digit1: 'visualizador',
   Digit2: 'guiaDeUso',
   Digit3: 'animacionContenidos',
+  Digit4: 'sobre',
 }
 
 function esCampoDeTexto(elemento: EventTarget | null): boolean {
