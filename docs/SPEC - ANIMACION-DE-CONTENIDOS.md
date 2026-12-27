@@ -1,17 +1,18 @@
 ---
-version: '1.0'
-fecha: 2026-12-23
-estado: PROPUESTA
-descripcion: 'Plan de la isla low-poly que representa la bóveda en la sección Animación de contenidos.'
+version: '1.1'
+fecha: 2026-12-27
+estado: ACTIVO
+descripcion: 'Contrato de la isla low-poly que representa la bóveda en la sección Animación de contenidos.'
 area: interfaz
 audiencia: desarrollador
 ---
 
 # Animación de contenidos: la isla de la bóveda
 
-> Plan aprobado para la tarea pendiente de la Fase 2. Sustituye a las alternativas exploratorias de
-> `docs/IDEA - Alternativas-de-Animacion-de-Contenidos.md` (obsoleto). La decisión está registrada
-> en `docs/REF - DECISIONES.md` y el estado de la tarea en `docs/PROY - ROADMAP.md`.
+> Contrato de la isla low-poly, implementado en la Fase 2. Sustituye a las alternativas
+> exploratorias de `docs/IDEA - Alternativas-de-Animacion-de-Contenidos.md` (obsoleto). La
+> decisión está registrada en `docs/REF - DECISIONES.md` y el estado de la tarea en
+> `docs/PROY - ROADMAP.md`.
 
 ## Objetivo
 
@@ -86,12 +87,12 @@ inspiración, no se copia código literal.
 - Con `prefers-reduced-motion` la rotación automática empieza pausada. La animación se pausa
   también cuando la pestaña o ventana no está visible.
 
-## Tecnología y estructura propuesta
+## Tecnología y estructura
 
 Sin librerías nuevas: React + TypeScript + Canvas 2D + Lucide React.
 
-- `src/componentes/secciones/SeccionAnimacionContenidos.tsx`: sustituye el marcador actual y monta
-  la escena, la barra de controles y la lista accesible.
+- `src/componentes/secciones/SeccionAnimacionContenidos.tsx`: monta la escena, la barra de
+  controles y la lista accesible, y abre los archivos en el Visualizador.
 - `src/componentes/animacion/LienzoIsla.tsx`: `<canvas>`, bucle de animación, cámara, puntero y
   dibujado.
 - `src/componentes/animacion/ControlesIsla.tsx`: botones de zoom, pausa, restablecer y lista.
@@ -99,8 +100,8 @@ Sin librerías nuevas: React + TypeScript + Canvas 2D + Lucide React.
   (zonas, archivos, tipos, semillas y posiciones).
 - `src/utilidades/geometriaIsla.ts`: vectores 3D, cámara, proyección y orden por profundidad.
 - `src/utilidades/ruidoIsla.ts`: hash determinista y ruido de altura.
-- `src/utilidades/coloresTema.ts` (o lectura local): convierte los tokens CSS del tema activo a
-  colores utilizables en Canvas y ajusta brillo y sombra.
+- `src/utilidades/coloresTema.ts`: convierte los tokens CSS del tema activo a colores
+  utilizables en Canvas, ajusta brillo y sombra y precalcula el color de cada cara.
 
 Tipos principales:
 
@@ -138,7 +139,9 @@ Reglas de render:
 7. Bóveda vacía: mensaje claro; bóveda con muchos archivos: la interfaz sigue respondiendo.
 8. `npm run build` y `npm run lint` pasan; sin dependencias nuevas.
 
-## Plan de trabajo para la próxima sesión
+## Plan de trabajo (completado en la Fase 2)
+
+Todas las tareas están implementadas y comprobadas con `npm run build` y `npm run lint`.
 
 1. **T1 — Modelo de datos de la isla.** Crear `islaDeContenidos.ts` y `ruidoIsla.ts`; repartir
    carpetas en sectores, colocar archivos de forma determinista y asignar tipos y colores. Leer
@@ -154,6 +157,17 @@ Reglas de render:
 6. **T6 — Rendimiento y cierre.** Medir con bóvedas de 100, 300 y 500 archivos, ajustar el límite si
    hace falta, actualizar `docs/REF - ARQUITECTURA.md` y `README.md`, y pasar
    `npm run build` y `npm run lint`.
+
+Decisiones tomadas al implementar:
+
+- Límite de 500 árboles dibujados (`MAXIMO_ARCHIVOS_EN_ISLA`); el resto aparece en la lista
+  accesible y se avisa en la interfaz. La medición formal de fps queda pendiente de probar en
+  equipos reales con `npm run tauri dev`.
+- El botón de restablecer vista vuelve a la cámara inicial; el de restablecer encuadre centra y
+  vuelve al zoom 1 sin cambiar el giro ni la inclinación.
+- El botón izquierdo gira la cámara; el botón derecho o Mayús + arrastre desplaza la vista.
+- `geometriaIsla.ts` construye la malla del terreno, la geometría de los árboles, el agua y los
+  anillos de proyección; `ruidoIsla.ts` concentra el hash y el ruido deterministas.
 
 ## Fuera de alcance
 

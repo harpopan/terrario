@@ -1,6 +1,6 @@
 ---
-version: '1.16'
-fecha: 2026-12-24
+version: '1.17'
+fecha: 2026-12-27
 estado: ACTIVO
 descripcion: 'Hoja de ruta por fases de Terrario: tareas, prioridades y criterios de salida.'
 area: proyecto
@@ -70,7 +70,7 @@ abiertas a la vez en el visualizador, corregirlas puntualmente y retomar su trab
 
 ## Fase 2 — Más formatos y pulido
 
-**Estado:** en curso (lightbox de imágenes, visores de HTML, CSV, PDF y hojas de cálculo y enlaces wiki hechos; bloque de temas completo (T1–T7), con Oscuro, Claro, Marea y Nuevo/Importar deshabilitados de momento; sistema de secciones y guía de uso hechos; atajos de teclado y accesibilidad básica hechos; callouts de Markdown hechos; animación de contenidos planificada).
+**Estado:** completada (lightbox de imágenes, visores de HTML, CSV, PDF y hojas de cálculo y enlaces wiki hechos; bloque de temas completo (T1–T7), con Oscuro, Claro, Marea y Nuevo/Importar deshabilitados de momento; sistema de secciones y guía de uso hechos; atajos de teclado y accesibilidad básica hechos; callouts de Markdown hechos; animación de contenidos (isla low-poly) hecha).
 
 Objetivo: ampliar los tipos de contenido y pulir la experiencia.
 
@@ -93,9 +93,10 @@ Objetivo: ampliar los tipos de contenido y pulir la experiencia.
       entre Visualizador, Guía de uso y Animación de contenidos, recordando la sección activa
       en `localStorage` (`terrario:seccion`).
 - [x] **Guía de uso**: sección con ayuda básica y referencia de atajos de teclado.
-- [ ] **Animación de contenidos**: isla low-poly con una sola isla y zonas por carpeta,
-      archivos como árboles y clic para abrirlos en el Visualizador. Plan y tareas en
-      `docs/SPEC - ANIMACION-DE-CONTENIDOS.md`.
+- [x] **Animación de contenidos**: isla low-poly con una sola isla y zonas por carpeta,
+      archivos como árboles y clic para abrirlos en el Visualizador. Hecha: Canvas 2D sin
+      dependencias, listas accesibles, controles de cámara y límite de 500 árboles dibujados.
+      Plan y detalle en `docs/SPEC - ANIMACION-DE-CONTENIDOS.md`.
 
 **Criterio de salida:** la bóveda admite PDF, HTML y hojas de cálculo, los enlaces wiki se
 renderizan y navegan, la apariencia es personalizable y la sección Animación de contenidos

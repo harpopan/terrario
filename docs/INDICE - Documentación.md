@@ -1,6 +1,6 @@
 ---
-version: '1.6'
-fecha: 2026-12-24
+version: '1.7'
+fecha: 2026-12-27
 estado: ACTIVO
 descripcion: 'Índice de toda la documentación de Terrario y punto de entrada para buscar.'
 area: documentacion
@@ -34,7 +34,7 @@ taxonomía». El estado de cada documento se consulta en su frontmatter, no se r
 | `docs/SPEC - SISTEMA-DE-TEMAS.md`        | Temas de origen, contrato de tokens, temas personalizados e importación/exportación                 | Al tocar temas, tokens o estilos                  |
 | `docs/SPEC - ENLACES-WIKI.md`            | Render y navegación de enlaces wiki en modo solo lectura                                            | Al tocar enlaces wiki o el visor Markdown         |
 | `docs/SPEC - FORMATOS-Y-VISORES.md`      | Visores de contenido: texto, Markdown con enlaces wiki y callouts, imágenes, HTML, CSV, PDF y Excel | Al tocar formatos o visores de contenido          |
-| `docs/SPEC - ANIMACION-DE-CONTENIDOS.md` | Plan de la isla low-poly: zonas por carpeta, archivos como árboles e interacción                    | Al implementar la sección Animación de contenidos |
+| `docs/SPEC - ANIMACION-DE-CONTENIDOS.md` | Isla low-poly de la bóveda: zonas por carpeta, archivos como árboles, controles y lista accesible | Al tocar la sección Animación de contenidos         |
 | `docs/SPEC - MAPAS-Y-PINES.md`           | Pines sobre imágenes: archivo por imagen, colores, título y nota                                    | Al implementar el extra «Mapas con pines»         |
 | `docs/SPEC - DADOS.md`                   | Tiradas de dados: herramienta arrastrable sobre tarjetas, paneles y configuración                    | Al implementar el extra «Tiradas de dados»        |
 | `docs/NOTA - Animacion-de-tiradas-de-dados.md` | Idea de animación visual de la tirada: opciones y criterios para la ronda de ideación          | Antes de idear la animación de los dados          |

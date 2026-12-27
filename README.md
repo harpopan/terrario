@@ -4,7 +4,7 @@
 carpeta con notas en Markdown, texto, imágenes, PDF, HTML, CSV y hojas de cálculo — y ten
 toda la documentación visible a la vez, en un entorno con apariencia de Visual Studio Code.
 
-> ⚠️ Proyecto en desarrollo. **Fase 1 (núcleo esencial) completada; Fase 2 en curso.** Esta
+> ⚠️ Proyecto en desarrollo. **Fases 0, 1 y 2 completadas; Fase 3 (extras) en curso.** Esta
 > documentación de usuario se irá completando según avance la app.
 
 ## Estado del proyecto
@@ -12,11 +12,11 @@ toda la documentación visible a la vez, en un entorno con apariencia de Visual 
 - **Fase 0 — Fundamentos:** completada.
 - **Fase 1 — Núcleo esencial:** completada (abrir bóveda, barra lateral, visualizador con 4
   distribuciones, edición de Markdown con autoguardado y restauración de sesión).
-- **Fase 2 — Más formatos y pulido:** en curso. Hechos el lightbox de imágenes, los visores de
+- **Fase 2 — Más formatos y pulido:** completada. Hechos el lightbox de imágenes, los visores de
   HTML, CSV, PDF y hojas de cálculo, los enlaces wiki, los callouts de Obsidian, el sistema de
   temas (4 temas activos con Samjoko por defecto; Oscuro, Claro y Marea deshabilitados de momento;
-  Nuevo e Importar ocultos; el código se conserva), el sistema de secciones con la guía de uso y
-  los atajos de teclado y la accesibilidad básica; falta la animación de contenidos.
+  Nuevo e Importar ocultos; el código se conserva), el sistema de secciones con la guía de uso,
+  los atajos de teclado y la accesibilidad básica, y la animación de contenidos (isla low-poly).
 - **Fase 3 — Extras:** en curso (tiradas de dados hechas; sección «Sobre» iniciada con logo y
 texto base; faltan mapas con pines, autoría y enlaces de «Sobre» y la línea temporal opcional).
 - **Fase 4 — Empaquetado y distribución:** en curso (icono definitivo y scripts de empaquetado
@@ -48,6 +48,13 @@ Consulta `docs/PROY - ROADMAP.md` para el detalle de tareas y criterios de salid
   y d100, la cantidad (1–20) y el modificador (−99 a +99); pulsa «Tirar» para ver el total con el
   desglose o «Repetir» para volver a tirar. La pestaña se cierra, mueve y guarda en la sesión como
   cualquier otra.
+- **Ver la isla de la bóveda**: abre la sección **Animación** para ver una isla low-poly con una
+  zona por carpeta y tus archivos como árboles de colores según el tipo. Arrastra para girar, usa la
+  rueda para acercar, Mayús + arrastrar (o el botón derecho) para desplazar y pasa el ratón por un
+  árbol para ver su nombre. Haz clic en un árbol para abrirlo en el Visualizador. La barra inferior
+  permite acercar, alejar, restablecer la vista, pausar la rotación, restablecer el encuadre y
+  mostrar una lista accesible de zonas y archivos para abrir con el teclado. La isla usa los
+  colores del tema activo.
 - **Corregir notas**: pulsa **Editar** en una nota Markdown. El editor tiene su propia barra de
   desplazamiento. Los cambios se guardan solos (o con `Ctrl/Cmd+S`) y **Vista previa** vuelve al
   modo lectura.
@@ -59,15 +66,11 @@ Consulta `docs/PROY - ROADMAP.md` para el detalle de tareas y criterios de salid
 - **Temas propios**: el código existe, pero **Nuevo** e **Importar** están ocultos de momento. Si
   ya tienes un tema propio guardado, se puede editar, exportar o eliminar.
 - **Cambiar de sección**: usa la navegación de la cabecera para moverte entre el **Visualizador**, la
-  **Guía de uso** (con la referencia de atajos de teclado), la **Animación de contenidos** (en preparación)
-  y **Sobre** (presentación de la app, en preparación).
+  **Guía de uso** (con la referencia de atajos de teclado), la **Animación de contenidos** (isla
+  low-poly de la bóveda) y **Sobre** (presentación de la app, en preparación).
 - **Usar el teclado**: `Ctrl/Cmd+O` abre la bóveda, `Ctrl/Cmd+B` muestra u oculta la barra lateral,
   `Ctrl/Cmd+F` va al filtro de archivos y `Alt+1`, `Alt+2`, `Alt+3` y `Alt+4` cambian de sección. La
   referencia completa está en la **Guía de uso**.
-
-## Próximamente (Fase 2)
-
-- Animación de contenidos: isla low-poly de la bóveda, con una zona por carpeta (en preparación).
 
 ## Sistemas soportados
 

@@ -2305,10 +2305,258 @@ body {
 
 .seccionAnimacion {
   flex: 1;
+  min-width: 0;
+  min-height: 0;
   display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  padding: var(--espaciado-base);
+}
+
+.contenedorAnimacion {
+  display: flex;
+  flex: 1;
+  gap: var(--espaciado-base);
+  min-width: 0;
+  min-height: 0;
+}
+
+.escenaAnimacion {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--color-fondo-secundario);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+}
+
+.lienzoIsla {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--color-fondo-principal);
+}
+
+.lienzoIslaCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.etiquetaZonaIsla {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-texto-principal);
+  white-space: nowrap;
+  pointer-events: none;
+  background-color: var(--color-fondo-elevado);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  box-shadow: var(--sombra-miniatura);
+  will-change: transform;
+}
+
+.etiquetaArchivoIsla {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  max-width: min(260px, 60%);
+  padding: 2px 7px;
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--color-texto-principal);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  background-color: var(--color-fondo-elevado);
+  border: 1px solid var(--color-acento);
+  border-radius: 4px;
+  box-shadow: var(--sombra-flotante);
+  will-change: transform;
+}
+
+.barraControlesIsla {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 6px var(--espaciado-base);
+  background-color: var(--color-fondo-secundario);
+  border-top: 1px solid var(--color-borde);
+}
+
+.botonControlIsla {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-elevado);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.botonControlIsla:hover {
+  border-color: var(--color-acento);
+}
+
+.botonControlIsla:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+.separadorControlesIsla {
+  width: 1px;
+  height: 20px;
+  margin: 0 2px;
+  background-color: var(--color-borde);
+}
+
+.ayudaIsla {
+  margin: 0;
+  padding: 0 var(--espaciado-base) 6px;
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+}
+
+.avisoLimiteIsla {
+  margin: 0;
+  padding: 4px var(--espaciado-base);
+  font-size: 12px;
+  color: var(--color-aviso);
+  border-top: 1px solid var(--color-borde);
+}
+
+.listaAccesibleIsla {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: clamp(200px, 28vw, 320px);
+  min-height: 0;
+  overflow-y: auto;
   padding: var(--espaciado-base);
+  background-color: var(--color-fondo-secundario);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+}
+
+.tituloListaIsla {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-texto-secundario);
+}
+
+.grupoListaIsla {
+  margin: 0 0 10px;
+}
+
+.grupoListaIsla h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-texto-principal);
+}
+
+.contadorZonaIsla {
+  font-weight: 400;
+  color: var(--color-texto-secundario);
+}
+
+.mensajeZonaVacia,
+.mensajeListaIsla {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+}
+
+.listaArchivosIsla {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.botonArchivoIsla {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 3px 4px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--color-texto-principal);
+  text-align: left;
+  background-color: transparent;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.botonArchivoIsla:hover {
+  background-color: var(--color-item-hover);
+}
+
+.botonArchivoIsla:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 1px;
+}
+
+.puntoTipoIsla {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-texto-secundario);
+}
+
+.puntoTipoIsla[data-tipo='markdown'] {
+  background-color: var(--color-acento);
+}
+
+.puntoTipoIsla[data-tipo='imagen'] {
+  background-color: var(--color-info);
+}
+
+.puntoTipoIsla[data-tipo='pdf'] {
+  background-color: var(--color-error);
+}
+
+.puntoTipoIsla[data-tipo='html'] {
+  background-color: var(--color-aviso);
+}
+
+.puntoTipoIsla[data-tipo='csv'],
+.puntoTipoIsla[data-tipo='hojaDeCalculo'] {
+  background-color: var(--color-exito);
+}
+
+.nombreArchivoListaIsla {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .seccionSobre {

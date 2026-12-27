@@ -33,6 +33,9 @@ PDF, HTML y hojas de cálculo) y tener todo el contenido abierto a la vez en un 
   Markdown: **react-markdown + remark-gfm**. Arrastre: **dnd-kit**. Iconos: **Lucide React**.
 - Visores implementados: Markdown (con enlaces wiki y callouts), texto plano, imágenes (con lightbox, zoom y
   arrastre), HTML, CSV, PDF (`react-pdf`) y hojas de cálculo (`xlsx`).
+- Sección **Animación de contenidos**: isla low-poly de la bóveda en Canvas 2D propio (sin
+  dependencias nuevas), con zonas por carpeta, archivos como árboles, controles de cámara y lista
+  accesible.
 - Herramientas de sesión: tiradas de dados como pestaña de tarjeta (extra Fase 3). El bloque de
   iconos está al final de la barra lateral y el icono se usa como un archivo (clic o arrastre).
 - Temas: sistema de temas con 7 temas integrados definidos (4 activos y Samjoko por defecto; Oscuro, Claro y Marea deshabilitados de momento), temas personalizados e importación/exportación (Nuevo e Importar ocultos; el código se conserva).
@@ -74,7 +77,7 @@ Terrario/
 │   ├── SPEC - SISTEMA-DE-TEMAS.md       # Temas, tokens y temas personalizados
 │   ├── SPEC - ENLACES-WIKI.md           # Enlaces wiki en solo lectura
 │   ├── SPEC - FORMATOS-Y-VISORES.md     # Detalle de los visores de contenido
-│   ├── SPEC - ANIMACION-DE-CONTENIDOS.md # Plan de la isla de contenidos
+│   ├── SPEC - ANIMACION-DE-CONTENIDOS.md # Contrato de la isla de contenidos
 │   ├── SPEC - MAPAS-Y-PINES.md          # Pines sobre imágenes (extra Fase 3)
 │   ├── SPEC - DADOS.md                  # Tiradas de dados (extra Fase 3)
 │   └── NOTA - Animacion-de-tiradas-de-dados.md # Idea de animación de los dados (a idear)

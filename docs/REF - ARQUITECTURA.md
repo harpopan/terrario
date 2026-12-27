@@ -1,6 +1,6 @@
 ---
-version: '1.10'
-fecha: 2026-12-24
+version: '1.11'
+fecha: 2026-12-27
 estado: ACTIVO
 descripcion: 'Arquitectura, estructura real de carpetas, flujos clave y convenciones técnicas.'
 area: arquitectura
@@ -9,7 +9,7 @@ audiencia: desarrollador
 
 # Arquitectura y convenciones técnicas
 
-> Arquitectura real de Terrario (Fase 1 completada, Fase 2 en curso). Las decisiones están en
+> Arquitectura real de Terrario (Fases 1 y 2 completadas; Fase 3 en curso). Las decisiones están en
 > `docs/REF - DECISIONES.md`, el detalle de tipos, estado y comandos en
 > `docs/REF - MODELO-DE-DATOS.md` y el de visores en `docs/SPEC - FORMATOS-Y-VISORES.md`. Mantén este
 > documento sincronizado con el código.
@@ -52,6 +52,9 @@ Terrario/
 │   ├── main.tsx                   # Inicio: tema, restauración de sesión y render
 │   ├── App.tsx                    # Cabecera con navegación de secciones, barra lateral y DndContext
 │   ├── componentes/
+│   │   ├── animacion/
+│   │   │   ├── LienzoIsla.tsx
+│   │   │   └── ControlesIsla.tsx
 │   │   ├── boveda/
 │   │   │   └── BotonAbrirBoveda.tsx
 │   │   ├── barraLateral/
@@ -112,6 +115,7 @@ Terrario/
 │       ├── arbolDeArchivos.ts
 │       ├── arrastreDeArchivos.ts
 │       ├── callouts.ts
+│       ├── coloresTema.ts
 │       ├── comandosDeBoveda.ts
 │       ├── csv.ts
 │       ├── dados.ts
@@ -119,9 +123,12 @@ Terrario/
 │       ├── distribuciones.ts
 │       ├── enlacesWiki.ts
 │       ├── formatosDeArchivo.ts
+│       ├── geometriaIsla.ts
+│       ├── islaDeContenidos.ts
 │       ├── mensajesDeError.ts
 │       ├── persistencia.ts
 │       ├── pestanas.ts
+│       ├── ruidoIsla.ts
 │       ├── temasPersonalizados.ts
 │       └── zoomDeImagen.ts
 └── src-tauri/
@@ -261,8 +268,20 @@ Los parámetros y validaciones de cada comando están en `docs/REF - MODELO-DE-D
   visible; las pestañas de tarjeta se navegan con flechas, Inicio y Fin; y los diálogos usan el
   elemento nativo `<dialog>` modal (foco atrapado y cierre con `Esc`).
 
-Pendiente en Fase 2: animación de contenidos (plan en `docs/SPEC - ANIMACION-DE-CONTENIDOS.md`). El
-detalle de los visores está en `docs/SPEC - FORMATOS-Y-VISORES.md`.
+- **Animación de contenidos**: `SeccionAnimacionContenidos` construye la isla con
+  `construirIslaDeContenidos` a partir del árbol (zonas por carpeta de primer nivel, archivos como
+  `ArchivoIsla` con posición, tamaño y semilla deterministas) y monta `LienzoIsla`,
+  `ControlesIsla` y la lista accesible. `LienzoIsla` dibuja en Canvas 2D con
+  `construirEscenaIsla` (rejilla 36×36, agua y árboles low-poly), `crearProyeccion` y
+  `proyectarPunto` de `geometriaIsla.ts`, y la paleta derivada del tema activo de `coloresTema.ts`
+  (`leerPaletaIsla`, `construirColoresEscena`). Ordena las caras por profundidad, aplica luz
+  direccional, gira con el botón izquierdo, hace zoom con la rueda, desplaza con el botón derecho
+  o Mayús + arrastre, resalta árboles bajo el puntero y abre el archivo con `abrirArchivo` y
+  `cambiarSeccion('visualizador')`. La rotación automática se pausa con `prefers-reduced-motion`,
+  con el botón de pausa y cuando la ventana no es visible. La lista accesible y el límite de 500
+  árboles dibujados se detallan en `docs/SPEC - ANIMACION-DE-CONTENIDOS.md`.
+
+El detalle de los visores está en `docs/SPEC - FORMATOS-Y-VISORES.md`.
 
 ## Visores de contenido
 

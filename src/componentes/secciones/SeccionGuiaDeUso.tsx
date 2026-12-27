@@ -39,6 +39,32 @@ export function SeccionGuiaDeUso() {
           </li>
         </ul>
 
+        <h2>Animación de contenidos</h2>
+        <ul>
+          <li>
+            Abre la sección <strong>Animación</strong> en la cabecera para ver la bóveda como una
+            isla low-poly: una zona por carpeta y cada archivo como un árbol de color según su
+            tipo.
+          </li>
+          <li>
+            Arrastra con el botón izquierdo para girar, usa la rueda para acercar o alejar y
+            Mayús + arrastrar (o el botón derecho) para desplazar la vista.
+          </li>
+          <li>
+            Pasa el ratón por un árbol para resaltarlo y ver su nombre; haz clic para abrirlo en
+            el Visualizador.
+          </li>
+          <li>
+            La barra inferior permite acercar, alejar, restablecer la vista, pausar o reanudar
+            la rotación, restablecer el encuadre y abrir la lista de zonas y archivos para
+            navegar con el teclado.
+          </li>
+          <li>
+            Si la bóveda supera los 500 archivos, la isla dibuja 500 para mantener la fluidez; la
+            lista incluye todos. Los colores salen del tema activo.
+          </li>
+        </ul>
+
         <h2>Organizar el visualizador</h2>
         <p>
           Cambia entre 3 columnas, 4 cards, 4 columnas y 6 cards con los iconos de la esquina

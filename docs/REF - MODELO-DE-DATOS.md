@@ -1,6 +1,6 @@
 ---
-version: '1.5'
-fecha: 2026-12-24
+version: '1.6'
+fecha: 2026-12-27
 estado: ACTIVO
 descripcion: 'Tipos del dominio, stores de Zustand, comandos de Tauri y persistencia local.'
 area: arquitectura
@@ -10,8 +10,8 @@ audiencia: desarrollador
 # Modelo de datos, estado y persistencia
 
 > Documenta los tipos del dominio, los stores de Zustand, los comandos del backend y lo que se
-> guarda en el almacenamiento local. Refleja el estado real del código (Fase 2 en curso y extra de
-> tiradas de dados hecho). Mantenlo sincronizado con el código.
+> guarda en el almacenamiento local. Refleja el estado real del código (Fases 1 y 2 completadas;
+> extras en curso). Mantenlo sincronizado con el código.
 
 ## Tipos del dominio (`src/tipos/`)
 
@@ -19,6 +19,18 @@ audiencia: desarrollador
 
 - `NodoDelArbol`: `nombre`, `ruta` (relativa a la raíz de la bóveda, con barras `/`), `esCarpeta` y
   `hijos`. Los archivos y las carpetas vacías tienen `hijos: []`.
+
+### Isla de contenidos (utilidades, sin store) — `utilidades/islaDeContenidos.ts`
+
+- `ArchivoIsla`: `ruta`, `nombre`, `tipo` (`TipoDeContenido`), `zona`, `posicion` (`Vector3`),
+  `tamano` y `semilla`.
+- `ZonaIsla`: `id`, `nombre`, `ruta` (o `null` en la raíz), `anguloInicial`, `anguloFinal`,
+  `numeroArchivos`, `archivos` y `anclaEtiqueta`.
+- `IslaContenidos`: `semilla`, `zonas`, `archivos` (los dibujados, como máximo 500),
+  `totalArchivos`, `archivosOmitidos` y `radioCentral`. Se construye con
+  `construirIslaDeContenidos(arbol)` de forma determinista a partir del árbol.
+- `EscenaIsla` (`geometriaIsla.ts`): terreno, árboles, zonas y agua; se construye con
+  `construirEscenaIsla(isla)`.
 
 ### Visualizador — `visualizador.ts`
 
