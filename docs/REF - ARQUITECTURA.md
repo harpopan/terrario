@@ -1,5 +1,5 @@
 ---
-version: '1.11'
+version: '1.12'
 fecha: 2026-12-27
 estado: ACTIVO
 descripcion: 'Arquitectura, estructura real de carpetas, flujos clave y convenciones técnicas.'
@@ -47,7 +47,8 @@ Terrario/
 │   ├── SPEC - FORMATOS-Y-VISORES.md
 │   ├── SPEC - ANIMACION-DE-CONTENIDOS.md
 │   ├── SPEC - MAPAS-Y-PINES.md
-│   └── SPEC - DADOS.md
+│   ├── SPEC - DADOS.md
+│   └── NOTA - Animacion-de-tiradas-de-dados.md
 ├── src/
 │   ├── main.tsx                   # Inicio: tema, restauración de sesión y render
 │   ├── App.tsx                    # Cabecera con navegación de secciones, barra lateral y DndContext

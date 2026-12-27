@@ -64,16 +64,16 @@ JSON en UTF-8, indentado con 2 espacios y salto de línea final. Máximo 1 MB y 
 }
 ```
 
-| Campo          | Tipo   | Reglas                                                                  |
-| -------------- | ------ | ----------------------------------------------------------------------- |
-| `version`      | número | `1`. Otra versión se trata como archivo no compatible                    |
-| `imagen`       | texto  | Ruta relativa de la imagen en la bóveda. Es informativa                 |
-| `pines`        | lista  | Puede estar vacía                                                       |
-| `id`           | texto  | Único en la imagen. Se genera como `pin-${crypto.randomUUID()}`          |
-| `x`, `y`       | número | Porcentaje de la imagen entre `0` y `1` (4 decimales). Ver «Coordenadas» |
-| `color`        | texto  | Uno de los ids de la paleta. Por defecto `rojo`                          |
-| `titulo`       | texto  | No vacío, máximo 80 caracteres                                           |
-| `nota`         | texto  | Opcional (por defecto `""`), máximo 1000 caracteres                      |
+| Campo     | Tipo   | Reglas                                                                   |
+| --------- | ------ | ------------------------------------------------------------------------ |
+| `version` | número | `1`. Otra versión se trata como archivo no compatible                    |
+| `imagen`  | texto  | Ruta relativa de la imagen en la bóveda. Es informativa                  |
+| `pines`   | lista  | Puede estar vacía                                                        |
+| `id`      | texto  | Único en la imagen. Se genera como `pin-${crypto.randomUUID()}`          |
+| `x`, `y`  | número | Porcentaje de la imagen entre `0` y `1` (4 decimales). Ver «Coordenadas» |
+| `color`   | texto  | Uno de los ids de la paleta. Por defecto `rojo`                          |
+| `titulo`  | texto  | No vacío, máximo 80 caracteres                                           |
+| `nota`    | texto  | Opcional (por defecto `""`), máximo 1000 caracteres                      |
 
 ### Lectura y errores
 
@@ -119,14 +119,14 @@ JSON en UTF-8, indentado con 2 espacios y salto de línea final. Máximo 1 MB y 
 Paleta cerrada de 6 colores, definida en `src/utilidades/pines.ts` (`COLORES_DE_PIN`). Color por
 defecto: `rojo`.
 
-| id        | Color   | Hex       |
-| --------- | ------- | --------- |
-| `rojo`    | Rojo    | `#e5484d` |
-| `naranja` | Naranja | `#f28c28` |
-| `amarillo`| Amarillo| `#e8c02a` |
-| `verde`   | Verde   | `#3fa65c` |
-| `azul`    | Azul    | `#3b82f6` |
-| `morado`  | Morado  | `#9b5de5` |
+| id         | Color    | Hex       |
+| ---------- | -------- | --------- |
+| `rojo`     | Rojo     | `#e5484d` |
+| `naranja`  | Naranja  | `#f28c28` |
+| `amarillo` | Amarillo | `#e8c02a` |
+| `verde`    | Verde    | `#3fa65c` |
+| `azul`     | Azul     | `#3b82f6` |
+| `morado`   | Morado   | `#9b5de5` |
 
 - La paleta es **fija y no depende del tema**: los pines se dibujan sobre fotos y mapas, no sobre
   la interfaz. Para que se lean sobre cualquier imagen, el icono lleva borde blanco de 1,5 px y
@@ -141,11 +141,11 @@ Comandos nuevos en `src-tauri/src/comandos/boveda.rs`, registrados en `lib.rs`. 
 rutas absolutas, con `..` o fuera de la bóveda, como los actuales. La ruta del archivo de pines se
 **deriva siempre de la ruta de la imagen**; el frontend no puede indicar un archivo de destino.
 
-| Comando                 | Parámetros                                | Devuelve         | Qué hace                                                                                              |
-| ----------------------- | ----------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------- |
-| `leer_pines_de_imagen`  | `rutaBoveda`, `rutaImagen`               | `string \| null` | Comprueba que la imagen existe y su extensión es de imagen admitida. Devuelve el contenido del archivo de pines o `null` si no existe (máximo 1 MB) |
-| `escribir_pines_de_imagen` | `rutaBoveda`, `rutaImagen`, `contenido` | —                | Crea o sobrescribe el archivo de pines de esa imagen existente. Rechaza más de 1 MB                    |
-| `borrar_pines_de_imagen`| `rutaBoveda`, `rutaImagen`               | —                | Borra el archivo de pines de esa imagen si existe (sin error si no existe)                            |
+| Comando                    | Parámetros                              | Devuelve         | Qué hace                                                                                                                                            |
+| -------------------------- | --------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `leer_pines_de_imagen`     | `rutaBoveda`, `rutaImagen`              | `string \| null` | Comprueba que la imagen existe y su extensión es de imagen admitida. Devuelve el contenido del archivo de pines o `null` si no existe (máximo 1 MB) |
+| `escribir_pines_de_imagen` | `rutaBoveda`, `rutaImagen`, `contenido` | —                | Crea o sobrescribe el archivo de pines de esa imagen existente. Rechaza más de 1 MB                                                                 |
+| `borrar_pines_de_imagen`   | `rutaBoveda`, `rutaImagen`              | —                | Borra el archivo de pines de esa imagen si existe (sin error si no existe)                                                                          |
 
 - Extensiones de imagen admitidas: las mismas de `leer_imagen_de_boveda` (`jpg`, `jpeg`, `png`,
   `gif`, `webp`, `bmp`, `svg`, `avif`).

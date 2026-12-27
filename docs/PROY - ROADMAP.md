@@ -151,12 +151,12 @@ personalizados. Análisis e inventario en `docs/SPEC - SISTEMA-DE-TEMAS.md`.
 Objetivo: funcionalidades opcionales, en orden de prioridad acordado.
 
 1. [x] **Tiradas de dados** (primer extra; rápido y de uso constante). Hecho: bloque de iconos al
-      final de la barra lateral y pestaña de dados por tarjeta (d4–d100, cantidad, modificador,
-      resultado con desglose, «Repetir» y guardado en la sesión). Plan en `docs/SPEC - DADOS.md`.
+       final de la barra lateral y pestaña de dados por tarjeta (d4–d100, cantidad, modificador,
+       resultado con desglose, «Repetir» y guardado en la sesión). Plan en `docs/SPEC - DADOS.md`.
 2. [ ] **Mapas con pines** (notas sobre imagen). Plan en `docs/SPEC - MAPAS-Y-PINES.md`.
 3. [ ] **Sección «Sobre» (About)**: nueva sección en la cabecera para presentar la app, al
-      desarrollador, el estudio y sus enlaces. **En curso**: hay una base con el logo y un texto de
-      presentación; faltan los datos de autoría, estudio y enlaces. Ver `docs/REF - DECISIONES.md`.
+       desarrollador, el estudio y sus enlaces. **En curso**: hay una base con el logo y un texto de
+       presentación; faltan los datos de autoría, estudio y enlaces. Ver `docs/REF - DECISIONES.md`.
 4. _(opcional)_ **Línea temporal** de eventos de la campaña/juego.
 
 **Criterio de salida:** los extras se integran sin romper el núcleo y cada uno es usable por separado.

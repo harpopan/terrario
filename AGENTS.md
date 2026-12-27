@@ -80,7 +80,8 @@ Terrario/
 │   ├── SPEC - ANIMACION-DE-CONTENIDOS.md # Contrato de la isla de contenidos
 │   ├── SPEC - MAPAS-Y-PINES.md          # Pines sobre imágenes (extra Fase 3)
 │   ├── SPEC - DADOS.md                  # Tiradas de dados (extra Fase 3)
-│   └── NOTA - Animacion-de-tiradas-de-dados.md # Idea de animación de los dados (a idear)
+│   ├── NOTA - Animacion-de-tiradas-de-dados.md # Idea de animación de los dados (a idear)
+│   └── IDEA - Alternativas-de-Animacion-de-Contenidos.md # Alternativas exploratorias (OBSOLETO, fuera del índice)
 ├── empaquetado/                  # Instalables finales generados por npm run empaquetar (ignorada en git)
 ├── scripts/                      # Scripts de empaquetado y versión (Node) y lanzadores (.ps1)
 ├── src/                          # Frontend (TypeScript + React)
@@ -99,17 +100,17 @@ un nivel (no hay subcarpetas ni histórico mientras el proyecto tenga pocos docu
 Formato de los documentos nuevos de `docs/`: `PREFIJO - Nombre-Descritivo.md` (mayúsculas y guiones
 en el nombre). Los nombres existentes se mantienen para no romper enlaces.
 
-| Prefijo  | Tipo           | Uso en Terrario                                                              |
-| -------- | -------------- | ---------------------------------------------------------------------------- |
-| `INDICE` | Índice         | Mapa de toda la documentación (`docs/`)                                      |
-| `PROY`   | Proyecto       | Hoja de ruta por fases y planificación                                       |
-| `REF`    | Referencia     | Documentación técnica de consulta: decisiones, arquitectura, modelo de datos |
-| `SPEC`   | Especificación | Contrato técnico o funcional activo: temas, enlaces wiki, visores            |
-| `GUIA`   | Guía           | Procedimientos y normativas de trabajo (si hiciera falta)                    |
-| `IDEA`   | Idea           | Propuestas y exploración (estado `PROPUESTA`)                                |
-| `NOTA`   | Nota           | Apunte breve o contexto                                                      |
-| `LOG`    | Bitácora       | Historial de trabajo o transcripción                                         |
-| `ANEXO`  | Anexo          | Detalle complementario de otro documento                                     |
+| Prefijo  | Tipo           | Uso en Terrario                                                                        |
+| -------- | -------------- | -------------------------------------------------------------------------------------- |
+| `INDICE` | Índice         | Mapa de toda la documentación (`docs/`)                                                |
+| `PROY`   | Proyecto       | Hoja de ruta por fases y planificación                                                 |
+| `REF`    | Referencia     | Documentación técnica de consulta: decisiones, arquitectura, modelo de datos           |
+| `SPEC`   | Especificación | Contrato técnico o funcional activo: visores, temas, enlaces, animación, dados y mapas |
+| `GUIA`   | Guía           | Procedimientos y normativas de trabajo (si hiciera falta)                              |
+| `IDEA`   | Idea           | Propuestas y exploración (estado `PROPUESTA`)                                          |
+| `NOTA`   | Nota           | Apunte breve o contexto                                                                |
+| `LOG`    | Bitácora       | Historial de trabajo o transcripción                                                   |
+| `ANEXO`  | Anexo          | Detalle complementario de otro documento                                               |
 
 Solo se usan prefijos de esta tabla. `MAP`, `GRAF`, `PROMPT`, `CHK`, `DOC`, `PLAN` y el kit de
 bóvedas de usuario no aplican a Terrario; si se necesitan, se añaden antes a esta tabla.

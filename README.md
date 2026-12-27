@@ -18,7 +18,7 @@ toda la documentación visible a la vez, en un entorno con apariencia de Visual 
   Nuevo e Importar ocultos; el código se conserva), el sistema de secciones con la guía de uso,
   los atajos de teclado y la accesibilidad básica, y la animación de contenidos (isla low-poly).
 - **Fase 3 — Extras:** en curso (tiradas de dados hechas; sección «Sobre» iniciada con logo y
-texto base; faltan mapas con pines, autoría y enlaces de «Sobre» y la línea temporal opcional).
+  texto base; faltan mapas con pines, autoría y enlaces de «Sobre» y la línea temporal opcional).
 - **Fase 4 — Empaquetado y distribución:** en curso (icono definitivo y scripts de empaquetado
   hechos, con Windows probado; instalables de Linux y macOS, firma y publicación pendientes).
 
@@ -114,19 +114,19 @@ _(Se completará en la Fase 4, cuando existan instalables.)_
 
 ### Comandos
 
-| Comando                | Descripción                            |
-| ---------------------- | -------------------------------------- |
-| `npm install`          | Instala las dependencias del frontend  |
-| `npm run tauri dev`    | Ejecuta la app en modo desarrollo      |
-| `npm run tauri build`  | Compila el instalable/ejecutable       |
-| `npm run build`        | Comprueba tipos y compila el frontend  |
-| `npm run lint`         | Comprueba el estilo de código (ESLint) |
-| `npm run format`       | Formatea el código (Prettier)          |
-| `npm run format:check` | Verifica el formato sin modificar nada |
-| `npm run empaquetar`   | Comprueba el código y compila los instalables del sistema actual |
-| `npm run empaquetar:rapido` | Compila en depuración sin generar instalables |
-| `npm run empaquetar:windows` / `:linux` / `:macos` | Como `empaquetar`, con los paquetes propios de ese sistema |
-| `npm run version -- X.Y.Z` | Cambia la versión en `package.json`, `Cargo.toml` y `tauri.conf.json` |
+| Comando                                            | Descripción                                                           |
+| -------------------------------------------------- | --------------------------------------------------------------------- |
+| `npm install`                                      | Instala las dependencias del frontend                                 |
+| `npm run tauri dev`                                | Ejecuta la app en modo desarrollo                                     |
+| `npm run tauri build`                              | Compila el instalable/ejecutable                                      |
+| `npm run build`                                    | Comprueba tipos y compila el frontend                                 |
+| `npm run lint`                                     | Comprueba el estilo de código (ESLint)                                |
+| `npm run format`                                   | Formatea el código (Prettier)                                         |
+| `npm run format:check`                             | Verifica el formato sin modificar nada                                |
+| `npm run empaquetar`                               | Comprueba el código y compila los instalables del sistema actual      |
+| `npm run empaquetar:rapido`                        | Compila en depuración sin generar instalables                         |
+| `npm run empaquetar:windows` / `:linux` / `:macos` | Como `empaquetar`, con los paquetes propios de ese sistema            |
+| `npm run version -- X.Y.Z`                         | Cambia la versión en `package.json`, `Cargo.toml` y `tauri.conf.json` |
 
 Para el backend Rust: `cargo check` dentro de `src-tauri/`.
 

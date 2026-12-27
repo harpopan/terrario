@@ -1,6 +1,6 @@
 ---
-version: '1.9'
-fecha: 2026-12-23
+version: '1.10'
+fecha: 2026-12-27
 estado: ACTIVO
 descripcion: 'Visores de contenido: texto, Markdown con enlaces wiki, imágenes, HTML, CSV, PDF y Excel.'
 area: visores
@@ -9,9 +9,9 @@ audiencia: desarrollador
 
 # Formatos y visores
 
-> Detalle de los visores de contenido de Terrario. Refleja el estado real del código en la
-> Fase 2 (lightbox de imágenes y visores de HTML, CSV, PDF y hojas de cálculo). Mantenlo
-> sincronizado con el código.
+> Detalle de los visores de contenido de Terrario. Refleja el estado real del código de la
+> Fase 2 completa (visores de Markdown con enlaces wiki y callouts, texto, imágenes con lightbox,
+> HTML, CSV, PDF y hojas de cálculo). Mantenlo sincronizado con el código.
 
 ## Selección del visor
 
@@ -130,7 +130,8 @@ Los archivos desconocidos muestran un aviso de que el formato todavía no se pue
 
 ## Estado de los visores
 
-Todos los visores de la tabla están implementados. El estado de las tareas de la Fase 2 y lo que
-queda pendiente (Animación de contenidos) vive en `docs/PROY - ROADMAP.md`; el plan de esa sección
-está en `docs/SPEC - ANIMACION-DE-CONTENIDOS.md`. El detalle de temas está en
-`docs/SPEC - SISTEMA-DE-TEMAS.md`, y el de atajos y accesibilidad en `docs/REF - ARQUITECTURA.md`.
+Todos los visores de la tabla están implementados y la Fase 2 está completada (también la isla
+low-poly de Animación de contenidos, con contrato en `docs/SPEC - ANIMACION-DE-CONTENIDOS.md`).
+El estado de las fases y de las tareas vive en `docs/PROY - ROADMAP.md`. El detalle de temas está
+en `docs/SPEC - SISTEMA-DE-TEMAS.md`, y el de atajos y accesibilidad en
+`docs/REF - ARQUITECTURA.md`.
